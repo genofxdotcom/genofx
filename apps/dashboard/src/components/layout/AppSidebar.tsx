@@ -799,7 +799,7 @@ export function AppSidebar({ initialLoading = false }: { initialLoading?: boolea
 
   return (
     <>
-      <Sidebar variant="sidebar" collapsible="none" className="z-[100] w-[275px] border-r border-border/50 transition-all duration-300">
+      <Sidebar variant="sidebar" collapsible="none" className="z-[100] w-[300px] border-r border-border/50 transition-all duration-300">
         <SidebarHeader className="p-2 border-b border-border/40">
           {!isMobile && (
             <div className="w-full">

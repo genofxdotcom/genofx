@@ -194,7 +194,7 @@ All colors MUST be HSL.
 
 @layer base {
   html {
-    font-size: 14px;
+    font-size: 15.5px; /* ~10% larger overall than 14px: rem spacing, layout and text scale together */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

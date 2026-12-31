@@ -91,12 +91,12 @@ export default {
       // Type scale in pixels. The html root is 14px (index.css), so rem-based Tailwind sizes were 87.5% of their names.
       // Pixels pin the scale: content text is 14px (text-sm), nothing below 12px (text-xs). Spacing stays rem-based.
       fontSize: {
-        xs: ["12px", { lineHeight: "16px" }],
-        sm: ["14px", { lineHeight: "20px" }],
-        base: ["14px", { lineHeight: "22px" }],
-        lg: ["16px", { lineHeight: "24px" }],
-        xl: ["18px", { lineHeight: "26px" }],
-        "2xl": ["22px", { lineHeight: "30px" }],
+        xs: ["13px", { lineHeight: "18px" }],
+        sm: ["15px", { lineHeight: "22px" }],
+        base: ["15px", { lineHeight: "23px" }],
+        lg: ["17px", { lineHeight: "26px" }],
+        xl: ["19px", { lineHeight: "28px" }],
+        "2xl": ["24px", { lineHeight: "32px" }],
       },
       letterSpacing: {
         tighter: "-0.04em",

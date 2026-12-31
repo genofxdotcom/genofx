@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/Navbar";
+import { EarthBlaze } from "@/components/ui/earth-blaze";
 import { PITCH, SITE_TITLE } from "@/lib/pitch";
 import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -25,7 +26,23 @@ const Index = () => (
     <SEO title="GenofX: deploy anything to a real URL" description="Hosting, functions, pages, databases and storage in one platform. Pay as you go. The code is public; contributions are welcome." />
     <Navbar />
 
-    {/* Hero */}
+    {/* Hero: the EarthBlaze backdrop (Earth horizon, stars, nebula) is the signature of the landing page. */}
+    <section className="relative isolate overflow-hidden rounded-[6px]">
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <EarthBlaze
+          className="absolute inset-0 h-full w-full"
+          style={{ aspectRatio: "auto", height: "100%" }}
+          interactive
+          eventScope="section"
+          auroraEnabled={false}
+          illumination={2.4}
+          galaxyBrightness={1.8}
+          starCount={1800}
+          backgroundColor="#6E1AF4"
+          auroraColor="#818cf8"
+        />
+        <div className="absolute inset-0" style={{ background: "radial-gradient(70% 55% at 50% 40%, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.18) 45%, transparent 80%)" }} />
+      </div>
     <Section className="pb-12 pt-20 md:pt-28">
       <div className="max-w-[760px]">
         <Pill>{PITCH}</Pill>
@@ -47,6 +64,7 @@ const Index = () => (
         <span className="text-foreground/50"># your app gets a live URL</span>
       </pre>
     </Section>
+    </section>
 
     {/* Platform */}
     <Section id="features">
