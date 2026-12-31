@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { PITCH, SITE_TITLE } from "@/lib/pitch";
 import { HugeiconsIcon } from '@hugeicons/react';
 import { CheckmarkSquare01Icon as Check, ElectricHomeIcon as Zap } from '@hugeicons/core-free-icons';
 import { PageLayout } from "@/components/PageLayout";
@@ -24,7 +25,7 @@ export default function Pricing() {
     <PageLayout>
       <SEO
         title="Pricing | GenofX — deploy anything, pay for what you use"
-        description="One balance for everything: hosting, functions, pages, database and storage. Pay once, use forever, no subscriptions. Load credits (min $10) — 1 credit = $0.01, never expires."
+        description={PITCH}
         keywords={["ai hosting pricing", "paas pricing", "pay as you go hosting", "deploy any app", "credit based hosting", "no subscription hosting"]}
         canonical="https://genofx.com/pricing"
       />

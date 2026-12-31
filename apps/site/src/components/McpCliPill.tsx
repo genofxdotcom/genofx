@@ -30,7 +30,7 @@ export const AGENTS: { name: string; key: string; opencode?: boolean; color?: st
   { name: 'Gemini CLI', key: 'googlegemini', color: '#7C3AED' },
 ];
 
-export const GENOFX_AGENT_PROMPT = `You are working on GenofX (genofx.com) — a cloud platform. Describe an app or point at a repo/image, and it ships a live app with hosting, serverless functions, static pages, a document database, object storage and send-only email — one prepaid credit balance, no seats, zero egress on Functions/Pages.
+export const GENOFX_AGENT_PROMPT = `You are working on GenofX (genofx.com) — a cloud platform. Point it at a repo or image, and it deploys a live app with hosting, serverless functions, static pages, a document database, object storage and send-only email — one prepaid credit balance, no seats, zero egress on Functions/Pages.
 
 Use the GenofX MCP server for all of this. Available MCP tools:
 - functions: list/get/create/update/delete/invoke (Lambda, *.function.genofx.com)

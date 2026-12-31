@@ -84,53 +84,49 @@ async function serveAgentText(url: URL): Promise<Response | null> {
   return null;
 }
 
-// Pre-built content for key pages (SEO-critical)
+// Pre-built content for key pages (SEO-critical). Describes only services that run today.
+// The pitch line is the one shared description (see src/lib/pitch.ts): Agent Friendly Cloud provider.
+const PITCH = 'Agent Friendly Cloud provider';
 const PAGE_CONTENT: Record<string, { title: string; description: string; h1: string; body: string }> = {
   '/': {
-    title: 'GenofX — Ship apps by describing them',
-    description: 'Describe what you want. AI builds the functions, sites, database, and email for you. Free serverless platform with conversational deployment.',
-    h1: 'Ship apps by describing them.',
-    body: `<p>Describe what you want. The AI builds the functions, deploys the sites, sets up the database, and configures email. You ship — it handles the rest.</p>
+    title: 'GenofX — Agent Friendly Cloud provider',
+    description: PITCH,
+    h1: 'Deploy anything. Just describe it.',
+    body: `<p>${PITCH}. Hosting, functions, pages, databases and storage in one place, pay as you go.</p>
 <h2>Services</h2>
 <ul>
-<li>Functions — Serverless compute on AWS Lambda. Deploy via code editor or GitHub. URL: function.genofx.com</li>
-<li>Pages — Static websites on Cloudflare R2. Custom domains, auto-builds, SPA support.</li>
-<li>Database — NoSQL document store with spreadsheet-like editor.</li>
-<li>Email — AWS SES business email with custom domain DKIM verification.</li>
-<li>AI agent chatbot — Conversational agent that creates and deploys all services.</li>
-<li>Integrations — 1000+ apps via Composio.</li>
+<li>Hosting — Git repositories and Docker images, run as live apps in a region you choose.</li>
+<li>Functions — Serverless code with its own HTTPS URL, cron schedules and bindings.</li>
+<li>Pages — Static sites and framework apps built from your repository.</li>
+<li>Database — SQLite databases with migrations that run at deploy time.</li>
+<li>Storage — Object storage priced per gigabyte-month.</li>
 </ul>
 <h2>Pricing</h2>
-<p>Free: 10K function requests/month, 500MB storage, 10 AI requests. Enterprise: $15/month with 2M requests, 10GB, unlimited overage.</p>`,
+<p>One price list for every account. Credits never expire.</p>`,
   },
   '/pricing': {
     title: 'Pricing — GenofX',
-    description: 'Free tier with 10K requests/month. Enterprise at $15/month with 2M requests, 10GB storage, 30 AI/day. No credit card required.',
-    h1: 'Simple, transparent pricing',
-    body: `<h2>Free — $0/month</h2>
-<ul><li>10,000 function requests/month</li><li>500 MB storage</li><li>10 AI agent chatbot requests/month</li><li>1 email inbox</li><li>5 functions, 3 sites</li></ul>
-<h2>Enterprise — $15/month</h2>
-<ul><li>2,000,000 function requests/month</li><li>10 GB storage</li><li>30 AI requests/day</li><li>500 emails/day, 10 inboxes</li><li>50 functions, 20 sites</li></ul>
-<h3>Overage (Enterprise, no cap)</h3>
-<ul><li>Compute: $0.07 per 10K requests</li><li>Storage: $0.04/GB/month</li><li>AI: $0.03 per request</li><li>Email: $0.03 per 100 sends</li></ul>`,
+    description: PITCH,
+    h1: 'Pricing',
+    body: `<p>One price list for every account. Pay as you go: top up credits when you need them. Credits never expire. Hosting is billed by the hour while an app runs.</p>`,
   },
   '/about': {
     title: 'About — GenofX',
-    description: 'GenofX is an AI-first developer platform. Build serverless apps by describing them.',
+    description: PITCH,
     h1: 'About GenofX',
-    body: '<p>GenofX is an AI-first developer platform where you describe what you want and the AI agent builds it. Functions, sites, databases, email — all from a single conversational interface.</p>',
+    body: '<p>GenofX is an agent friendly cloud provider. Hosting, functions, pages, databases and storage, with a CLI and an MCP endpoint for AI agents. The platform code is public.</p>',
   },
   '/docs': {
     title: 'Documentation — GenofX',
-    description: 'Learn how to use GenofX. Deploy functions, host sites, manage databases, and build with the AI agent.',
+    description: PITCH,
     h1: 'GenofX Documentation',
-    body: '<p>Everything you need to get started with GenofX. Deploy serverless functions, host static sites, manage NoSQL databases, send business email, and build with the conversational AI agent.</p>',
+    body: '<p>Guides for hosting, functions, pages, databases, storage, the CLI and the MCP endpoint.</p>',
   },
   '/blog': {
     title: 'Blog — GenofX',
-    description: 'Product updates, engineering insights, and developer stories from the GenofX team.',
+    description: PITCH,
     h1: 'GenofX Blog',
-    body: '<p>Product updates, engineering deep-dives, and stories from building an AI-first developer platform.</p>',
+    body: '<p>Product updates and engineering notes from the GenofX team.</p>',
   },
 };
 

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
+import { PITCH, SITE_TITLE } from "@/lib/pitch";
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowLeft01Icon as ArrowLeft, ArrowRight02Icon as ChevronRight, Cancel01Icon as X, Clock01Icon as Clock, Home01Icon as Home, Menu01Icon as Menu, Search01Icon as Search } from '@hugeicons/core-free-icons';
 import { motion } from "framer-motion";
@@ -117,7 +118,7 @@ const DocsList = () => {
     <PageLayout solidBg hideFooter>
       <SEO 
         title={seo?.title || "Documentation"} 
-        description={seo?.description || "Everything you need to know to get the most out of GenofX."} 
+        description={seo?.description || PITCH} 
         keywords={seo?.keywords} 
         canonical={seo?.canonical} 
         ogImage={seo?.ogImage} 

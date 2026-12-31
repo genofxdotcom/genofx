@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PITCH, SITE_TITLE } from "@/lib/pitch";
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowRight02Icon as ChevronRight, Bug01Icon as Bug, Calendar01Icon as Calendar, PackageIcon as Package, PlusSignIcon as Plus, Rocket01Icon as Rocket } from '@hugeicons/core-free-icons';
 import { motion } from "framer-motion";
@@ -72,7 +73,7 @@ const ChangelogSections = () => {
     <PageLayout solidBg>
       <SEO 
         title={seo?.title || "Changelog"} 
-        description={seo?.description || "All notable changes and releases for GenofX."} 
+        description={seo?.description || PITCH} 
       />
       
       <NoiseBanner color="#166534" title="Changelog" pattern={5} subtitle="Stay up to date with the latest improvements and new features" />

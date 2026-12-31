@@ -1,4 +1,5 @@
 import React from 'react';
+import { PITCH, SITE_TITLE } from "@/lib/pitch";
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { SEO } from '@/components/SEO';
@@ -89,7 +90,7 @@ export default function CliPage() {
     <div className="min-h-screen bg-background text-foreground">
       <SEO
         title="GenofX CLI Documentation"
-        description="Command-line interface for managing GenofX resources. Install with a single curl command and deploy in seconds."
+        description={PITCH}
         keywords={["genofx cli", "command line", "deploy cli", "serverless cli", "aws cli style", "mcp authentication"]}
         canonical="https://genofx.com/cli"
       />

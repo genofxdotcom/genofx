@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/Navbar";
+import { PITCH, SITE_TITLE } from "@/lib/pitch";
 import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { Section, SectionTitle, Card, Pill, ButtonPrimary, ButtonGhost, GITHUB_URL, CONTRIBUTE_URL } from "@/components/ui/manixh";
@@ -27,10 +28,10 @@ const Index = () => (
     {/* Hero */}
     <Section className="pb-12 pt-20 md:pt-28">
       <div className="max-w-[760px]">
-        <Pill>Developer cloud</Pill>
+        <Pill>{PITCH}</Pill>
         <h1 className="mt-6 text-[40px] md:text-[64px] font-bold leading-[1.05] tracking-[-0.02em]">
           Deploy anything.<br />
-          <span className="text-muted-foreground">Ship it to a real URL.</span>
+          <span className="text-muted-foreground">Just describe it.</span>
         </h1>
         <p className="mt-6 max-w-[600px] text-base md:text-lg leading-relaxed text-muted-foreground">
           Websites, apps, serverless functions, databases and storage in one place. Pay as you go: credits never expire.

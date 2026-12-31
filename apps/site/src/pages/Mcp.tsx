@@ -1,4 +1,5 @@
 import React from 'react';
+import { PITCH, SITE_TITLE } from "@/lib/pitch";
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { SEO } from '@/components/SEO';
@@ -109,7 +110,7 @@ export default function McpPage() {
     <div className="min-h-screen bg-background text-foreground">
       <SEO
         title="GenofX MCP Integration"
-        description="Model Context Protocol integration for AI agents to control GenofX infrastructure. Standardized JSON-RPC interface for deploying and managing resources."
+        description={PITCH}
         keywords={["mcp", "model context protocol", "ai agents", "claude desktop", "cursor", "json-rpc", "ai infrastructure"]}
         canonical="https://genofx.com/mcp"
       />

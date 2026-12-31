@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { PITCH, SITE_TITLE } from "@/lib/pitch";
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowLeft01Icon as ArrowLeft, Calendar01Icon as Calendar, Clock01Icon as Clock, Tag01Icon as Tag, TrendingUp as TrendingUp, UserIcon as User } from '@hugeicons/core-free-icons';
 import { motion } from "framer-motion";
@@ -96,7 +97,7 @@ const BlogList = () => {
   if (isLoadingPosts) {
     return (
       <PageLayout solidBg>
-        <SEO title={seo?.title || "Blog"} description={seo?.description || "News, guides, and deep dives into GenofX."} />
+        <SEO title={seo?.title || "Blog"} description={seo?.description || PITCH} />
         <BlogSkeleton />
       </PageLayout>
     );
@@ -105,7 +106,7 @@ const BlogList = () => {
   // Show full blog experience or filtered view
   const isFiltering = searchQuery !== "" || selectedCategory !== null;
   return <PageLayout solidBg>
-      <SEO title={seo?.title || "Blog"} description={seo?.description || "News, guides, and deep dives into GenofX."} keywords={seo?.keywords} canonical={seo?.canonical} ogImage={seo?.ogImage} noindex={seo?.noindex} />
+      <SEO title={seo?.title || "Blog"} description={seo?.description || PITCH} keywords={seo?.keywords} canonical={seo?.canonical} ogImage={seo?.ogImage} noindex={seo?.noindex} />
       
       {/* Noise Banner */}
       <NoiseBanner color="#d4a017" title="Blog" pattern={2} subtitle="News, guides, and deep dives into GenofX" />

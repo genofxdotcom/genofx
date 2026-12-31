@@ -15,7 +15,7 @@ const fallback = {
 
 All credit purchases on GenofX are **final and non-refundable**, with one exception described below.
 
-Every GenofX service — Hosting, Functions, Pages, Database, and Storage — is fully available on the **free tier**. You can build and ship real projects and evaluate the entire platform before you ever load a credit. Because nothing is hidden behind payment, there is no "trial" to refund: you only buy credits once you already know the product works for you.
+Every GenofX service — Hosting, Functions, Pages, Database, and Storage — is fully available on the **free tier**. You can build real projects and evaluate the entire platform before you ever load a credit. Because nothing is hidden behind payment, there is no "trial" to refund: you only buy credits once you already know the product works for you.
 
 Credits never expire, there is no subscription to cancel, and there is no recurring charge to dispute. You buy credits once, use them at your pace, and top up when you choose.
 
