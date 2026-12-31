@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { PageFrame } from "@/components/PageFrame";
 import { HelmetProvider } from "react-helmet-async";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { AnnouncementProvider } from "@/contexts/AnnouncementContext";
@@ -58,6 +59,7 @@ const App = () => {
               <TooltipProvider>
                 <Toaster />
                 <Sonner />
+                <PageFrame>
                 <Routes>
               {/* Subdomain-aware root route */}
               <Route path="/" element={
@@ -105,6 +107,7 @@ const App = () => {
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
+                </PageFrame>
           </TooltipProvider>
         </AnnouncementProvider>
       </BrowserRouter>

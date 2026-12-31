@@ -8,7 +8,7 @@ import { Section, SectionTitle, Card, Pill, ButtonPrimary, ButtonGhost, GITHUB_U
 const SIGN_UP = "https://dash.genofx.com/auth/signup";
 
 const PLATFORM = [
-  { title: "Hosting", body: "Run a Git repository or a Docker image as a live app. Pick a region and a memory size; pay by the hour." },
+  { title: "Hosting", body: "Run a Git repository or a Docker image as a live app. Pick a region and a memory size; pay by the hour.", shot: "/showcase/hosting.jpg" },
   { title: "Functions", body: "Serverless code with its own HTTPS URL. Node and Python, cron schedules, and bindings for KV and databases." },
   { title: "Pages", body: "Static sites and framework apps built from your repository. Redirects, headers, and edge functions on /api/*." },
   { title: "Database", body: "SQLite databases you can query from your code, with migrations run at deploy time." },
@@ -74,6 +74,7 @@ const Index = () => (
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {PLATFORM.map((s) => (
           <Card key={s.title}>
+            {s.shot && <img src={s.shot} alt={`${s.title} in the GenofX dashboard`} loading="lazy" className="mb-5 aspect-[16/10] w-full rounded-[4px] border border-border object-cover" />}
             <h3 className="text-lg font-semibold">{s.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
           </Card>

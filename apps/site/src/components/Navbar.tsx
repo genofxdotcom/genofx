@@ -21,9 +21,8 @@ export const Navbar = () => {
   return (
     <header className="sticky top-0 z-[1000] border-b border-border/60 bg-[rgba(11,13,14,0.6)] backdrop-blur-[12px]">
       <div className="mx-auto flex h-16 max-w-[1080px] items-center justify-between gap-4 px-5 md:px-8">
-        <Link to="/" className="flex items-center gap-2" aria-label="GenofX home">
-          <img src={genofxLogo} alt="" className="h-7 w-auto" />
-          <span className="text-base font-semibold text-foreground">GenofX</span>
+        <Link to="/" className="flex items-center" aria-label="GenofX home">
+          <img src={genofxLogo} alt="GenofX" className="h-7 w-auto" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
