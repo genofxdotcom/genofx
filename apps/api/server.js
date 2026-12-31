@@ -242,12 +242,8 @@ if (abuseDetection && abuseDetection.checkAccountLock) {
 }
 
 const authReadiness = safeRequire('./middleware/authReadinessMiddleware', 'authReadinessMiddleware');
-const appCorsMw = safeRequire('./middleware/appCorsMiddleware', 'appCorsMiddleware');
 const appRateMw = safeRequire('./middleware/appRateLimitMiddleware', 'appRateLimitMiddleware');
-const appPermMw = safeRequire('./middleware/appPermissionMiddleware', 'appPermissionMiddleware');
-if (appCorsMw) app.use('/api', appCorsMw);
 if (appRateMw) app.use('/api', appRateMw);
-if (appPermMw) app.use('/api', appPermMw);
 
 // Request logging
 app.use((req, res, next) => {
@@ -414,7 +410,6 @@ app.use('/api/relaybase', safeRoute('./routes/relaybaseRoutes', 'relaybase'));
 
 
 // Banners
-app.use('/api/banners', safeRoute('./routes/bannerRoutes', 'banners'));
 
 // Debug (TEMPORARY — remove after fixing streaming)
 app.use('/api/debug', safeRoute('./routes/debugRoutes', 'debug'));
@@ -509,8 +504,6 @@ async function startServer() {
       const msgSvc = safeRequire('./services/messageService', 'messageService');
       if (msgSvc && msgSvc.initMessageTables) msgSvc.initMessageTables().catch(() => {});
 
-      const plugSvc = safeRequire('./services/pluginService', 'pluginService');
-      if (plugSvc && plugSvc.initPluginTables) plugSvc.initPluginTables().catch(() => {});
 
       // System tokens — removed (legacy Cloud OS apps)
 
