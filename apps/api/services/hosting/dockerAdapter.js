@@ -22,7 +22,6 @@ const SSH_USER = process.env.HOSTING_SSH_USER || 'ubuntu';
 // SSH key resolution (first that exists wins):
 //   1. HOSTING_NODE_KEY            explicit path
 //   2. HOSTING_NODE_KEY_B64        base64 PEM in env (ships via .env on every deploy)
-//   3. repo paths                  backend/hosting-node-key.pem | backend/keys/hosting-node-key.pem
 //   4. /var/www/genofx/shared/     the prod Lightsail box's durable location
 let KEY_PATH = null;
 function resolveKeyPath() {
@@ -36,8 +35,6 @@ function resolveKeyPath() {
       candidates.push(tmp);
     } catch {}
   }
-  candidates.push(path.join(__dirname, '../../hosting-node-key.pem'));
-  candidates.push(path.join(__dirname, '../../keys/hosting-node-key.pem'));
   KEY_PATH = candidates.find(c => { try { return require('fs').statSync(c).isFile(); } catch { return false; } });
   if (!KEY_PATH) throw new Error('hosting SSH key not found (HOSTING_NODE_KEY / HOSTING_NODE_KEY_B64 / repo pem)');
   return KEY_PATH;
