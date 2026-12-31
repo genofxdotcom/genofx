@@ -15,8 +15,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Inter", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "Courier New", "monospace"],
+        sans: ["Figtree", "system-ui", "-apple-system", "sans-serif"],
+        display: ["Figtree", "system-ui", "sans-serif"],
         space: ["Orbitron", "system-ui", "sans-serif"],
       },
       colors: {

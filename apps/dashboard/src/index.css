@@ -1,3 +1,9 @@
+@import "@fontsource/figtree/400.css";
+@import "@fontsource/figtree/500.css";
+@import "@fontsource/figtree/600.css";
+@import "@fontsource/figtree/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -21,64 +27,64 @@ All colors MUST be HSL.
     /* Accent: GenofX purple (#6E1AF4 / hsl 263 91% 53%) */
     /* Text: Light lavender-gray hierarchy */
 
-    --background: 240 4% 10%;        /* z0 canvas: dark grey, lifted so the dashboard is not near-black */
-    --foreground: 240 10% 95%;        /* #f1f1f4 - Primary text */
+    --background: 200 12% 5%;
+    --foreground: 0 0% 100%;
 
-    --card: 240 4% 14%;             /* z2 reading plane (was 13%: too close to the canvas) */
-    --card-foreground: 240 10% 95%;
+    --card: 210 4% 11%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 230 11% 19%;          /* z3 floats above cards */
-    --popover-foreground: 240 10% 95%;
+    --popover: 240 4% 14%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 0 0% 100%;            /* White primary buttons (was brand purple) */
-    --primary-foreground: 240 6% 10%; /* Near-black text on white buttons */
+    --primary: 210 4% 11%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 230 10% 17%;        /* hover surface */
-    --secondary-foreground: 240 10% 90%;
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 70%;
 
-    --muted: 230 9% 16%;            /* muted container */
-    --muted-foreground: 235 8% 58%;  /* subtle text */
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 230 11% 22%;          /* neutral slate — purple is brand-only now (see --brand) */
-    --accent-foreground: 240 10% 97%;
-    --brand: 248 72% 50%;           /* UI accent: deep cool indigo (was #6E1AF4). The logo keeps its purple. */
+    --accent: 240 4% 14%;
+    --accent-foreground: 0 0% 100%;
+    --brand: 263 91% 53%;
 
-    --accent-soft: 230 10% 20%;
-    --accent-soft-foreground: 240 10% 85%;
+    --accent-soft: 240 4% 14%;
+    --accent-soft-foreground: 0 0% 70%;
 
     /* Third brand color — cosmic red #FF2D55. Used sparingly as an energy accent
        (critical callouts, highlights). The dash does NOT use the animated thread. */
-    --cosmic: 347 100% 59%;
+    --cosmic: 349 100% 59%;
     --cosmic-foreground: 0 0% 100%;
-    --success: 142 70% 45%;
+    --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 240 10% 10%;
+    --warning: 43 96% 56%;
+    --warning-foreground: 200 12% 5%;
     --info: 217 91% 60%;
     --info-foreground: 0 0% 100%;
 
-    --destructive: 0 72% 51%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 230 9% 22%;           /* structural hairline */
-    --input: 230 12% 48%;           /* input border: 3:1 against the surface (WCAG 1.4.11); fill is --background */
-    --brand-text: 248 85% 78%;       /* accent as TEXT on dark (7.0:1) */
-    --ring: 248 72% 50%;
-    --radius: 0.5rem;               /* 8px - Linear-style */
+    --border: 0 0% 27%;
+    --input: 0 0% 27%;
+    --brand-text: 248 86% 78%;
+    --ring: 0 0% 100%;
+    --radius: 0.25rem;
 
     /* Sidebar — one step darker than canvas for depth (was #040404, effectively pure black) */
-    --sidebar-background: 230 12% 7%;
-    --sidebar-foreground: 240 10% 88%;
-    --sidebar-primary: 248 72% 50%;
+    --sidebar-background: 200 12% 5%;
+    --sidebar-foreground: 0 0% 70%;
+    --sidebar-primary: 263 91% 53%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 230 11% 13%;
-    --sidebar-accent-foreground: 240 10% 90%;
-    --sidebar-border: 230 9% 16%;
-    --sidebar-ring: 248 72% 50%;
+    --sidebar-accent: 210 4% 11%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 4% 14%;
+    --sidebar-ring: 0 0% 100%;
 
     /* Glass & Glow */
-    --glass-bg: 230 11% 8%;
-    --glass-border: 263 91% 40%;
+    --glass-bg: 0 0% 0%;
+    --glass-border: 0 0% 27%;
     --glow-purple: 263 91% 53%;
     --glow-lavender: 263 60% 85%;
 
@@ -87,10 +93,10 @@ All colors MUST be HSL.
     --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
     /* Shadows — Minimal, depth via surface ladder */
-    --shadow-depth: 0 16px 48px rgba(0, 0, 0, 0.5);
-    --shadow-glass: 0 8px 24px rgba(0, 0, 0, 0.4);
-    --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.3);
-    --shadow-glow: 0 0 32px hsl(263 84% 53% / 0.2);
+    --shadow-depth: 0px 8px 32px rgba(0,0,0,0.1);
+    --shadow-glass: 0px 4px 16px rgba(0,0,0,0.1);
+    --shadow-subtle: 0px 2px 8px -4px rgba(0,0,0,0.4);
+    --shadow-glow: none;
 
     --chart-1: 263 84% 53%;
     --chart-2: 280 70% 55%;
@@ -101,60 +107,60 @@ All colors MUST be HSL.
     /* ── Builder workspace surface ladder (dark) ────────────────────────────────────────────────────────────────────
        canvas (page) < stage (preview/code bg) < inset (inputs) < panel (chat) < raised (toolbars) < float (active tab)
        Every step is a visible lightness change, and borders are slate (never white). */
-    --ws-canvas: 230 13% 8.5%;
-    --ws-stage: 230 13% 6.5%;
-    --ws-inset: 230 12% 10%;
-    --ws-panel: 230 11% 12.5%;
-    --ws-raised: 230 10% 16%;
-    --ws-float: 230 10% 21%;
-    --ws-user: 263 38% 19%;
-    --ws-border: 228 11% 25%;
-    --ws-border-strong: 228 12% 33%;
+    --ws-canvas: 200 12% 5%;
+    --ws-stage: 200 12% 5%;
+    --ws-inset: 0 0% 8%;
+    --ws-panel: 210 4% 11%;
+    --ws-raised: 240 4% 14%;
+    --ws-float: 240 5% 17%;
+    --ws-user: 240 4% 14%;
+    --ws-border: 0 0% 27%;
+    --ws-border-strong: 0 0% 53%;
     --ws-shadow-panel: 0 0 0 1px hsl(0 0% 0% / 0.35), 0 14px 36px -14px rgb(0 0 0 / 0.7);
     --ws-shadow-raised: 0 1px 0 hsl(0 0% 100% / 0.04) inset, 0 6px 18px -8px rgb(0 0 0 / 0.65);
     --ws-shadow-float: 0 1px 0 hsl(0 0% 100% / 0.06) inset, 0 3px 10px -2px rgb(0 0 0 / 0.6);
   }
 
   .light {
-    --background: 249 21% 96%;     /* warm paper */
-    --foreground: 226 40% 8%;
-    --card: 249 21% 99%;
-    --card-foreground: 226 40% 8%;
-    --popover: 249 21% 100%;
-    --popover-foreground: 226 40% 8%;
-    --primary: 240 6% 10%;           /* Dark neutral buttons in light mode (was purple) */
+    --background: 60 5% 96%;
+    --foreground: 200 12% 5%;
+    --card: 0 0% 100%;
+    --card-foreground: 200 12% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 12% 5%;
+    --primary: 200 12% 5%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 249 21% 93%;
-    --secondary-foreground: 226 40% 8%;
-    --muted: 249 10% 92%;
-    --muted-foreground: 226 8% 42%;
-    --accent: 226 10% 90%;
-    --accent-foreground: 226 40% 10%;
-    --brand: 248 72% 50%;
-    --brand-text: 248 72% 50%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --cosmic: 347 100% 54%;
+    --secondary: 60 5% 92%;
+    --secondary-foreground: 210 4% 11%;
+    --muted: 60 6% 93%;
+    --muted-foreground: 0 0% 33%;
+    --accent: 60 4% 89%;
+    --accent-foreground: 200 12% 5%;
+    --brand: 263 91% 53%;
+    --brand-text: 263 91% 53%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --cosmic: 347 77% 50%;
     --cosmic-foreground: 0 0% 100%;
-    --success: 142 71% 30%;
+    --success: 142 72% 29%;
     --success-foreground: 0 0% 100%;
-    --warning: 32 95% 38%;
+    --warning: 26 90% 37%;
     --warning-foreground: 0 0% 100%;
-    --info: 221 83% 45%;
+    --info: 224 76% 48%;
     --info-foreground: 0 0% 100%;
-    --border: 226 10% 87%;
-    --input: 249 21% 98%;
-    --ring: 248 72% 50%;
+    --border: 60 2% 83%;
+    --input: 60 1% 60%;
+    --ring: 200 12% 5%;
     --radius: 0.5rem;   /* one radius for both modes (DESIGN.md section 5) */
 
-    --sidebar-background: 249 21% 94%;
-    --sidebar-foreground: 226 10% 35%;
-    --sidebar-primary: 248 72% 50%;
+    --sidebar-background: 60 5% 96%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 263 91% 53%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 249 21% 90%;
-    --sidebar-accent-foreground: 226 40% 8%;
-    --sidebar-border: 226 10% 85%;
-    --sidebar-ring: 248 72% 50%;
+    --sidebar-accent: 60 4% 89%;
+    --sidebar-accent-foreground: 200 12% 5%;
+    --sidebar-border: 60 2% 83%;
+    --sidebar-ring: 200 12% 5%;
 
     --shadow-depth: 0 20px 60px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(0, 0, 0, 0.04);
     --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.06);
@@ -169,18 +175,20 @@ All colors MUST be HSL.
 
     /* ── Builder workspace surface ladder (light) ───────────────────────────────────────────────────────────────────
        Same ladder, inverted: a cool grey canvas so white panels visibly lift; slate borders (never black). */
-    --ws-canvas: 225 20% 93%;
-    --ws-stage: 225 16% 89%;
-    --ws-inset: 225 22% 96.5%;
+    --ws-canvas: 60 5% 96%;
+    --ws-stage: 60 5% 96%;
+    --ws-inset: 60 6% 93%;
     --ws-panel: 0 0% 100%;
-    --ws-raised: 225 30% 98%;
+    --ws-raised: 0 0% 100%;
     --ws-float: 0 0% 100%;
-    --ws-user: 263 85% 95.5%;
-    --ws-border: 225 14% 80%;
-    --ws-border-strong: 225 13% 69%;
+    --ws-user: 60 5% 93%;
+    --ws-border: 60 2% 83%;
+    --ws-border-strong: 60 1% 60%;
     --ws-shadow-panel: 0 0 0 1px hsl(225 20% 20% / 0.04), 0 1px 2px rgb(16 24 40 / 0.06), 0 12px 28px -12px rgb(16 24 40 / 0.2);
     --ws-shadow-raised: 0 1px 2px rgb(16 24 40 / 0.06), 0 6px 14px -8px rgb(16 24 40 / 0.16);
     --ws-shadow-float: 0 1px 2px rgb(16 24 40 / 0.1), 0 3px 8px -2px rgb(16 24 40 / 0.16);
+    --accent-soft: 60 4% 89%;
+    --accent-soft-foreground: 0 0% 20%;
   }
 }
 

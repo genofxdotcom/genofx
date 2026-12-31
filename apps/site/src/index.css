@@ -1,3 +1,9 @@
+@import "@fontsource/figtree/400.css";
+@import "@fontsource/figtree/500.css";
+@import "@fontsource/figtree/600.css";
+@import "@fontsource/figtree/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
 /* Orbitron is self-hosted: public/fonts/fonts.css (loaded from index.html) */
 
 /* Use Tailwind CSS - VSCode may warn about unknown at-rules, but PostCSS will process them correctly */
@@ -11,61 +17,86 @@
 
 @layer base {
   :root {
-    --background: 0 0% 3.5%; /* Black: the page is black, not grey */
-    --foreground: 249 21% 90%; /* #e1dfea */
+    --background: 200 12% 5%;
+    --foreground: 0 0% 100%;
 
-    --card: 0 0% 11%;
-    --card-foreground: 249 21% 90%;
+    --card: 210 4% 11%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 14%;
-    --popover-foreground: 249 21% 90%;
+    --popover: 240 4% 14%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 263 91% 53%; /* #6e1af4 */
-    --primary-foreground: 249 21% 98%;
+    --primary: 210 4% 11%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 18%;
-    --secondary-foreground: 249 21% 85%;
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 70%;
 
-    --muted: 0 0% 22%;
-    --muted-foreground: 249 10% 65%;
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 263 91% 53%; /* #6e1af4 */
-    --accent-foreground: 249 21% 98%;
+    --accent: 240 4% 14%;
+    --accent-foreground: 0 0% 100%;
 
-    --accent-soft: 270 100% 92%;
-    --accent-soft-foreground: 263 91% 40%;
+    --accent-soft: 240 4% 14%;
+    --accent-soft-foreground: 0 0% 70%;
 
     /* Third brand color — cosmic red #FF2D55. Used sparingly as an energy accent
        and as the hue of the floating "needle thread" background on lumina. */
-    --cosmic: 347 100% 59%;            /* #FF2D55 */
+    --cosmic: 349 100% 59%;
     --cosmic-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 26%;
-    --input: 0 0% 12%;
-    --ring: 263 91% 53%;
+    --border: 0 0% 27%;
+    --input: 0 0% 27%;
+    --ring: 0 0% 100%;
 
-    --radius: 0.75rem;
+    --radius: 0.25rem;
 
     /* Glass effect with purple tint */
-    --glass-bg: 0 0% 4.5%;
-    --glass-border: 263 50% 50%;
+    --glass-bg: 0 0% 0%;
+    --glass-border: 0 0% 27%;
 
     /* Purple glow */
     --glow-purple: 263 91% 53%;
-    --glow-lavender: 270 100% 92%;
+    --glow-lavender: 263 60% 85%;
 
     /* Shadows */
-    --shadow-depth: 0 20px 60px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.4);
-    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.5);
-    --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.4);
-    --shadow-glow: 0 0 40px hsl(263 91% 53% / 0.3);
+    --shadow-depth: 0px 8px 32px rgba(0,0,0,0.1);
+    --shadow-glass: 0px 4px 16px rgba(0,0,0,0.1);
+    --shadow-subtle: 0px 2px 8px -4px rgba(0,0,0,0.4);
+    --shadow-glow: none;
 
     /* Transitions */
     --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-spring: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --brand: 263 91% 53%;
+    --brand-text: 248 86% 78%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 43 96% 56%;
+    --warning-foreground: 200 12% 5%;
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+    --sidebar-background: 200 12% 5%;
+    --sidebar-foreground: 0 0% 70%;
+    --sidebar-primary: 263 91% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 4% 11%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 4% 14%;
+    --sidebar-ring: 0 0% 100%;
+    --ws-canvas: 200 12% 5%;
+    --ws-stage: 200 12% 5%;
+    --ws-inset: 0 0% 8%;
+    --ws-panel: 210 4% 11%;
+    --ws-raised: 240 4% 14%;
+    --ws-float: 240 5% 17%;
+    --ws-user: 240 4% 14%;
+    --ws-border: 0 0% 27%;
+    --ws-border-strong: 0 0% 53%;
   }
 
 }

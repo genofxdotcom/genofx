@@ -74,13 +74,19 @@ export default {
           lavender: "hsl(var(--glow-lavender, 270 100% 92%))",
         },
       },
+      // manixh radius scale (DESIGN.md section "Border Radius"): 2 / 3 / 4 / 6 / 8 / 10px. Pixel values, so they do not follow the 14px root.
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        sm: "2px",
+        md: "3px",
+        lg: "4px",
+        xl: "6px",
+        "2xl": "6px",
+        "3xl": "8px",
+        full: "50%",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["JetBrains Mono", "Courier New", "monospace"],
+        sans: ["Figtree", "system-ui", "-apple-system", "sans-serif"],
       },
       // Type scale in pixels. The html root is 14px (index.css), so rem-based Tailwind sizes were 87.5% of their names.
       // Pixels pin the scale: content text is 14px (text-sm), nothing below 12px (text-xs). Spacing stays rem-based.

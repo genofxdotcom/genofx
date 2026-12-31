@@ -3,7 +3,7 @@
 These rules apply to every agent that changes UI in this repo.
 
 ## Before any UI change
-1. Read `DESIGN.md`. It is the source of truth for tokens, type, spacing, radius, motion and accessibility.
+1. Read `../../docs/DESIGN.md`. It is the source of truth for tokens, type, spacing, radius, motion and accessibility.
 2. Read `skills/ui-design/SKILL.md` when a change touches layout, a page composition, or a new component.
 3. Check the current behaviour in the code. Do not trust old screenshots.
 
@@ -13,7 +13,7 @@ These rules apply to every agent that changes UI in this repo.
 - Reuse components in `src/components/ui/`. Refactor them when they are wrong. Do not create a second button,
   dialog, table or card.
 - Content text 14px. No `font-bold`. No `tracking-*`. Sentence-case headings.
-- One radius scale and two shadows (see DESIGN.md sections 5 and 2).
+- One radius scale and two shadows (see ../../docs/DESIGN.md sections 5 and 2).
 - Preserve behaviour: routes, API calls, auth, permissions, data models, business logic. Never add mock data to
   fill a page. Never remove a feature to simplify a screen.
 - Every new interactive control has a visible focus state, an accessible name, and a 44px touch target on mobile.
