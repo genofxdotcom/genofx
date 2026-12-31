@@ -1,0 +1,7 @@
+name = "genofx-hosting-edge"
+main = "index.ts"
+compatibility_date = "2024-09-01"
+account_id = "5b49642f856e69ac463af10e6da43323"
+
+# Route (attached by .github/workflows/deploy-workers.yml): *.genofx.app/*
+# Requires the *.genofx.app DNS record to be PROXIED (orange cloud) so the Worker runs.

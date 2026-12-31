@@ -1,0 +1,23 @@
+{
+  "slug": "crm",
+  "name": "CRM",
+  "short_description": "Customer relationship management",
+  "long_description": "Comprehensive CRM system for managing customer data, sales pipelines, and interactions.",
+  "icon_url": "/apps/icons/manual/crm.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["sales"],
+  "tags": ["crm", "sales", "customers"],
+  "version": "1.0.0",
+  "rating": 4.6,
+  "rating_count": 98,
+  "install_count": 2340,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:crm", "write:crm"],
+  "status": "published",
+  "published_at": "2024-07-20T00:00:00.000Z",
+  "created_at": "2024-07-20T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": false,
+  "installable": true
+}

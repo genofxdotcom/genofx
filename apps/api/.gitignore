@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+logs/
+.DS_Store
+# .env tracked intentionally — push to private repo only
+# Do NOT make this repository public
+hosting-node-key.pem
+console/.wrangler/
+
+# Codebase map (generated artifacts — regenerate with: node map/generate.js)
+map/index.html
+map/nodes/
+
+.env

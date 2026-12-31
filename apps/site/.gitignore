@@ -1,0 +1,10 @@
+node_modules/
+.env
+dist/
+build/
+.DS_Store
+
+# Nested repo clone — should not be tracked by the outer repo
+genofx-lumina-project/
+!dist/
+!dist/**

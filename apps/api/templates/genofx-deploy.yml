@@ -1,0 +1,108 @@
+# GenofX Auto-Deploy — Deploys your function on every push
+# This workflow was added by GenofX. Do not edit unless you know what you're doing.
+#
+# What it does:
+# 1. Installs dependencies
+# 2. Runs build (if script exists)
+# 3. Zips the output
+# 4. Sends it to GenofX for Lambda deployment
+#
+# Required secrets (set in your repo Settings → Secrets):
+#   GENOFX_DEPLOY_TOKEN — Your GenofX deploy token (from Settings → API Keys)
+#   GENOFX_FUNCTION_ID  — The function ID (auto-set by GenofX)
+
+name: GenofX Deploy
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci --omit=dev; 
+          elif [ -f package.json ]; then npm install --omit=dev;
+          fi
+
+      - name: Build (if script exists)
+        run: |
+          if [ -f package.json ] && grep -q '"build"' package.json; then
+            npm run build || echo "Build failed but continuing..."
+          fi
+
+      - name: Create deployment package
+        run: |
+          # Determine output directory
+          if [ -d "dist" ]; then OUTPUT_DIR="dist";
+          elif [ -d "build" ]; then OUTPUT_DIR="build";
+          elif [ -d "out" ]; then OUTPUT_DIR="out";
+          else OUTPUT_DIR="."; fi
+          
+          echo "Deploying from: $OUTPUT_DIR"
+          
+          # Create zip (exclude git, node_modules dev, tests)
+          cd "$OUTPUT_DIR"
+          zip -r /tmp/deploy.zip . \
+            -x "*.git*" \
+            -x "node_modules/.cache/*" \
+            -x "*.test.*" \
+            -x "*.spec.*" \
+            -x "__tests__/*" \
+            -x ".env*" \
+            -x "*.map"
+          
+          echo "Package size: $(du -h /tmp/deploy.zip | cut -f1)"
+
+      - name: Deploy to GenofX
+        env:
+          GENOFX_DEPLOY_TOKEN: ${{ secrets.GENOFX_DEPLOY_TOKEN }}
+          GENOFX_FUNCTION_ID: ${{ secrets.GENOFX_FUNCTION_ID }}
+        run: |
+          if [ -z "$GENOFX_DEPLOY_TOKEN" ] || [ -z "$GENOFX_FUNCTION_ID" ]; then
+            echo "ERROR: Missing GENOFX_DEPLOY_TOKEN or GENOFX_FUNCTION_ID secrets"
+            echo "Set them in your repo → Settings → Secrets → Actions"
+            exit 1
+          fi
+          
+          RESPONSE=$(curl -s -w "\n%{http_code}" \
+            -X POST "https://api.genofx.com/api/functions/${GENOFX_FUNCTION_ID}/deploy-callback" \
+            -H "Authorization: Bearer ${GENOFX_DEPLOY_TOKEN}" \
+            -H "Content-Type: application/zip" \
+            --data-binary @/tmp/deploy.zip \
+            --max-time 60)
+          
+          HTTP_CODE=$(echo "$RESPONSE" | tail -1)
+          BODY=$(echo "$RESPONSE" | head -n -1)
+          
+          echo "Response: $BODY"
+          
+          if [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 300 ]; then
+            echo "✅ Deployed successfully to GenofX"
+            echo "$BODY" | jq -r '.url // empty' | xargs -I{} echo "Live at: {}"
+          else
+            echo "❌ Deploy failed (HTTP $HTTP_CODE)"
+            echo "$BODY"
+            exit 1
+          fi
+
+      - name: Post-deploy status
+        if: always()
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            echo "🚀 Function deployed and live"
+          else
+            echo "⚠️ Deployment had issues — check logs above"
+          fi

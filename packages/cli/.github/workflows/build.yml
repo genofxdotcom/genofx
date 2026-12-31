@@ -1,0 +1,246 @@
+name: Build and Release GenofX CLI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/genofx-cli/**'
+      - '.github/workflows/cli-build.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'backend/genofx-cli/**'
+  release:
+    types: [created]
+
+env:
+  NODE_VERSION: '18'
+
+jobs:
+  test:
+    name: Test CLI
+    runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: backend/genofx-cli
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: 'backend/genofx-cli/package-lock.json'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run tests
+        run: |
+          # Set mock mode for testing
+          export GENOFX_CLI_MOCK=true
+          ./test-cli.sh
+      
+      - name: Lint JavaScript
+        run: npx eslint src/ --ext .js
+
+  build:
+    name: Build CLI for all platforms
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.event_name == 'push' || github.event_name == 'release'
+    
+    defaults:
+      run:
+        working-directory: backend/genofx-cli
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: 'backend/genofx-cli/package-lock.json'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Build CLI
+        run: node build.js
+      
+      - name: List build artifacts
+        run: ls -la *.tgz
+      
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: genofx-cli-builds
+          path: backend/genofx-cli/genofx-cli-*.tgz
+          retention-days: 7
+
+  publish-r2:
+    name: Publish to Cloudflare R2
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'push' || github.event_name == 'release'
+    
+    defaults:
+      run:
+        working-directory: backend/genofx-cli
+    
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_R2_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}
+      CLOUDFLARE_R2_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_R2_SECRET_ACCESS_KEY }}
+      CLOUDFLARE_R2_BUCKET: ${{ secrets.CLOUDFLARE_R2_BUCKET || 'genofx-cli' }}
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: genofx-cli-builds
+      
+      - name: Setup R2 CLI
+        run: |
+          # Install AWS CLI for R2 compatibility
+          pip install awscli
+          
+          # Configure R2 endpoint
+          mkdir -p ~/.aws
+          cat > ~/.aws/config << EOF
+          [default]
+          region=auto
+          endpoint_url=https://${{ env.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          EOF
+          
+          cat > ~/.aws/credentials << EOF
+          [default]
+          aws_access_key_id=${{ env.CLOUDFLARE_R2_ACCESS_KEY_ID }}
+          aws_secret_access_key=${{ env.CLOUDFLARE_R2_SECRET_ACCESS_KEY }}
+          EOF
+      
+      - name: Upload to R2 bucket
+        run: |
+          # Upload all tar files
+          for file in genofx-cli-*.tgz; do
+            echo "Uploading $file to R2 bucket ${{ env.CLOUDFLARE_R2_BUCKET }}"
+            aws s3 cp "$file" "s3://${{ env.CLOUDFLARE_R2_BUCKET }}/$file" --endpoint-url="https://${{ env.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+          done
+          
+          # Create latest symlink
+          LATEST_FILE=$(ls -t genofx-cli-*.tgz | head -1)
+          echo "Setting latest to: $LATEST_FILE"
+          aws s3 cp "s3://${{ env.CLOUDFLARE_R2_BUCKET }}/$LATEST_FILE" "s3://${{ env.CLOUDFLARE_R2_BUCKET }}/genofx-cli-latest.tgz" --endpoint-url="https://${{ env.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+          
+          # Create platform-specific latest symlinks
+          for platform in linux-x64 darwin-x64 win32-x64; do
+            PLATFORM_FILE=$(ls genofx-cli-*-${platform}.tgz 2>/dev/null | head -1)
+            if [ -n "$PLATFORM_FILE" ]; then
+              echo "Setting latest-${platform} to: $PLATFORM_FILE"
+              aws s3 cp "s3://${{ env.CLOUDFLARE_R2_BUCKET }}/$PLATFORM_FILE" "s3://${{ env.CLOUDFLARE_R2_BUCKET }}/genofx-cli-latest-${platform}.tgz" --endpoint-url="https://${{ env.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+            fi
+          done
+      
+      - name: Create install script
+        run: |
+          # Create install script that downloads from R2
+          cat > install.sh << 'EOF'
+          #!/bin/bash
+          
+          set -e
+          
+          echo "🚀 Installing GenofX CLI..."
+          
+          # Determine platform
+          case "$(uname -s)" in
+            Linux*)
+              PLATFORM="linux-x64"
+              ;;
+            Darwin*)
+              PLATFORM="darwin-x64"
+              ;;
+            CYGWIN*|MINGW32*|MSYS*|MINGW*)
+              PLATFORM="win32-x64"
+              ;;
+            *)
+              echo "❌ Unsupported platform: $(uname -s)"
+              exit 1
+              ;;
+          esac
+          
+          # Download URL from R2 bucket (public URL)
+          DOWNLOAD_URL="https://pub-<R2_BUCKET_ID>.r2.dev/genofx-cli-latest-${PLATFORM}.tgz"
+          
+          echo "📦 Downloading for ${PLATFORM}..."
+          curl -sSL "$DOWNLOAD_URL" -o genofx-cli-latest.tgz
+          
+          # Extract to /usr/local/bin or ~/.genofx/bin
+          if [ "$EUID" -eq 0 ]; then
+            INSTALL_DIR="/usr/local/lib/genofx"
+            BIN_DIR="/usr/local/bin"
+          else
+            INSTALL_DIR="$HOME/.genofx/cli"
+            BIN_DIR="$HOME/.local/bin"
+            mkdir -p "$BIN_DIR"
+          fi
+          
+          echo "📂 Installing to ${INSTALL_DIR}..."
+          mkdir -p "$INSTALL_DIR"
+          tar -xzf genofx-cli-latest.tgz -C "$INSTALL_DIR"
+          
+          # Create symlink
+          ln -sf "$INSTALL_DIR/bin/genofx.js" "$BIN_DIR/genofx"
+          chmod +x "$INSTALL_DIR/bin/genofx.js"
+          
+          # Cleanup
+          rm genofx-cli-latest.tgz
+          
+          echo "✅ GenofX CLI installed successfully!"
+          echo "📝 Run 'genofx --help' to get started"
+          EOF
+          
+          # Upload install script to R2
+          aws s3 cp install.sh "s3://${{ env.CLOUDFLARE_R2_BUCKET }}/install.sh" --endpoint-url="https://${{ env.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com" --content-type "text/x-shellscript"
+          
+          # Also create a simple one-liner install
+          cat > install-one-liner.sh << 'EOF'
+          #!/bin/bash
+          curl -sSL https://pub-<R2_BUCKET_ID>.r2.dev/install.sh | bash
+          EOF
+          
+          aws s3 cp install-one-liner.sh "s3://${{ env.CLOUDFLARE_R2_BUCKET }}/install-one-liner.sh" --endpoint-url="https://${{ env.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com" --content-type "text/x-shellscript"
+
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    needs: [test, build]
+    if: github.event_name == 'release'
+    
+    defaults:
+      run:
+        working-directory: backend/genofx-cli
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: genofx-cli-builds
+      
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: genofx-cli-*.tgz
+          generate_release_notes: true

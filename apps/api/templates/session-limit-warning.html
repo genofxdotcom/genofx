@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session Limit Reached</title>
+</head>
+<body style="margin:0;padding:0;background:#09090b;color:#e5e7eb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#09090b;padding:32px 16px;">
+    <tr><td align="center">
+      <table width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#141414;border:1px solid #262626;border-radius:12px;overflow:hidden;">
+        <tr><td style="padding:24px 32px;border-bottom:1px solid #262626;text-align:center;">
+          <span style="font-size:20px;font-weight:700;color:#e5e7eb;letter-spacing:-0.5px;">GenofX</span>
+        </td></tr>
+        <tr><td style="padding:32px;">
+          <h1 style="font-size:20px;font-weight:600;margin:0 0 16px;color:#e5e7eb;">Session Limit Reached</h1>
+          <p style="margin:0 0 12px;line-height:1.6;color:#d1d5db;font-size:14px;">Hi {{userName}},</p>
+          <p style="margin:0 0 12px;line-height:1.6;color:#d1d5db;font-size:14px;">You've reached your maximum concurrent session limit on your <strong>{{tier}}</strong> plan. You currently have <strong>{{activeCount}}</strong> active session(s) out of a maximum of <strong>{{maxSessions}}</strong> allowed.</p>
+          <p style="margin:0 0 12px;line-height:1.6;color:#d1d5db;font-size:14px;">To launch a new application, please close one of your running sessions first.</p>
+          <table cellpadding="0" cellspacing="0" style="margin:24px 0;">
+            <tr><td style="background:#7dd3fc;border-radius:8px;">
+              <a href="https://dash.genofx.com/software" target="_blank" rel="noopener" style="display:inline-block;padding:12px 24px;color:#09090b;text-decoration:none;font-weight:600;font-size:14px;">Manage Sessions</a>
+            </td></tr>
+          </table>
+        </td></tr>
+        <tr><td style="padding:16px 32px;border-top:1px solid #262626;color:#9ca3af;font-size:12px;">
+          <p style="margin:0 0 8px;">You're receiving this because you have an account on GenofX.</p>
+          <p style="margin:0;"><a href="https://dash.genofx.com/settings/notifications" style="color:#7dd3fc;text-decoration:none;">Manage email preferences</a></p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

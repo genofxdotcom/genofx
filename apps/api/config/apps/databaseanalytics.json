@@ -1,0 +1,23 @@
+{
+  "slug": "databaseanalytics",
+  "name": "Database Analytics",
+  "short_description": "Analytics for database performance",
+  "long_description": "Monitor database query performance, table statistics, and storage usage with detailed analytics.",
+  "icon_url": "/apps/icons/manual/databaseanalytics.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["analytics"],
+  "tags": ["database", "analytics", "performance"],
+  "version": "1.0.0",
+  "rating": 4.3,
+  "rating_count": 32,
+  "install_count": 750,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:database"],
+  "status": "published",
+  "published_at": "2024-08-15T00:00:00.000Z",
+  "created_at": "2024-08-15T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": false,
+  "installable": true
+}

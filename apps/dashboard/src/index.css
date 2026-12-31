@@ -1,0 +1,1099 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  html, body {
+    overscroll-behavior: none;
+  }
+
+  :root {
+    /* GenofX Dark Theme — soft charcoal surface ladder (eye-comfortable, NOT pitch black).
+       Basis: Material dark-theme guidance (base ≈ #121212, never #000 — pure black causes halation and
+       makes content float in a void; depth = lighter surfaces, not shadows) + Radix's 12-step roles
+       (1 app bg · 2 card/sidebar · 3–5 component states · 6–7 borders · 11–12 text).
+       Hue 230 / sat ~10% keeps the cool GenofX tint. Primary text on --background = 15.7:1;
+       --muted-foreground ≥ 4.7:1 on every surface (WCAG AA). */
+    /* Accent: GenofX purple (#6E1AF4 / hsl 263 91% 53%) */
+    /* Text: Light lavender-gray hierarchy */
+
+    --background: 240 4% 10%;        /* z0 canvas: dark grey, lifted so the dashboard is not near-black */
+    --foreground: 240 10% 95%;        /* #f1f1f4 - Primary text */
+
+    --card: 240 4% 14%;             /* z2 reading plane (was 13%: too close to the canvas) */
+    --card-foreground: 240 10% 95%;
+
+    --popover: 230 11% 19%;          /* z3 floats above cards */
+    --popover-foreground: 240 10% 95%;
+
+    --primary: 0 0% 100%;            /* White primary buttons (was brand purple) */
+    --primary-foreground: 240 6% 10%; /* Near-black text on white buttons */
+
+    --secondary: 230 10% 17%;        /* hover surface */
+    --secondary-foreground: 240 10% 90%;
+
+    --muted: 230 9% 16%;            /* muted container */
+    --muted-foreground: 235 8% 58%;  /* subtle text */
+
+    --accent: 230 11% 22%;          /* neutral slate — purple is brand-only now (see --brand) */
+    --accent-foreground: 240 10% 97%;
+    --brand: 248 72% 50%;           /* UI accent: deep cool indigo (was #6E1AF4). The logo keeps its purple. */
+
+    --accent-soft: 230 10% 20%;
+    --accent-soft-foreground: 240 10% 85%;
+
+    /* Third brand color — cosmic red #FF2D55. Used sparingly as an energy accent
+       (critical callouts, highlights). The dash does NOT use the animated thread. */
+    --cosmic: 347 100% 59%;
+    --cosmic-foreground: 0 0% 100%;
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 240 10% 10%;
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 9% 22%;           /* structural hairline */
+    --input: 230 12% 48%;           /* input border: 3:1 against the surface (WCAG 1.4.11); fill is --background */
+    --brand-text: 248 85% 78%;       /* accent as TEXT on dark (7.0:1) */
+    --ring: 248 72% 50%;
+    --radius: 0.5rem;               /* 8px - Linear-style */
+
+    /* Sidebar — one step darker than canvas for depth (was #040404, effectively pure black) */
+    --sidebar-background: 230 12% 7%;
+    --sidebar-foreground: 240 10% 88%;
+    --sidebar-primary: 248 72% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 230 11% 13%;
+    --sidebar-accent-foreground: 240 10% 90%;
+    --sidebar-border: 230 9% 16%;
+    --sidebar-ring: 248 72% 50%;
+
+    /* Glass & Glow */
+    --glass-bg: 230 11% 8%;
+    --glass-border: 263 91% 40%;
+    --glow-purple: 263 91% 53%;
+    --glow-lavender: 263 60% 85%;
+
+    /* Transitions */
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Shadows — Minimal, depth via surface ladder */
+    --shadow-depth: 0 16px 48px rgba(0, 0, 0, 0.5);
+    --shadow-glass: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 32px hsl(263 84% 53% / 0.2);
+
+    --chart-1: 263 84% 53%;
+    --chart-2: 280 70% 55%;
+    --chart-3: 250 70% 55%;
+    --chart-4: 200 70% 55%;
+    --chart-5: 320 70% 55%;
+
+    /* ── Builder workspace surface ladder (dark) ────────────────────────────────────────────────────────────────────
+       canvas (page) < stage (preview/code bg) < inset (inputs) < panel (chat) < raised (toolbars) < float (active tab)
+       Every step is a visible lightness change, and borders are slate (never white). */
+    --ws-canvas: 230 13% 8.5%;
+    --ws-stage: 230 13% 6.5%;
+    --ws-inset: 230 12% 10%;
+    --ws-panel: 230 11% 12.5%;
+    --ws-raised: 230 10% 16%;
+    --ws-float: 230 10% 21%;
+    --ws-user: 263 38% 19%;
+    --ws-border: 228 11% 25%;
+    --ws-border-strong: 228 12% 33%;
+    --ws-shadow-panel: 0 0 0 1px hsl(0 0% 0% / 0.35), 0 14px 36px -14px rgb(0 0 0 / 0.7);
+    --ws-shadow-raised: 0 1px 0 hsl(0 0% 100% / 0.04) inset, 0 6px 18px -8px rgb(0 0 0 / 0.65);
+    --ws-shadow-float: 0 1px 0 hsl(0 0% 100% / 0.06) inset, 0 3px 10px -2px rgb(0 0 0 / 0.6);
+  }
+
+  .light {
+    --background: 249 21% 96%;     /* warm paper */
+    --foreground: 226 40% 8%;
+    --card: 249 21% 99%;
+    --card-foreground: 226 40% 8%;
+    --popover: 249 21% 100%;
+    --popover-foreground: 226 40% 8%;
+    --primary: 240 6% 10%;           /* Dark neutral buttons in light mode (was purple) */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 249 21% 93%;
+    --secondary-foreground: 226 40% 8%;
+    --muted: 249 10% 92%;
+    --muted-foreground: 226 8% 42%;
+    --accent: 226 10% 90%;
+    --accent-foreground: 226 40% 10%;
+    --brand: 248 72% 50%;
+    --brand-text: 248 72% 50%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --cosmic: 347 100% 54%;
+    --cosmic-foreground: 0 0% 100%;
+    --success: 142 71% 30%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 95% 38%;
+    --warning-foreground: 0 0% 100%;
+    --info: 221 83% 45%;
+    --info-foreground: 0 0% 100%;
+    --border: 226 10% 87%;
+    --input: 249 21% 98%;
+    --ring: 248 72% 50%;
+    --radius: 0.5rem;   /* one radius for both modes (DESIGN.md section 5) */
+
+    --sidebar-background: 249 21% 94%;
+    --sidebar-foreground: 226 10% 35%;
+    --sidebar-primary: 248 72% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 249 21% 90%;
+    --sidebar-accent-foreground: 226 40% 8%;
+    --sidebar-border: 226 10% 85%;
+    --sidebar-ring: 248 72% 50%;
+
+    --shadow-depth: 0 20px 60px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(0, 0, 0, 0.04);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.06);
+    --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.05);
+    --shadow-glow: 0 0 40px hsl(263 91% 53% / 0.15);
+
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+    /* ── Builder workspace surface ladder (light) ───────────────────────────────────────────────────────────────────
+       Same ladder, inverted: a cool grey canvas so white panels visibly lift; slate borders (never black). */
+    --ws-canvas: 225 20% 93%;
+    --ws-stage: 225 16% 89%;
+    --ws-inset: 225 22% 96.5%;
+    --ws-panel: 0 0% 100%;
+    --ws-raised: 225 30% 98%;
+    --ws-float: 0 0% 100%;
+    --ws-user: 263 85% 95.5%;
+    --ws-border: 225 14% 80%;
+    --ws-border-strong: 225 13% 69%;
+    --ws-shadow-panel: 0 0 0 1px hsl(225 20% 20% / 0.04), 0 1px 2px rgb(16 24 40 / 0.06), 0 12px 28px -12px rgb(16 24 40 / 0.2);
+    --ws-shadow-raised: 0 1px 2px rgb(16 24 40 / 0.06), 0 6px 14px -8px rgb(16 24 40 / 0.16);
+    --ws-shadow-float: 0 1px 2px rgb(16 24 40 / 0.1), 0 3px 8px -2px rgb(16 24 40 / 0.16);
+  }
+}
+
+@layer base {
+  html {
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Global background — grainy gradient with high intensity */
+  .global-purple-bg {
+    background:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 30% 20%, hsl(270 60% 20% / 0.5), transparent 60%),
+      radial-gradient(ellipse at 70% 80%, hsl(250 50% 15% / 0.4), transparent 50%),
+      radial-gradient(ellipse at 50% 50%, hsl(280 40% 10% / 0.3), transparent 70%),
+      hsl(var(--background));
+    background-attachment: fixed;
+  }
+
+  body {
+    @apply text-foreground font-sans bg-background;
+    min-height: 100vh;
+  }
+
+  /* Removed unused pseudo-elements */
+
+  /* Ensure light mode doesn't have it if unwanted, but user said "remain as light/dark mode but i wanna add this color". 
+     Usually marketing sites have it in Dark. I'll limit to dark if it looks weird in light, but typically "global" means global.
+     However, white bg + purple glow might look odd. I'll stick to universal for now as requested "in whole app". 
+     But to be safe/premium, I will make it more subtle or only visible in dark mode if standard practice, 
+     BUT user said "remain as light/dark mode but i wanna add this color... glows of this at background".
+     I will add it to body universally but maybe tweak opacity for light.
+     Actually, let's just add it universally as requested.
+  */
+}
+
+@media (max-width: 768px) {
+  img[src="/primary-logo.png"] {
+    height: 4vh !important;
+  }
+}
+
+.community-shadow {
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
+}
+
+.dark .community-shadow {
+  filter: drop-shadow(0 24px 40px rgba(255, 255, 255, 0.35));
+}
+
+@layer components {
+  /* ── Builder workspace surfaces (see the ladder in :root / .light). Use these instead of bg-card/NN, which collapses
+        into one shade because a low-alpha white over a near-white (or near-black) page is invisible. ── */
+  .ws-canvas  { background-color: hsl(var(--ws-canvas)); }
+  .ws-stage   { background-color: hsl(var(--ws-stage)); }
+  .ws-panel   { background-color: hsl(var(--ws-panel)); border: 1px solid hsl(var(--ws-border)); box-shadow: var(--ws-shadow-panel); }
+  .ws-raised  { background-color: hsl(var(--ws-raised)); border-color: hsl(var(--ws-border)); }
+  .ws-bar     { background-color: hsl(var(--ws-raised)); border-bottom: 1px solid hsl(var(--ws-border)); box-shadow: var(--ws-shadow-raised); }
+  .ws-bar-top { background-color: hsl(var(--ws-raised)); border-top: 1px solid hsl(var(--ws-border)); }
+  .ws-divider { border-color: hsl(var(--ws-border)); }
+  .ws-inset   { background-color: hsl(var(--ws-inset)); border: 1px solid hsl(var(--ws-border)); }
+  .ws-inset:hover { border-color: hsl(var(--ws-border-strong)); }
+  .ws-inset:focus { border-color: hsl(var(--accent) / 0.65); box-shadow: 0 0 0 3px hsl(var(--accent) / 0.16); outline: none; }
+  .ws-card    { background-color: hsl(var(--ws-raised)); border: 1px solid hsl(var(--ws-border)); box-shadow: var(--ws-shadow-raised); }
+  .ws-chip    { background-color: hsl(var(--ws-float)); border: 1px solid hsl(var(--ws-border-strong)); }
+  .ws-bubble-user { background-color: hsl(var(--ws-user)); border: 1px solid hsl(var(--accent) / 0.4); box-shadow: var(--ws-shadow-raised); }
+  .ws-bubble-ai   { background-color: hsl(var(--ws-raised)); border: 1px solid hsl(var(--ws-border)); box-shadow: var(--ws-shadow-raised); }
+  /* segmented control: the track is inset, the active segment lifts */
+  .ws-seg        { background-color: hsl(var(--ws-inset)); border: 1px solid hsl(var(--ws-border)); }
+  .ws-seg-active { background-color: hsl(var(--ws-float)); color: hsl(var(--foreground)); border: 1px solid hsl(var(--ws-border-strong)); box-shadow: var(--ws-shadow-float); }
+  .ws-hover:hover { background-color: hsl(var(--ws-float)); }
+  /* code editors draw a browser-default (white) focus outline; use the slate border instead */
+  .cm-editor.cm-focused, .monaco-editor, textarea.ws-code:focus { outline: 1px solid hsl(var(--ws-border-strong)) !important; }
+  /* Button Hover Color Standardization - Theme-Aware Colors */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:bg-accent/90 transition-colors;
+  }
+
+  .btn-outline {
+    @apply border border-border hover:border-accent hover:text-accent transition-colors;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-accent/10 hover:text-accent transition-colors;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    /* Lumina-style glassmorphism */
+    @apply bg-white/70 dark:bg-background/70 border-border/50 backdrop-blur-md;
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass {
+    background: hsl(var(--glass-bg) / 0.6);
+    backdrop-filter: blur(16px) saturate(1.8);
+    border: 1px solid hsl(var(--glass-border) / 0.15);
+  }
+
+  .glass-intense {
+    background: hsl(var(--glass-bg) / 0.8);
+    backdrop-filter: blur(24px) saturate(2);
+    border: 1px solid hsl(var(--glass-border) / 0.25);
+  }
+
+  /* Lumina hover lift effect — smooth 8px rise with glow shadow */
+  .hover-lift {
+    transition: transform 0.35s var(--transition-spring), box-shadow 0.35s var(--transition-smooth);
+  }
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-depth), var(--shadow-glow);
+  }
+
+  /* Rule 3: Search Bar Style provided by user */
+  /* Rule 3: Search Bar Style provided by user */
+  .search-input-wrapper {
+    @apply relative flex items-center w-full justify-center transition-all duration-300;
+  }
+
+  .search-input-wrapper:focus-within {
+    @apply justify-start;
+  }
+
+  .search-input {
+    @apply w-full bg-muted dark:bg-muted/40 hover:bg-muted/90 dark:hover:bg-muted/60 transition-all duration-300 border border-border/50 rounded-full h-10 px-4 text-center text-sm focus-visible:ring-1 focus-visible:ring-primary/20 focus-visible:border-primary/30 placeholder:text-muted-foreground/70;
+    line-height: normal;
+  }
+
+  /* When input is focused or has content, move text left */
+  .search-input:focus,
+  .search-input:not(:placeholder-shown) {
+    @apply text-left pl-10;
+  }
+
+  .search-icon {
+    @apply absolute left-[calc(50%-40px)] transform -translate-x-1/2 w-4 h-4 text-muted-foreground pointer-events-none transition-all duration-300 z-10;
+  }
+
+  /* When wrapper has focus or input has content, move icon left */
+  .search-input-wrapper:focus-within .search-icon,
+  .search-input-wrapper:has(input:not(:placeholder-shown)) .search-icon {
+    @apply left-3 translate-x-0;
+  }
+
+  .search-input-wrapper:focus-within .search-input,
+  .search-input-wrapper:has(input:not(:placeholder-shown)) .search-input {
+    @apply text-left pl-10;
+  }
+
+  .glow-move {
+    animation: glowPulse 12s ease-in-out infinite;
+    will-change: transform, opacity, filter;
+  }
+
+  .glow-parallax-1 {
+    transform: translate3d(0, calc(var(--scroll-y, 0) * 0.05px), 0);
+  }
+
+  .glow-parallax-2 {
+    transform: translate3d(0, calc(var(--scroll-y, 0) * -0.04px), 0);
+  }
+
+  .glow-parallax-3 {
+    transform: translate3d(0, calc(var(--scroll-y, 0) * 0.02px), 0);
+  }
+}
+
+@keyframes glowPulse {
+  0% {
+    opacity: 0.15;
+  }
+
+  50% {
+    opacity: 0.28;
+  }
+
+  100% {
+    opacity: 0.15;
+  }
+}
+
+/* Lumina-style animation keyframes */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s var(--transition-smooth) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s var(--transition-spring) both;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 25%, hsl(var(--accent) / 0.08) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@media (max-width: 768px) {
+  .react-grid-item {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  /* Removed font-size: 13px to allow normal sizing on mobile */
+}
+
+/* React Grid Layout Styles */
+.react-grid-layout {
+  position: relative;
+  transition: height 200ms ease;
+}
+
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+}
+
+.react-grid-item img {
+  pointer-events: none;
+  user-select: none;
+}
+
+.react-grid-item>.react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+}
+
+.react-grid-item>.react-resizable-handle::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.react-resizable-hide>.react-resizable-handle {
+  display: none;
+}
+
+.react-grid-item>.react-resizable-handle.react-resizable-handle-sw {
+  bottom: 0;
+  left: 0;
+  cursor: sw-resize;
+  transform: rotate(90deg);
+}
+
+.react-grid-item>.react-resizable-handle.react-resizable-handle-se {
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+}
+
+.react-grid-item>.react-resizable-handle.react-resizable-handle-nw {
+  top: 0;
+  left: 0;
+  cursor: nw-resize;
+  transform: rotate(180deg);
+}
+
+.react-grid-item>.react-resizable-handle.react-resizable-handle-ne {
+  top: 0;
+  right: 0;
+  cursor: ne-resize;
+  transform: rotate(270deg);
+}
+
+.react-grid-item>.react-resizable-handle.react-resizable-handle-w,
+.react-grid-item>.react-resizable-handle.react-resizable-handle-e {
+  top: 50%;
+  margin-top: -10px;
+  cursor: ew-resize;
+}
+
+.react-grid-item>.react-resizable-handle.react-resizable-handle-w {
+  left: 0;
+  transform: rotate(135deg);
+}
+
+.react-grid-item>.react-resizable-handle.react-resizable-handle-e {
+  right: 0;
+  transform: rotate(315deg);
+}
+
+.react-grid-item>.react-resizable-handle.react-resizable-handle-n,
+.react-grid-item>.react-resizable-handle.react-resizable-handle-s {
+  left: 50%;
+  margin-left: -10px;
+  cursor: ns-resize;
+}
+
+.react-grid-item>.react-resizable-handle.react-resizable-handle-n {
+  top: 0;
+  transform: rotate(225deg);
+}
+
+.react-grid-item>.react-resizable-handle.react-resizable-handle-s {
+  bottom: 0;
+  transform: rotate(45deg);
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: hsl(var(--primary) / 0.15);
+  opacity: 0.2;
+  transition-duration: 100ms;
+  z-index: 2;
+  border: 2px dashed hsl(var(--primary));
+  border-radius: 0.5rem;
+}
+
+.react-grid-item.resizing {
+  transition: none;
+  z-index: 100;
+  will-change: width, height;
+}
+
+.react-grid-item.static {
+  background-color: #ccc;
+}
+
+.react-grid-item.dropping {
+  visibility: hidden;
+}
+
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 100;
+  will-change: transform;
+}
+
+.subtle-shadow {
+  box-shadow: var(--shadow-subtle);
+}
+
+.card-shadow {
+  box-shadow: var(--shadow-card);
+  transform: translateY(0);
+  transition: box-shadow 150ms ease, transform 150ms ease;
+}
+
+.card-shadow:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+/* Hide scrollbars while allowing scroll */
+.no-scrollbar {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE 10+ */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  /* Chrome/Safari */
+}
+
+/* Global scrollbar styling: show only the thumb, transparent track */
+* {
+  scrollbar-width: thin;
+  /* Firefox */
+  scrollbar-color: hsl(var(--border)) transparent;
+  /* thumb color, transparent track */
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 9999px;
+}
+
+/* Craft.js Indicators */
+.craft-indicator {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  border-top: 2px solid hsl(var(--primary));
+  margin-top: -1px;
+}
+
+.craft-indicator:after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  background: hsl(var(--primary));
+  border-radius: 100%;
+}
+
+.craft-indicator:before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  background: hsl(var(--primary));
+  border-radius: 100%;
+}
+
+/* UI Builder Visuals */
+.craft-node-hover {
+  outline: 1px dashed hsl(var(--primary));
+  outline-offset: -1px;
+}
+
+.craft-node-selected {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: -2px;
+  /* position: relative; Removed to prevent layout shifts, RenderNode wrapper handles it */
+}/* Yoopta Dark Mode Essential Fixes (Hardcoded High Contrast) */
+
+/* 1. Main Menu / Popovers - Force Dark Grey BG, White Text */
+.dark .yoopta-popover, .dark .yoopta-menu, .dark .yoo-menu-list, .dark [data-yoopta-menu], .dark [role="menu"] {
+  background-color: hsl(var(--popover)) !important;
+  color: hsl(var(--popover-foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+}/* 2. Menu Items - Default State */
+/* 2. Menu Items - Default State */
+.dark .yoopta-menu-item, .dark [role="menuitem"], .dark .yoo-menu-item {
+  color: hsl(var(--popover-foreground)) !important;
+  background-color: transparent !important;
+}/* 3. Menu Items - Hover/Active State */
+/* 3. Menu Items - Hover/Active State */
+.dark .yoopta-menu-item:hover, .dark [role="menuitem"]:hover, .dark [data-highlighted], .dark .yoo-menu-item[data-active="true"] {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}/* 4. Content Content Blocks - Transparent BG */
+/* 4. Content Content Blocks - Transparent BG */
+.dark .yoopta-block {
+  background-color: transparent !important;
+  color: inherit !important;
+}/* 5. Inputs (e.g. Link Tool) - Dark BG */
+/* 5. Inputs (e.g. Link Tool) - Dark BG */
+.dark .yoopta-editor input, .dark .yoopta-editor textarea {
+  background-color: hsl(var(--input)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}/* 6. Action Menu Trigger (Plus Button) & Drag Handle */
+/* 6. Action Menu Trigger (Plus Button) & Drag Handle */
+.dark .yoopta-action-menu-trigger, .dark .yoopta-drag-handle {
+  color: hsl(var(--muted-foreground)) !important;
+  opacity: 1 !important;
+}.dark .yoopta-action-menu-trigger:hover, .dark .yoopta-drag-handle:hover {
+  color: hsl(var(--primary-foreground)) !important;
+  background-color: hsl(var(--primary)) !important;
+}/* 7. Code Blocks / Callouts - Distinct Dark Background */
+/* 7. Code Blocks / Callouts - Distinct Dark Background */
+.dark .yoopta-code-block, .dark .yoopta-callout {
+  background-color: hsl(var(--muted)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Wrapper for positioning the label */
+.craft-node-wrapper {
+  position: relative;
+  display: block;
+  /* Ensure it wraps block elements properly */
+}
+
+.craft-node-label {
+  position: absolute;
+  top: -24px;
+  left: -2px;
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  padding: 3px 8px;
+  border-radius: 4px 4px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  z-index: 999;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.craft-root-canvas {
+  background-color: hsl(var(--background));
+  background-image: radial-gradient(hsl(var(--muted-foreground)/0.15) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Tiptap Editor Styles */
+.ProseMirror {
+  outline: none;
+}
+
+/* Placeholder text */
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: hsl(var(--muted-foreground));
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Drag Handle Styles */
+.ProseMirror .drag-handle-wrapper {
+  position: absolute;
+  left: -2rem;
+  top: 0;
+  opacity: 0;
+  transition: opacity 150ms ease;
+  z-index: 10;
+}
+
+.ProseMirror .has-focus .drag-handle-wrapper,
+.ProseMirror *:hover>.drag-handle-wrapper {
+  opacity: 1;
+}
+
+.ProseMirror .drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Corrected from justify-center */
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  cursor: grab;
+  transition: background-color 150ms ease;
+}
+
+.ProseMirror .drag-handle:hover {
+  background-color: hsl(var(--muted) / 0.8);
+}
+
+.ProseMirror .drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Block wrapper for drag handle positioning */
+.ProseMirror>* {
+  position: relative;
+}
+
+/* Visual drag handle - REMOVED to avoid conflict with explicit React component handles */
+/* .ProseMirror>*::before { ... } */
+
+/* Drop indicator - blue line */
+.ProseMirror .drop-cursor {
+  position: relative;
+  pointer-events: none;
+}
+
+.ProseMirror .drop-cursor::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: hsl(var(--primary));
+  border-radius: 1px;
+}
+
+/* Placeholder Fix: Use absolute position to avoid cursor overlap */
+.ProseMirror .is-empty::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Prose styling with theme support */
+.prose {
+  color: hsl(var(--foreground));
+  max-width: 65ch;
+}
+
+.prose h1 {
+  color: hsl(var(--foreground));
+  font-weight: 800;
+  font-size: 2.25em;
+  margin-top: 0;
+  margin-bottom: 0.8888889em;
+  line-height: 1.1111111;
+}
+
+.prose h2 {
+  color: hsl(var(--foreground));
+  font-weight: 700;
+  font-size: 1.5em;
+  margin-top: 2em;
+  margin-bottom: 1em;
+  line-height: 1.3333333;
+}
+
+.prose h3 {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  font-size: 1.25em;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  line-height: 1.6;
+}
+
+.prose p {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+
+.prose strong {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
+.prose code {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--muted));
+  padding: 0.2em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}
+
+.prose blockquote {
+  font-weight: 500;
+  font-style: italic;
+  color: hsl(var(--foreground));
+  border-left: 0.25rem solid hsl(var(--border));
+  padding-left: 1em;
+  margin-top: 1.6em;
+  margin-bottom: 1.6em;
+}
+
+.prose ul,
+.prose ol {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+  padding-left: 1.625em;
+}
+
+.prose li {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose hr {
+  border-color: hsl(var(--border));
+  margin-top: 3em;
+  margin-bottom: 3em;
+}
+
+/* BlockNote Theme Integration (App Match) */
+.bn-container[data-color-scheme="dark"] {
+  /* Editor Background (Transparent) */
+  --bn-colors-editor-background: transparent !important;
+
+  /* Text Color */
+  --bn-colors-editor-text: hsl(var(--foreground)) !important;
+
+  /* Menus / Popovers (Match App Popovers) */
+  --bn-colors-menu-background: hsl(var(--popover)) !important;
+  --bn-colors-menu-text: hsl(var(--popover-foreground)) !important;
+  --bn-colors-menu-border: hsl(var(--border)) !important;
+
+  /* Hover States (Brand Purple/Accent) */
+  --bn-colors-hovered-background: hsl(var(--accent)) !important;
+  --bn-colors-hovered-text: hsl(var(--accent-foreground)) !important;
+
+  /* Side Menu / Drag Handle */
+  --bn-colors-side-menu: hsl(var(--muted-foreground)) !important;
+  --bn-colors-side-menu-text: hsl(var(--foreground)) !important;
+
+  /* Shared Radius */
+  --bn-border-radius: var(--radius);
+}
+
+/* BlockNote Light Mode Theme */
+.bn-container[data-color-scheme="light"] {
+  /* Editor Background (Transparent to use page bg) */
+  --bn-colors-editor-background: transparent !important;
+
+  /* Text Color - Dark for light mode */
+  --bn-colors-editor-text: hsl(var(--foreground)) !important;
+
+  /* Menus / Popovers */
+  --bn-colors-menu-background: hsl(var(--popover)) !important;
+  --bn-colors-menu-text: hsl(var(--popover-foreground)) !important;
+  --bn-colors-menu-border: hsl(var(--border)) !important;
+
+  /* Hover States */
+  --bn-colors-hovered-background: hsl(var(--accent)) !important;
+  --bn-colors-hovered-text: hsl(var(--accent-foreground)) !important;
+
+  /* Side Menu / Drag Handle */
+  --bn-colors-side-menu: hsl(var(--muted-foreground)) !important;
+  --bn-colors-side-menu-text: hsl(var(--foreground)) !important;
+
+  /* Shared Radius */
+  --bn-border-radius: var(--radius);
+}
+
+/* BlockNote Helper Styles */
+.blocknote-wrapper .bn-editor {
+  background-color: transparent !important;
+}
+
+/* Fix Toolbar Z-Index Stability */
+div[data-radix-popper-content-wrapper] {
+  z-index: 10000 !important;
+  /* Ensure Formatting Toolbar is above everything */
+}
+
+.bn-side-menu {
+  z-index: 999 !important;
+}
+
+/* Ensure text color adapts to theme in editor */
+.bn-block-content {
+  color: hsl(var(--foreground));
+}
+
+/* Fix for active side menu being covered or flaky */
+.bn-side-menu-button {
+  transition: opacity 0.2s;
+}
+
+/* Editor Focus/Cursor Styles */
+.bn-editor .ProseMirror {
+  caret-color: hsl(var(--primary));
+}
+
+/* Ensure editor region has height */
+.blocknote-wrapper .bn-editor {
+  min-height: 500px;
+}
+
+/* BlockNote Toolbar Stability */
+.bn-side-menu,
+.bn-toolbar {
+  z-index: 50 !important;
+}
+
+/* Ensure Side Menu doesn't disappear on gap hover */
+.bn-side-menu:after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  left: -10px;
+  right: -10px;
+  z-index: -1;
+}
+
+/* Scrollbar styling for FrameBuilder */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/40;
+}
+
+/* Community Tab Scrollbar - Enhanced Visual Contrast */
+.community-tab-inner::-webkit-scrollbar {
+  width: 10px;
+}
+
+.community-tab-inner::-webkit-scrollbar-track {
+  background: hsl(var(--muted) / 0.3);
+  border-radius: 5px;
+}
+
+.community-tab-inner::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 5px;
+  border: 2px solid hsl(var(--background));
+}
+
+.community-tab-inner::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.8);
+}
+
+/* Firefox scrollbar styling for community tab */
+.community-tab-inner {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary)) hsl(var(--muted) / 0.3);
+}
+
+/* ─── react-datasheet-grid dark theme overrides ──────────────────── */
+.dsg-container .dsg-cell {
+  background: transparent;
+  border-color: hsl(var(--border) / 0.3);
+  color: hsl(var(--foreground));
+  font-size: 12px;
+}
+.dsg-container .dsg-cell-header {
+  background: hsl(var(--muted) / 0.3);
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  font-weight: 500;
+}
+.dsg-container .dsg-cell:focus-within,
+.dsg-container .dsg-cell-active {
+  box-shadow: inset 0 0 0 1px hsl(var(--accent));
+}
+.dsg-container .dsg-row:hover .dsg-cell {
+  background: hsl(var(--muted) / 0.15);
+}
+.dsg-container input,
+.dsg-container select {
+  background: transparent;
+  color: hsl(var(--foreground));
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', monospace;
+  font-size: 12px;
+}
+.dsg-container .dsg-add-row {
+  display: none;
+}
+
+/* Agent "Thinking" shimmer — neutral, CSS only, off under reduced motion */
+.shimmer-text {
+  background: linear-gradient(90deg, hsl(var(--muted-foreground)) 0%, hsl(var(--foreground)) 50%, hsl(var(--muted-foreground)) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 1.6s linear infinite;
+}
+@keyframes shimmer-sweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-text { animation: none; background: none; color: hsl(var(--muted-foreground)); }
+}
+
+/* Homepage: brand vectors drift slowly. Off for reduced-motion users. */
+.floating-shape {
+  animation: floating-shape 18s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes floating-shape {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(10px, -14px, 0) rotate(6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-shape { animation: none; }
+}
+
+/* Peek-a-boo cards: rest partly below the row, rise on hover or focus. */
+.peek-card {
+  transform: translateY(14px);
+  transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+}
+.peek-card:hover, .peek-card:focus-visible { transform: translateY(-4px); box-shadow: 0 12px 28px -12px hsl(var(--foreground) / 0.25); }
+@media (prefers-reduced-motion: reduce) { .peek-card { transition: none; } }
+
+/* PostHog's own support launcher is hidden: the dashboard uses its own chat (components/support/SupportChat.tsx),
+   which calls the PostHog Support API. The API does not need the container on screen. */
+#ph-conversations-widget-container {
+  display: none !important;
+}

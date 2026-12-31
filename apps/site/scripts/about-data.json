@@ -1,0 +1,67 @@
+{
+  "GSI1PK": "PAGE",
+  "data": {
+    "hero": {
+      "title": "About GenofX",
+      "description": "Building the future of creative work, one tool at a time.",
+      "subtitle": "Our Story"
+    },
+    "mission": {
+      "title": "Our Mission",
+      "content": "We believe that creative work should be empowering, not frustrating. Our mission is to build tools that amplify human creativity and remove barriers to getting great work done."
+    },
+    "seo": {
+      "title": "About | GenofX",
+      "description": "Learn about GenofX, our mission, and the team behind the product"
+    },
+    "founderMessage": {
+      "image": "https://genofx-lumina-cms-media-ap.s3.ap-south-1.amazonaws.com/images/1770894815002-e0vvtm.png",
+      "borderColor": "hsl(var(--accent))",
+      "bgColor": "hsl(var(--accent))",
+      "shape": "rounded",
+      "imageBg": {
+        "blur": 32,
+        "color": "hsl(var(--accent))",
+        "opacity": 0.8,
+        "insideGradient": "radial-gradient(closest-side, hsl(var(--accent)) 0%, transparent 70%)",
+        "inset": 6
+      },
+      "author": "Hannan Naveed",
+      "borderWidth": 2,
+      "subtitle": "A MESSAGE FROM OUR FOUNDER",
+      "title": "Why GenofX Exists",
+      "content": "To me, creative work is human work. And people shouldn’t spend their money and energy on busywork. We built GenofX to give teams time and space to focus on what makes us real human: creative exploration, curiosity, imagination."
+    },
+    "values": [
+      {
+        "icon": "Zap",
+        "description": "We obsess over performance. Every millisecond matters.",
+        "title": "Speed",
+        "customIcon": null
+      },
+      {
+        "icon": "Shield",
+        "description": "Your data is your data. We take security seriously.",
+        "title": "Security",
+        "customIcon": null
+      },
+      {
+        "icon": "Users",
+        "description": "We build in public and listen to our community.",
+        "title": "Community",
+        "customIcon": null
+      },
+      {
+        "icon": "BadgeCheck",
+        "description": "We'd rather do less, better. Quality over quantity.",
+        "title": "Quality",
+        "customIcon": null
+      }
+    ]
+  },
+  "updatedAt": "2026-02-12T11:14:42.851Z",
+  "createdAt": "2026-02-12T11:14:42.851Z",
+  "GSI1SK": "about",
+  "PK": "PAGE#about",
+  "SK": "CONTENT"
+}

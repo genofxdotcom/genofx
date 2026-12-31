@@ -1,0 +1,193 @@
+{
+  "categories": [
+    {
+      "name": "Getting Started",
+      "order": 1,
+      "items": [
+        {
+          "path": "getting-started/introduction",
+          "title": "What GenofX is",
+          "order": 1
+        },
+        {
+          "path": "getting-started/quick-start",
+          "title": "Quick start",
+          "order": 2
+        },
+        {
+          "path": "getting-started/cli",
+          "title": "Command line",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "Pages",
+      "order": 2,
+      "items": [
+        {
+          "path": "pages/deploy-a-site",
+          "title": "Deploy a site",
+          "order": 1
+        },
+        {
+          "path": "pages/nextjs",
+          "title": "Next.js",
+          "order": 2
+        },
+        {
+          "path": "pages/routing-redirects-headers",
+          "title": "Routing, redirects and headers",
+          "order": 3
+        },
+        {
+          "path": "pages/wrangler-on-pages",
+          "title": "wrangler config on Pages",
+          "order": 4
+        },
+        {
+          "path": "pages/edge-functions",
+          "title": "Edge functions",
+          "order": 5
+        }
+      ]
+    },
+    {
+      "name": "Functions",
+      "order": 3,
+      "items": [
+        {
+          "path": "functions/overview",
+          "title": "Functions",
+          "order": 1
+        },
+        {
+          "path": "functions/python",
+          "title": "Python functions",
+          "order": 2
+        },
+        {
+          "path": "functions/bindings",
+          "title": "Bindings and cron",
+          "order": 3
+        },
+        {
+          "path": "functions/d1-migrations",
+          "title": "D1 migrations",
+          "order": 4
+        },
+        {
+          "path": "functions/kv",
+          "title": "KV",
+          "order": 5
+        },
+        {
+          "path": "functions/wrangler-provisioning",
+          "title": "Resources from your wrangler file",
+          "order": 6
+        },
+        {
+          "path": "functions/workers-projects",
+          "title": "Workers projects",
+          "order": 7
+        }
+      ]
+    },
+    {
+      "name": "Hosting",
+      "order": 4,
+      "items": [
+        {
+          "path": "hosting/apps",
+          "title": "Hosting apps",
+          "order": 1
+        },
+        {
+          "path": "hosting/regions",
+          "title": "Regions",
+          "order": 2
+        },
+        {
+          "path": "hosting/memory-and-prices",
+          "title": "Memory and prices",
+          "order": 3
+        },
+        {
+          "path": "hosting/plans",
+          "title": "Plans",
+          "order": 4
+        },
+        {
+          "path": "hosting/snapshots",
+          "title": "Snapshots",
+          "order": 5
+        }
+      ]
+    },
+    {
+      "name": "Git",
+      "order": 5,
+      "items": [
+        {
+          "path": "git/deploy-on-push",
+          "title": "Deploy on push",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "Builds",
+      "order": 6,
+      "items": [
+        {
+          "path": "builds/build-time-and-limits",
+          "title": "Build time and limits",
+          "order": 1
+        },
+        {
+          "path": "builds/pricing-and-credits",
+          "title": "Pricing and credits",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "Troubleshooting",
+      "order": 7,
+      "items": [
+        {
+          "path": "troubleshooting/blank-page",
+          "title": "A site is blank",
+          "order": 1
+        },
+        {
+          "path": "troubleshooting/deploy-errors",
+          "title": "Deploy errors",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "Security",
+      "order": 8,
+      "items": [
+        {
+          "path": "security/what-is-published",
+          "title": "What is published",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "API",
+      "order": 9,
+      "items": [
+        {
+          "path": "api/reference",
+          "title": "API reference",
+          "order": 1
+        }
+      ]
+    }
+  ]
+}

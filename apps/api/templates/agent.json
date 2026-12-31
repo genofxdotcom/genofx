@@ -1,0 +1,8 @@
+{
+  "type": "agent",
+  "description": "Scheduled agent — a function invoked on a cron",
+  "files": {
+    "index.js": "// GenofX scheduled agent. Runs on the cron defined in genofx.toml.\n// Same handler shape as a function; the scheduler invokes it with an empty request.\nexport default async function handler(request, bindings) {\n  const ranAt = new Date().toISOString();\n  // TODO: agent work here (fetch data, write to bindings.database, send email, etc.)\n  return {\n    statusCode: 200,\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ ok: true, ranAt }),\n  };\n}\n",
+    "genofx.toml": "[project]\nname = \"my-agent\"\ntype = \"function\"\n\n[function]\nruntime = \"javascript\"\nentry = \"index.js\"\ncron = \"0 * * * *\"\n\n[bindings]\nstorage = false\ndb = false\nemail = false\n"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "documents",
+  "name": "Documents",
+  "short_description": "Create and manage documents",
+  "long_description": "Rich text document editor with collaborative editing, version history, and sharing capabilities.",
+  "icon_url": "/apps/icons/manual/documents.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["productivity"],
+  "tags": ["documents", "editor", "collaboration"],
+  "version": "1.0.0",
+  "rating": 4.8,
+  "rating_count": 178,
+  "install_count": 6200,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:documents", "write:documents", "share:documents"],
+  "status": "published",
+  "published_at": "2024-05-01T00:00:00.000Z",
+  "created_at": "2024-05-01T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": true,
+  "installable": false
+}

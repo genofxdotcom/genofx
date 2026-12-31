@@ -1,0 +1,23 @@
+{
+  "slug": "drive",
+  "name": "Drive",
+  "short_description": "File storage and sharing",
+  "long_description": "Cloud file storage with folder organization, file versioning, and sharing permissions.",
+  "icon_url": "/apps/icons/manual/drive.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["productivity"],
+  "tags": ["drive", "storage", "files"],
+  "version": "1.0.0",
+  "rating": 4.8,
+  "rating_count": 203,
+  "install_count": 7540,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:files", "write:files", "share:files"],
+  "status": "published",
+  "published_at": "2024-05-15T00:00:00.000Z",
+  "created_at": "2024-05-15T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": true,
+  "installable": false
+}

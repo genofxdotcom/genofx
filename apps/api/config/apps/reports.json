@@ -1,0 +1,23 @@
+{
+  "slug": "reports",
+  "name": "Reports",
+  "short_description": "Create and generate custom reports",
+  "long_description": "Report builder for creating and generating custom reports from database tables and workflows.",
+  "icon_url": "/apps/icons/manual/reports.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["analytics"],
+  "tags": ["reports", "data-analysis"],
+  "version": "1.0.0",
+  "rating": 4.5,
+  "rating_count": 67,
+  "install_count": 1890,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:data", "create:reports"],
+  "status": "published",
+  "published_at": "2024-06-15T00:00:00.000Z",
+  "created_at": "2024-06-15T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": true,
+  "installable": false
+}

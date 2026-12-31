@@ -1,0 +1,27 @@
+# COOP/COEP required for WebContainer (SharedArrayBuffer) — scoped to the workspace only
+# Site-wide COEP would break CDN assets (Gravatar, fonts, external images)
+/workspace/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: cross-origin
+
+/builder/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: cross-origin
+
+# Built JS/CSS chunks must be loadable by the cross-origin-isolated /builder/* document
+# (COEP require-corp blocks any subresource without a CORP header) — the builder loads
+# its own code chunks from /assets/, so they need CORP too.
+/assets/*
+  Cross-Origin-Resource-Policy: cross-origin
+
+# Self-hosted fonts: loadable by the isolated builder too; immutable (file names are versioned by weight)
+/fonts/*
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=31536000, immutable
+
+# All pages: ensure clickjacking protection without breaking builder
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff

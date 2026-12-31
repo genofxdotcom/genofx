@@ -1,0 +1,519 @@
+{
+  "GSI1PK": "SITE",
+  "data": {
+    "demos": {
+      "description": "Interactive demos showcasing the power of our platform.",
+      "timeline": [
+        "Setup",
+        "Configure",
+        "Build",
+        "Deploy",
+        "Scale"
+      ],
+      "title": "See GenofX in",
+      "items": [
+        {
+          "videoWidth": "1920px",
+          "iconType": "lucide",
+          "icon": "Workflow",
+          "description": "Build complex workflows with modular nodes",
+          "video": "https://genofx-lumina-cms-media-ap.s3.ap-south-1.amazonaws.com/images/1770894531307-qrc6hu.png",
+          "title": "Automations",
+          "videoHeight": "1080px"
+        },
+        {
+          "videoWidth": "1920px",
+          "iconType": "lucide",
+          "icon": "Files",
+          "description": "Design custom Pages in seconds",
+          "video": "https://genofx-lumina-cms-media-ap.s3.ap-south-1.amazonaws.com/images/1770894468097-4b8gle.png",
+          "title": "Unified Pages",
+          "videoHeight": "1080px"
+        },
+        {
+          "icon": "Users",
+          "videoWidth": "1920px",
+          "description": "Find and connect with community instantly",
+          "video": "https://genofx-lumina-cms-media-ap.s3.ap-south-1.amazonaws.com/images/1770894577544-3tfpd.png",
+          "title": "Network Discovery",
+          "videoHeight": "1080px"
+        }
+      ],
+      "subtitle": "Real-Time"
+    },
+    "frames": {
+      "title": "Powerful Pages",
+      "items": [
+        {
+          "name": "Content Frame",
+          "category": "Publishing",
+          "icon": "FileText"
+        },
+        {
+          "name": "Analytics Frame",
+          "category": "Data",
+          "icon": "BarChart3"
+        },
+        {
+          "name": "Design Frame",
+          "category": "Creative",
+          "icon": "Palette"
+        },
+        {
+          "name": "Workflow Frame",
+          "category": "Automation",
+          "icon": "Workflow"
+        },
+        {
+          "name": "Commerce Frame",
+          "category": "E-commerce",
+          "icon": "ShoppingCart"
+        },
+        {
+          "name": "Social Frame",
+          "category": "Marketing",
+          "icon": "Share2"
+        },
+        {
+          "name": "Team Frame",
+          "category": "Collaboration",
+          "icon": "Users"
+        },
+        {
+          "name": "Storage Frame",
+          "category": "Files",
+          "icon": "HardDrive"
+        },
+        {
+          "name": "Email Frame",
+          "category": "Communication",
+          "icon": "Mail"
+        },
+        {
+          "name": "Calendar Frame",
+          "category": "Scheduling",
+          "icon": "Calendar"
+        },
+        {
+          "name": "Code Frame",
+          "category": "Development",
+          "icon": "Code"
+        },
+        {
+          "name": "AI Frame",
+          "category": "Intelligence",
+          "icon": "Sparkles"
+        }
+      ],
+      "subtitle": "Modular components for every creative need."
+    },
+    "builtInTools": {
+      "title": "Built-in Tools",
+      "items": [
+        {
+          "icon": "Layers",
+          "description": "Modular components for any workflow.",
+          "image": "",
+          "title": "Frames"
+        },
+        {
+          "icon": "Palette",
+          "description": "Visual builder for custom frames.",
+          "image": "",
+          "title": "Frame Studio"
+        },
+        {
+          "icon": "Users",
+          "description": "Connect with creative professionals.",
+          "image": "",
+          "title": "Talent Network"
+        },
+        {
+          "icon": "Workflow",
+          "description": "Visual workflow builder with triggers and actions.",
+          "image": "",
+          "title": "Automations"
+        },
+        {
+          "icon": "Shield",
+          "description": "User authentication and permissions.",
+          "image": "",
+          "title": "Auth"
+        }
+      ],
+      "subtitle": "Everything you need, out of the box."
+    },
+    "footer": {
+      "legal": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies"
+        }
+      ],
+      "logo": "/src/assets/genofx-logo.png",
+      "description": "The Workspace OS creative command center. Build, orchestrate, and scale with unprecedented power.",
+      "socialLinks": [
+        {
+          "icon": "Instagram",
+          "platform": "Instagram",
+          "href": "https://instagram.com/genofxdotcom"
+        },
+        {
+          "icon": "Twitter",
+          "platform": "X",
+          "href": "#"
+        },
+        {
+          "icon": "Twitter",
+          "platform": "Twitter",
+          "href": "https://x.com/genofxdotcom"
+        }
+      ],
+      "copyright": "© 2025 GenofX. All rights reserved.",
+      "sections": {
+        "Product": [
+          "Features",
+          "Pricing",
+          "Frames",
+          "Frame Studio",
+          "AI Agent"
+        ],
+        "Company": [
+          "About",
+          "Careers",
+          "Contact",
+          "Privacy",
+          "Terms"
+        ],
+        "Resources": [
+          "Documentation",
+          "Blog",
+          "Changelog",
+          "Talent Community"
+        ],
+        "Solutions": [
+          "Enterprise",
+          "Startups",
+          "Developers",
+          "Teams"
+        ]
+      }
+    },
+    "enterprise": {
+      "trustedCompanies": [
+        {
+          "name": "Google",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width='1em' height='1em'><path fill=\"#4885ed\" d=\"M31.85 57.91H17.09v4.38h10.47c-.52 6.14-5.63 8.76-10.45 8.76a11.7 11.7 0 0 1 0-23.4A11.36 11.36 0 0 1 25 50.82l3.07-3.18A15.59 15.59 0 0 0 17 43.26a16.09 16.09 0 1 0 .23 32.18c8.61 0 14.92-5.9 14.92-14.63a13.13 13.13 0 0 0-.27-2.9z\"/><path fill=\"#db3236\" d=\"M43.94 54.74a10.34 10.34 0 1 0 10.38 10.38a10.22 10.22 0 0 0-10.38-10.38zM44 58.8a6.29 6.29 0 1 1-5.92 6.26A5.95 5.95 0 0 1 44 58.8z\"/><path fill=\"#f4c20d\" d=\"M66.56 54.74a10.34 10.34 0 1 0 10.37 10.38a10.22 10.22 0 0 0-10.37-10.38zm.06 4.06a6.29 6.29 0 1 1-5.92 6.26a5.95 5.95 0 0 1 5.92-6.26z\"/><path fill=\"#4885ed\" d=\"M88.73 54.75c-5.56 0-9.93 4.87-9.93 10.33a10.2 10.2 0 0 0 9.83 10.35a6.83 6.83 0 0 0 5.67-2.51v2c0 3.57-2.17 5.7-5.44 5.7A5.73 5.73 0 0 1 83.58 77l-4 1.66a10 10 0 0 0 9.3 6.09c5.53 0 9.74-3.48 9.74-10.78v-18.6h-4.31v1.75a7.32 7.32 0 0 0-5.58-2.37zm.4 4.05c2.73 0 5.52 2.33 5.52 6.3s-2.79 6.27-5.58 6.27a5.88 5.88 0 0 1-5.72-6.23c0-4 2.86-6.34 5.78-6.34z\"/><path fill=\"#db3236\" d=\"M117.93 54.72c-5.24 0-9.65 4.17-9.65 10.33a10 10 0 0 0 10.15 10.38a10.49 10.49 0 0 0 8.66-4.54l-3.58-2.38a5.79 5.79 0 0 1-5.07 2.85a5.32 5.32 0 0 1-5.07-3.13l13.87-5.75l-.72-1.69a9.36 9.36 0 0 0-8.6-6.06zm.18 4a4.12 4.12 0 0 1 3.83 2.21l-9.26 3.87a5.74 5.74 0 0 1 5.43-6.08z\"/><path fill=\"#3cba54\" d=\"M101.67 74.82h4.56V44.33h-4.56z\"/></svg>"
+        },
+        {
+          "name": "IBM",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" width='1em' height='1em'><path fill=\"currentColor\" d=\"M0 21.527h6.224v.889H0zm0-1.71h6.224v.891H0zm1.771-1.708h2.672v.896H1.771zm0-1.702h2.672v.896H1.771zm0-1.71h2.672v.896H1.771zm0-1.708h2.672v.896H1.771zM0 11.287h6.224v.896H0zm0-1.703h6.224v.889H0zm7.109 11.124h9.568c.161-.276.287-.577.359-.891H7.109zm8.823-4.301H8.891v.896h7.792a3.6 3.6 0 0 0-.745-.896zm-7.047-1.71v.896h7.047c.303-.249.547-.552.751-.896zm7.792-3.41H7.109v.896h9.921a3.6 3.6 0 0 0-.353-.896M13.74 9.584H7.109v.889h8.912a3.37 3.37 0 0 0-2.281-.889m-4.855 3.405h2.667v.896H8.885zm5.339.896h2.787a3.4 3.4 0 0 0 .12-.896h-2.907zm-5.339 4.224h2.667v.896H8.885zm5.339 0v.896h2.907c0-.308-.043-.609-.12-.896zm-7.115 4.303l6.625.004c.891 0 1.692-.337 2.292-.889H7.109zm10.672-.885h4.437v.889h-4.437zm0-1.71h4.437v.891h-4.437zm1.771-1.708h2.667v.896h-2.667zm0-1.702h2.667v.896h-2.667zm3.907-5.12h-5.677v.896h5.984zm-.59-1.703h-5.088v.889h5.396zm4.683 11.943H32v.889h-4.448zm0-1.71H32v.891h-4.448zm0-1.708h2.667v.896h-2.667zm0-1.702h2.667v.896h-2.667zm0-.814h2.667v-.896H25.14l-.255.724l-.249-.724h-5.084v.896h2.667v-.823l.287.823h4.765l.281-.823zm2.667-2.604H25.73l-.308.896h4.797zm-3.307-3.405l-.308.889H32v-.889zm-2.027 12.828l.308-.885h-.615zm-.588-1.704h1.181l.319-.891h-1.813zm-.6-1.703h2.381l.312-.896h-3.005zm-.593-1.702h3.573l.301-.896h-4.181zm-3.552-3.418h4.803l-.308-.896h-4.495zm6.464-1.702H32v-.896h-5.683z\"/></svg>"
+        },
+        {
+          "name": "Siemens",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width='1em' height='1em'><path fill=\"currentColor\" d=\"M1.478 10.016q.361 0 1.046.14v.726a2.5 2.5 0 0 0-.946-.213q-.615 0-.615.354q0 .132.124.216q.103.067.568.286q.67.312.89.541q.264.273.264.705q0 .621-.516.949q-.418.264-1.085.264q-.563 0-1.133-.139v-.755q.615.203 1.09.203q.655 0 .655-.362a.3.3 0 0 0-.095-.227q-.098-.097-.5-.27q-.722-.312-.94-.53a1 1 0 0 1-.284-.73q0-.566.413-.864q.408-.294 1.064-.294m21.19 0q.37 0 .956.123l.09.016v.727a2.5 2.5 0 0 0-.948-.213q-.613 0-.612.354q0 .132.123.216q.099.065.57.286q.665.312.889.541q.264.273.264.705q0 .621-.514.949q-.42.264-1.087.264q-.564 0-1.134-.139v-.755q.61.203 1.09.203q.655 0 .655-.362q0-.135-.092-.227q-.098-.098-.503-.27q-.72-.308-.94-.53a1 1 0 0 1-.284-.732q0-.564.413-.862q.408-.294 1.064-.294m-12.674.066l.92 2.444l.942-2.444h1.257v3.825h-.968v-2.708l-1.072 2.747h-.632l-1.052-2.747v2.708H8.67v-3.825zm-5.587 0v3.825H3.386v-3.825zm3.554 0v.692H6.327v.864H7.75v.63H6.327v.908h1.677v.73h-2.66v-3.824zm8.707 0v.692h-1.634v.864h1.422v.63h-1.422v.908h1.677v.73H14.05v-3.824zm1.898 0l1.255 2.56v-2.56h.719v3.825h-1.15l-1.288-2.595v2.595h-.72v-3.825z\"/></svg>"
+        },
+        {
+          "name": "Coda",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 275 256\" width='1em' height='1em'><path fill=\"#F46A54\" d=\"M233.065 0H22.915C10.292.023.057 10.23 0 22.851V251.42c.058 12.628 10.3 22.84 22.928 22.858h210.15c12.627-.019 22.868-10.232 22.922-22.858v-10.661c-.384-13.72-.768-42.289-.768-55.24c0-7.24-5.348-13.335-12.225-13.335c-7.645 0-12.61 4.573-16.428 8.378c-11.464 10.291-28.66 12.197-43.566 9.53c-6.87-1.529-13.37-3.428-18.711-6.856c-16.435-9.53-27.131-27.431-27.131-46.477c0-19.047 10.696-36.57 27.124-46.478c5.732-3.428 12.232-5.334 18.725-6.856c14.522-2.667 32.095-.768 43.559 9.523c4.203 3.812 9.167 8.378 16.428 8.378c6.877 0 12.225-6.095 12.225-13.335c0-12.567.384-41.52.768-55.233v-9.907C256 10.284 245.681 0 233.072 0z\"/></svg>"
+        },
+        {
+          "name": "Figma",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width='1em' height='1em'><path fill=\"#0acf83\" d=\"M45.5 129c11.9 0 21.5-9.6 21.5-21.5V86H45.5C33.6 86 24 95.6 24 107.5S33.6 129 45.5 129zm0 0\"/><path fill=\"#a259ff\" d=\"M24 64.5C24 52.6 33.6 43 45.5 43H67v43H45.5C33.6 86 24 76.4 24 64.5zm0 0\"/><path fill=\"#f24e1e\" d=\"M24 21.5C24 9.6 33.6 0 45.5 0H67v43H45.5C33.6 43 24 33.4 24 21.5zm0 0\"/><path fill=\"#ff7262\" d=\"M67 0h21.5C100.4 0 110 9.6 110 21.5S100.4 43 88.5 43H67zm0 0\"/><path fill=\"#1abcfe\" d=\"M110 64.5c0 11.9-9.6 21.5-21.5 21.5S67 76.4 67 64.5S76.6 43 88.5 43S110 52.6 110 64.5zm0 0\"/></svg>"
+        },
+        {
+          "name": "Miro",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width='1em' height='1em'><path fill=\"#FD3\" d=\"M0 64C0 28.654 28.654 0 64 0h128c35.346 0 64 28.654 64 64v128c0 35.346-28.654 64-64 64H64c-35.346 0-64-28.654-64-64z\"/><path d=\"M170.195 48.8h-23.239l19.366 34.026L123.717 48.8h-23.239l21.303 41.588L77.239 48.8H54l23.239 52.937L54 207.6h23.239l44.542-113.426L100.478 207.6h23.239l42.605-120.988L146.956 207.6h23.239L212.8 75.263z\"/></svg>"
+        },
+        {
+          "name": "Contentful",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 289 256\" width='1em' height='1em'><path fill=\"#FAE501\" d=\"M87.333 200.777c-15.306-14.406-24.309-34.213-24.309-56.722s9.003-42.316 23.409-56.722c12.605-12.604 12.605-32.412 0-45.017s-32.412-12.605-45.017 0C16.206 68.426 0 104.44 0 144.055s16.206 75.629 42.316 101.739c12.605 12.605 32.413 12.605 45.017 0c11.705-12.605 11.705-32.413 0-45.017\"/><path fill=\"#4FB5E1\" d=\"M87.333 87.333c14.406-15.306 34.213-24.309 56.722-24.309s42.316 9.003 56.722 23.409c12.604 12.605 32.412 12.605 45.017 0s12.605-32.412 0-45.017C219.684 16.206 183.67 0 144.055 0S68.426 16.206 42.316 42.316c-12.605 12.605-12.605 32.413 0 45.017c12.605 11.705 32.413 11.705 45.017 0\"/><path fill=\"#F05751\" d=\"M200.777 200.777c-14.406 15.305-34.213 24.309-56.722 24.309s-42.316-9.004-56.722-23.41c-12.604-12.604-32.412-12.604-45.017 0c-12.605 12.606-12.605 32.413 0 45.018c26.11 25.21 62.124 41.416 101.739 41.416s75.629-16.206 101.739-42.316c12.605-12.605 12.605-32.413 0-45.017c-12.605-11.705-32.413-11.705-45.017 0\"/><circle cx=\"64.825\" cy=\"64.825\" r=\"31.512\" fill=\"#0681B6\"/><circle cx=\"64.825\" cy=\"223.285\" r=\"31.512\" fill=\"#CD4739\"/></svg>"
+        },
+        {
+          "name": "Strapi",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width='1em' height='1em'><path fill=\"#4945FF\" d=\"M0 88.747c0-41.836 0-62.754 12.997-75.75S46.91 0 88.747 0h78.507c41.835 0 62.752 0 75.75 12.997C256 25.993 256 46.91 256 88.747v78.507c0 41.835 0 62.752-12.997 75.75C230.006 256 209.09 256 167.253 256H88.748c-41.836 0-62.754 0-75.75-12.997S0 209.09 0 167.253z\"/><path fill=\"#FFF\" d=\"M176.64 77.653H90.453V121.6H134.4v43.946h43.946V79.36c0-.943-.764-1.707-1.706-1.707\"/><path fill=\"#FFF\" d=\"M132.693 121.6h1.707v1.707h-1.707z\"/><path fill=\"#9593FF\" d=\"M90.453 121.6h42.24c.943 0 1.707.764 1.707 1.706v42.24H92.16a1.706 1.706 0 0 1-1.707-1.706zm43.947 43.946h43.946l-42.49 42.49c-.537.538-1.456.157-1.456-.602zM90.453 121.6H48.566c-.76 0-1.14-.92-.603-1.457l42.49-42.49z\"/></svg>"
+        },
+        {
+          "name": "Vercel",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width='1em' height='1em'><g fill=\"none\"><rect width=\"256\" height=\"256\" fill=\"#F4F2ED\" rx=\"60\"/><path fill=\"#000\" d=\"m128 34l95 164.853H33z\"/></g></svg>"
+        }
+      ],
+      "description": "Bank-level security with global compliance certifications.",
+      "features": [
+        "End-to-end encryption",
+        "SSO & SAML",
+        "Advanced audit logs",
+        "Custom data retention",
+        "Dedicated support",
+        "99.99% uptime SLA"
+      ],
+      "title": "Enterprise Trust",
+      "certifications": [
+        {
+          "name": "SOC 2 Type II",
+          "icon": "Shield"
+        },
+        {
+          "name": "ISO 27001",
+          "icon": "Award"
+        },
+        {
+          "name": "GDPR Compliant",
+          "icon": "Lock"
+        },
+        {
+          "name": "HIPAA Ready",
+          "icon": "Heart"
+        }
+      ],
+      "subtitle": "& Compliance"
+    },
+    "talentCommunity": {
+      "description": "Discover talented creators, collaborate on projects, and build your network. The Network Community brings together designers, developers, and creative professionals.",
+      "features": [
+        "Creator profiles",
+        "Apps showcases",
+        "Project collaboration",
+        "News updates",
+        "Community events"
+      ],
+      "cta": {
+        "label": "Explore Talent",
+        "href": "#"
+      },
+      "title": "Network Community",
+      "subtitle": "Connect with people who inspire."
+    },
+    "hero": {
+      "floatingPanels": [
+        {
+          "icon": "Sparkles",
+          "label": "AI-Powered",
+          "iconType": "lucide"
+        },
+        {
+          "icon": "Files",
+          "label": "Modular Pages",
+          "iconType": "lucide"
+        },
+        {
+          "icon": "Users",
+          "label": "Community Network"
+        }
+      ],
+      "description": "Get the collection of free Apps, tools, Automations, Integrations, Pages and everything under single platform without any paywall. Build, orchestrate, and scale with unprecedented power.",
+      "buttons": [
+        {
+          "variant": "primary",
+          "label": "Start Free",
+          "href": "#"
+        },
+        {
+          "variant": "outline",
+          "label": "Explore Frames",
+          "href": "#frames"
+        }
+      ],
+      "headline": "GenofX",
+      "subheadline": [
+        "The Workspace OS"
+      ]
+    },
+    "launchEnabled": false,
+    "community": {
+      "description": "Connect with thousands of creators, developers, and innovators.",
+      "resources": [
+        {
+          "icon": "BookOpen",
+          "link": "/docs",
+          "description": "Comprehensive guides and API references",
+          "title": "Documentation"
+        },
+        {
+          "icon": "Newspaper",
+          "link": "/blog",
+          "description": "Latest updates, tutorials, and insights",
+          "title": "Blog"
+        },
+        {
+          "icon": "GitBranch",
+          "link": "/changelog",
+          "description": "Track new features and improvements",
+          "title": "Changelog"
+        },
+        {
+          "icon": "Users",
+          "link": "/community",
+          "description": "Connect with creators and share knowledge",
+          "title": "Talent Community"
+        }
+      ],
+      "title": "Join the",
+      "subtitle": "Community"
+    },
+    "aiAgent": {
+      "description": "The AI Agent autonomously manages your workspace, triggering automations, coordinating pages, and orchestrating complex workflows. It learns your patterns and proactively optimizes your operations.",
+      "image": "",
+      "features": [
+        "Autonomous workflow execution",
+        "Natural language commands",
+        "Predictive task management",
+        "Real-time optimization",
+        "Cross-platform orchestration"
+      ],
+      "cta": {
+        "label": "Explore AI Agent",
+        "href": "#"
+      },
+      "title": "AI Agent",
+      "subtitle": "Your intelligent assistant that never sleeps."
+    },
+    "features": {
+      "description": "GenofX combines all essential tools into one unified workspace.",
+      "title": "Everything You Need",
+      "items": [
+        {
+          "icon": "Files",
+          "description": "Build with reusable, customizable page components.",
+          "title": "Modular Pages",
+          "iconType": "lucide"
+        },
+        {
+          "icon": "AppWindowMac",
+          "description": "Browse or develop Apps with our intuitive SDK.",
+          "title": "App Store",
+          "iconType": "lucide"
+        },
+        {
+          "icon": "Users",
+          "title": "Network Community",
+          "description": "Discover and connect with creative generation."
+        },
+        {
+          "icon": "Box",
+          "description": "Bring all your tools together in one beautiful interface.",
+          "title": "Unified Workspace",
+          "iconType": "lucide"
+        },
+        {
+          "icon": "Unplug",
+          "description": "Connect 50+ external apps or websites to GenofX workspace.",
+          "title": "Connectors",
+          "iconType": "lucide"
+        },
+        {
+          "icon": "ShieldCheck",
+          "description": "Bank-level encryption and compliance certifications.",
+          "title": "Enterprise Security",
+          "iconType": "lucide"
+        }
+      ],
+      "subtitle": "In One Place"
+    },
+    "frameStudio": {
+      "description": "Pages are your creative canvas. Drag, drop, and configure pages to create powerful designs that match your exact needs.",
+      "features": [
+        "Visual page components",
+        "Real-time preview",
+        "Template library",
+        "Custom theming",
+        "One-click edit"
+      ],
+      "cta": {
+        "label": "Open Frame Studio",
+        "href": "#"
+      },
+      "title": "Pages",
+      "subtitle": "Build. Customize. Showcase."
+    },
+    "navbar": {
+      "logo": "/genofx-logo.png",
+      "cta": {
+        "label": "Start Free",
+        "href": "#"
+      },
+      "links": [
+        {
+          "label": "Features",
+          "href": "#features"
+        },
+        {
+          "label": "Frames",
+          "href": "#frames"
+        },
+        {
+          "label": "Frame Studio",
+          "href": "#frame-studio"
+        },
+        {
+          "label": "Talent",
+          "href": "#talent"
+        },
+        {
+          "label": "Docs",
+          "href": "/docs"
+        },
+        {
+          "label": "Community",
+          "href": "/community"
+        }
+      ]
+    },
+    "seo": {
+      "description": "Get the collection of free Apps, tools, Automations, Integrations, Pages and everything under single platform without any paywall!",
+      "canonical": "/",
+      "noindex": false,
+      "title": "GenofX | Workspace OS",
+      "keywords": [
+        "GenofX",
+        "Creative Command Center",
+        "Frames",
+        "Frame Studio",
+        "Talent Community",
+        "AI Agent"
+      ],
+      "ogImage": "/og-default.png"
+    },
+    "finalCTA": {
+      "title": "Ready to Transform Your Workflow?",
+      "description": "Join thousands of teams building, orchestrating, and scaling with GenofX.",
+      "buttons": [
+        {
+          "variant": "primary",
+          "label": "Start Free",
+          "href": "#"
+        },
+        {
+          "variant": "outline",
+          "label": "Explore Frames",
+          "href": "#frames"
+        },
+        {
+          "variant": "ghost",
+          "label": "Open Frame Studio",
+          "href": "#frame-studio"
+        }
+      ]
+    },
+    "announcement": {
+      "link": "#frame-studio",
+      "backgroundColor": "white",
+      "text": "🎉 Introducing Frame Studio — Build modular creative tools!",
+      "textColor": "black",
+      "enabled": false
+    }
+  },
+  "updatedAt": "2026-02-12T11:09:44.169Z",
+  "createdAt": "2026-02-12T11:09:44.169Z",
+  "GSI1SK": "homepage",
+  "PK": "SITE#homepage",
+  "SK": "CONTENT"
+}

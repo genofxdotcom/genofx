@@ -1,0 +1,23 @@
+{
+  "slug": "marketing",
+  "name": "Marketing",
+  "short_description": "Marketing campaign and content management",
+  "long_description": "Campaign management, content scheduling, and marketing analytics for coordinating marketing efforts.",
+  "icon_url": "/apps/icons/manual/marketing.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["marketing"],
+  "tags": ["marketing", "campaigns", "content"],
+  "version": "1.0.0",
+  "rating": 4.3,
+  "rating_count": 35,
+  "install_count": 620,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:marketing", "write:marketing"],
+  "status": "published",
+  "published_at": "2024-10-01T00:00:00.000Z",
+  "created_at": "2024-10-01T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": false,
+  "installable": true
+}

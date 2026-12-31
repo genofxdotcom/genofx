@@ -1,0 +1,47 @@
+{
+  "name": "genofx-cli",
+  "version": "0.2.1",
+  "description": "GenofX Command Line Interface",
+  "main": "bin/genofx.js",
+  "bin": {
+    "genofx": "bin/genofx.js"
+  },
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint src/",
+    "build": "pkg . --targets node18-linux-x64,node18-macos-x64,node18-win-x64 --output genofx",
+    "dev": "node bin/genofx.js"
+  },
+  "keywords": [
+    "genofx",
+    "cli",
+    "cloud",
+    "serverless",
+    "functions",
+    "hosting"
+  ],
+  "author": "GenofX",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.7",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "configstore": "^5.0.1",
+    "inquirer": "^8.2.6",
+    "jsonwebtoken": "^9.0.2",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "pkg": "^5.8.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/genofxdotcom/api.genofx.com"
+  },
+  "homepage": "https://genofx.com/cli"
+}

@@ -1,0 +1,48 @@
+{
+  "pages": [
+    {
+      "id": "privacy",
+      "title": "Privacy Policy",
+      "slug": "privacy",
+      "seoTitle": "Privacy Policy - GenofX",
+      "seoDescription": "GenofX Privacy Policy. Learn how we collect, use, and protect your personal data. GDPR and CCPA compliant.",
+      "seoKeywords": ["privacy", "privacy policy", "data protection", "gdpr", "ccpa", "personal data", "security"],
+      "updatedAt": "April 13, 2026",
+      "mdxPath": "docs/legal/privacy-policy.md",
+      "noindex": false
+    },
+    {
+      "id": "terms",
+      "title": "Terms of Service",
+      "slug": "terms",
+      "seoTitle": "Terms of Service - GenofX",
+      "seoDescription": "GenofX Terms of Service. Legal agreement governing use of our platform. User responsibilities and rights.",
+      "seoKeywords": ["terms", "terms of service", "legal", "agreement", "user agreement", "conditions"],
+      "updatedAt": "April 13, 2026",
+      "mdxPath": "docs/legal/terms-of-service.md",
+      "noindex": false
+    },
+    {
+      "id": "refund-policy",
+      "title": "Refund Policy",
+      "slug": "refund-policy",
+      "seoTitle": "Refund Policy - GenofX",
+      "seoDescription": "GenofX Refund Policy. Learn about refunds for Free and Enterprise plans.",
+      "seoKeywords": ["refund", "refund policy", "money back", "guarantee", "returns", "billing"],
+      "updatedAt": "April 13, 2026",
+      "mdxPath": "docs/legal/refund-policy.md",
+      "noindex": false
+    },
+    {
+      "id": "cookies",
+      "title": "Cookie Policy",
+      "slug": "cookies",
+      "seoTitle": "Cookie Policy - GenofX",
+      "seoDescription": "GenofX Cookie Policy. Learn about cookies we use, how to manage them, and your privacy choices.",
+      "seoKeywords": ["cookies", "cookie policy", "tracking", "privacy", "browser cookies", "consent"],
+      "updatedAt": "April 13, 2026",
+      "mdxPath": "docs/legal/cookie-policy.md",
+      "noindex": false
+    }
+  ]
+}

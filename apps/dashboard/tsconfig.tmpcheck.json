@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": { "noEmit": true, "ignoreDeprecations": "6.0", "skipLibCheck": true, "types": [] },
+  "include": ["src"]
+}

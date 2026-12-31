@@ -1,0 +1,34 @@
+# GenofX App Wrapper Dockerfile
+#
+# Wraps any Docker image with the S3 sync entrypoint.
+# Usage: 
+#   docker build --build-arg BASE_IMAGE=neosmemo/memos:stable -t genofx-memos .
+#
+# The entrypoint handles:
+# 1. Download user data from S3 on start
+# 2. Run the original app
+# 3. Sync data back to S3 on stop (graceful shutdown)
+
+ARG BASE_IMAGE=nginx:alpine
+FROM ${BASE_IMAGE}
+
+# Install AWS CLI for S3 sync
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl unzip \
+    && curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "/tmp/awscliv2.zip" \
+    && unzip -q /tmp/awscliv2.zip -d /tmp \
+    && /tmp/aws/install \
+    && rm -rf /tmp/aws /tmp/awscliv2.zip \
+    && apt-get remove -y curl unzip \
+    && apt-get autoremove -y \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy entrypoint
+COPY genofx-entrypoint.sh /usr/local/bin/genofx-entrypoint.sh
+RUN chmod +x /usr/local/bin/genofx-entrypoint.sh
+
+# Create data directory
+RUN mkdir -p /data
+
+# Use our entrypoint, pass original CMD
+ENTRYPOINT ["/usr/local/bin/genofx-entrypoint.sh"]

@@ -1,0 +1,11 @@
+# Cloudflare Pages Configuration — genofx-lumina-project
+# Deployed to: genofx.com (genofx-lumina)
+
+name = "genofx-lumina"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+# R2 bucket binding for sitemaps
+[[r2_buckets]]
+binding = "SITEMAPS"
+bucket_name = "genofx-sitemaps"

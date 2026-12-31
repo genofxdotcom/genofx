@@ -1,0 +1,23 @@
+{
+  "slug": "timeline",
+  "name": "Timeline",
+  "short_description": "Project timeline and roadmap visualization",
+  "long_description": "Timeline and roadmap visualization for project planning, milestones, and Gantt-style views.",
+  "icon_url": "/apps/icons/manual/timeline.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["productivity"],
+  "tags": ["timeline", "gantt", "roadmap", "project-planning"],
+  "version": "1.0.0",
+  "rating": 4.4,
+  "rating_count": 48,
+  "install_count": 950,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:workspace", "write:workspace"],
+  "status": "published",
+  "published_at": "2024-10-10T00:00:00.000Z",
+  "created_at": "2024-10-10T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": false,
+  "installable": true
+}

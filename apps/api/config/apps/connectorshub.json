@@ -1,0 +1,23 @@
+{
+  "slug": "connectorshub",
+  "name": "Connectors Hub",
+  "short_description": "Manage and configure integrations",
+  "long_description": "Central hub for managing OAuth connections, API keys, and third-party integrations.",
+  "icon_url": "/apps/icons/manual/connectorshub.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["integrations"],
+  "tags": ["connectors", "integrations", "api"],
+  "version": "1.0.0",
+  "rating": 4.5,
+  "rating_count": 72,
+  "install_count": 1580,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["manage:integrations"],
+  "status": "published",
+  "published_at": "2024-08-10T00:00:00.000Z",
+  "created_at": "2024-08-10T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": false,
+  "installable": true
+}

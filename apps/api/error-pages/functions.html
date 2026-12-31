@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-code="__GX_CODE__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Error · GenOfX Functions</title>
+<style>
+:root{--bg:#0b0a0f;--panel:#13111a;--line:#2a2638;--tx:#ece9f7;--mut:#8f8aa6;--p:#6e1af4;--r:#ff2e4a;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;padding:28px 18px;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;
+background:radial-gradient(45% 40% at 20% 10%,rgba(110,26,244,.30),transparent 70%),
+radial-gradient(35% 35% at 90% 90%,rgba(255,46,74,.17),transparent 70%)}
+.tri{position:fixed;pointer-events:none;opacity:.5}
+.tri.a{right:-60px;top:-40px;width:340px}
+.tri.b{left:-80px;bottom:-60px;width:300px}
+.win{position:relative;width:100%;max-width:920px;background:linear-gradient(180deg,#171421,#110f18);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(110,26,244,.15);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#34303f}
+.bar i:nth-child(1){background:var(--r)}
+.bar i:nth-child(2){background:var(--p)}
+.bar span{margin-left:10px;font:12px var(--mono);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar em{margin-left:auto;font:600 11px var(--mono);letter-spacing:.08em;color:var(--r);border:1px solid rgba(255,46,74,.5);padding:2px 8px;border-radius:99px;font-style:normal}
+.body{display:grid;grid-template-columns:1.15fr .85fr}
+.left{padding:28px 30px;border-right:1px solid var(--line)}
+.lam{font:600 13px var(--mono);color:#c8b0ff;letter-spacing:.06em}
+.lam b{color:var(--r)}
+.code{font:800 clamp(72px,13vw,128px)/1 var(--mono);letter-spacing:-.06em;margin:10px 0 4px;background:linear-gradient(100deg,#fff 0%,#b794ff 40%,var(--r) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(22px,3.4vw,30px);letter-spacing:-.02em}
+.msg{color:var(--mut);margin-top:6px}
+pre{margin-top:20px;background:#0c0a12;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:12.5px/1.75 var(--mono);color:var(--mut);overflow-x:auto;counter-reset:l}
+pre span.l{display:block;white-space:pre}
+pre span.l:before{counter-increment:l;content:counter(l);display:inline-block;width:22px;margin-right:12px;color:#4a4560;text-align:right}
+.k{color:#b794ff}.e{color:var(--r)}.s{color:#e9e6f5}
+.right{padding:24px 24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.right svg{width:100%;max-width:290px;overflow:visible}
+.pulse{animation:pl 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pl{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+.pipe{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 20px 8px;border-top:1px solid var(--line)}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.node:not(:last-child):after{content:"";position:absolute;top:22px;left:calc(50% + 32px);width:calc(100% - 64px);height:2px;background:var(--p)}
+.node.brk:not(:last-child):after{background:repeating-linear-gradient(90deg,var(--r) 0 6px,transparent 6px 12px)}
+.ic{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--p);background:#1a1330;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.ic svg{width:16px;height:16px}
+.node.bad .ic{border-color:var(--r);background:#2c0c15}
+.nm{margin-top:8px;font:12px var(--mono);color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.st{font-size:17px;font-weight:700;color:#b794ff}
+.node.bad .st,.node.bad .lb{color:var(--r)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 30px 6px}
+.info h3{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#c8b0ff;margin-bottom:6px}
+.info .r h3{color:var(--r)}
+.info p{font-size:14.5px;color:var(--mut)}
+.info b{color:var(--tx);font-weight:600}
+.act{display:flex;gap:10px;padding:16px 30px 20px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--tx);font:600 14px Inter,system-ui,sans-serif;padding:10px 18px;border-radius:9px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{border-color:var(--p);box-shadow:0 0 0 3px rgba(110,26,244,.22)}
+.btn.pri{background:var(--p);border-color:var(--p)}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 30px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--mut)}
+.foot em{font-style:normal;color:#b794ff}
+@media(max-width:760px){.body{grid-template-columns:1fr}.left{border-right:0;border-bottom:1px solid var(--line)}.right svg{max-width:220px}.info{grid-template-columns:1fr}.left,.info,.act,.foot{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+<svg class="tri a" viewBox="0 0 200 200" fill="none" stroke="#6e1af4" aria-hidden="true"><polygon points="200,0 200,200 0,0" stroke-opacity=".5"/><polygon points="200,40 200,200 40,40" stroke-opacity=".3"/><polygon points="200,80 200,200 80,80" stroke="#ff2e4a" stroke-opacity=".4"/></svg>
+<svg class="tri b" viewBox="0 0 200 200" fill="none" stroke="#6e1af4" aria-hidden="true"><polygon points="0,200 0,0 200,200" stroke-opacity=".4"/><polygon points="0,200 0,50 150,200" stroke-opacity=".25"/></svg>
+
+<main class="win">
+  <div class="bar"><i></i><i></i><i></i><span id="host">function.genofx.com</span><em id="badge">HTTP 404</em></div>
+
+  <div class="body">
+    <div class="left">
+      <div class="lam" style="display:inline-flex;align-items:center;gap:8px"><img src="https://genofx.com/genofx-icon.png" width="20" height="20" alt="" style="border-radius:5px">λ <b>GenOfX</b> Functions</div>
+      <div class="code" id="code">__GX_CODE__</div>
+      <h1 id="title">Not found</h1>
+      <p class="msg" id="msg"></p>
+      <pre><span class="l"><span class="k">const</span> res = <span class="k">await</span> <span class="k">invoke</span>(<span class="s" id="path">"/fn_unknown"</span>)</span><span class="l"><span class="mut">// → <span class="e" id="cm"></span></span></span><span class="l"><span class="s">{ <span class="k">"ok"</span>: <span class="e">false</span>,</span></span><span class="l">  <span class="k">"error"</span>: { <span class="k">"code"</span>: <span class="e" id="jc"></span>, <span class="k">"message"</span>: <span class="s" id="jm"></span> } }</span></pre>
+    </div>
+    <div class="right" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <g fill="none" stroke="#6e1af4">
+          <polygon points="150,26 276,244 24,244" stroke-width="2"/>
+          <polygon points="150,78 230,216 70,216" stroke-opacity=".5"/>
+          <polygon points="150,126 190,194 110,194" stroke-opacity=".3"/>
+          <path d="M150 26V244M24 244L213 135M276 244L87 135" stroke-opacity=".16" stroke-dasharray="3 6"/>
+        </g>
+        <path d="M24 244H138" stroke="#6e1af4" stroke-width="2"/>
+        <path d="M162 244H276" stroke="#ff2e4a" stroke-width="2.4" stroke-dasharray="7 6"/>
+        <g class="pulse"><circle cx="150" cy="244" r="7" fill="#ff2e4a"/><circle cx="150" cy="244" r="15" fill="none" stroke="#ff2e4a" stroke-opacity=".5"/></g>
+        <g fill="#6e1af4"><circle cx="150" cy="26" r="5"/><circle cx="24" cy="244" r="5"/><circle cx="276" cy="244" r="5" fill="#2a2638" stroke="#ff2e4a"/></g>
+        <text x="150" y="190" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="46" font-weight="700" fill="#b794ff" fill-opacity=".8">λ</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="pipe">
+    <div class="node" data-n="you"><div class="ic"></div><div class="nm">Caller</div><div class="lb">Request</div><div class="st"></div></div>
+    <div class="node" data-n="edge"><div class="ic"></div><div class="nm">GenOfX Edge</div><div class="lb">Network</div><div class="st"></div></div>
+    <div class="node" data-n="host"><div class="ic"></div><div class="nm" id="host2"></div><div class="lb">Function runtime</div><div class="st"></div></div>
+  </div>
+
+  <div class="info">
+    <div><h3>What happened?</h3><p id="msg2"></p></div>
+    <div class="r"><h3>What can I do?</h3><p><b>Caller:</b> <span id="v"></span></p><p style="margin-top:8px"><b>Function owner:</b> <span id="o"></span></p></div>
+  </div>
+  <div class="act"><button class="btn pri" onclick="location.reload()">Retry invocation</button><a class="btn" href="https://genofx.com">Go to GenOfX</a></div>
+  <div class="foot"><span>Ray ID: <em id="ray"></em></span><span id="time"></span><span>GenOfX Cloud</span></div>
+</main>
+
+<script>
+(function(){
+var E={
+400:['Bad request','The request was malformed, so the function could not be invoked.','you'],
+401:['Authentication required','This function needs a valid token or credentials.','you'],
+403:['Access forbidden','You do not have permission to invoke this function.','you'],
+404:['Function not found',"No function exists with this ID. It may be deleted, or the ID is wrong.",'host'],
+405:['Method not allowed','This function does not accept that HTTP method.','you'],
+408:['Request timeout','The request took too long to arrive.','you'],
+410:['Gone','This function was permanently removed.','host'],
+413:['Payload too large','The request body exceeds the allowed size.','you'],
+414:['URI too long','The address is too long to process.','you'],
+429:['Too many requests','Invocations are arriving faster than this function allows.','edge'],
+451:['Unavailable for legal reasons','This function is blocked for legal reasons.','edge'],
+500:['Internal server error','The function threw an unexpected error while running.','host'],
+501:['Not implemented','This function does not support what was asked.','host'],
+502:['Bad gateway','The edge reached the runtime but received an invalid response.','host'],
+503:['Service unavailable','The function runtime is offline, restarting or overloaded.','host'],
+504:['Gateway timeout','The function took too long to respond.','host'],
+520:['Unknown error','The function returned something unexpected.','host'],
+521:['Runtime is not running','The edge could not connect. The runtime is stopped or crashed.','host'],
+522:['Connection timed out','The runtime did not accept the connection in time.','host'],
+523:['Runtime unreachable','The edge could not find a route to the runtime.','host'],
+524:['Timeout occurred','The function started but did not finish in time.','host'],
+525:['Secure handshake failed','The edge could not complete a secure connection to the runtime.','host'],
+530:['Function suspended','This function is suspended or its route is not configured.','host']
+};
+var T={
+you:{v:'Check the function ID, HTTP method and auth headers, then try again.',o:'Check the route, method, token and access rules for this function in your GenOfX dashboard.'},
+edge:{v:'Back off and retry in a moment. Fewer invocations will clear this.',o:'Review rate limits, quotas and plan usage in your GenOfX dashboard.'},
+host:{v:'Wait a minute and retry. If it keeps failing, contact the owner of this function.',o:'Make sure the function is deployed and healthy, then check its invocation logs in your GenOfX dashboard.'}};
+var X='<svg viewBox="0 0 20 20" fill="none" stroke="#ff2e4a" stroke-width="2.8" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg>';
+var K='<svg viewBox="0 0 20 20" fill="none" stroke="#b794ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>';
+function s(i,v){var e=document.getElementById(i);if(e)e.textContent=v}
+var q=new URLSearchParams(location.search);
+var c=parseInt(q.get('code')||document.documentElement.getAttribute('data-code'),10);
+if(!(c>=400&&c<600))c=404;
+var d=E[c]||(c<500?['Request error','Something is wrong with this request.','you']:['Server error','Something went wrong on our side.','host']);
+var h=location.hostname||'function.genofx.com';
+var p=location.pathname&&location.pathname!=='/'?location.pathname:'/fn_unknown';
+if(p.length>34)p=p.slice(0,33)+'…';
+document.title=c+' · '+d[0]+' · GenOfX Functions';
+s('code',c);s('badge','HTTP '+c);s('title',d[0]);s('msg',d[1]);s('msg2',d[1]);
+s('host',h);s('host2',h);s('path','"'+p+'"');s('cm',c+' '+d[0]);s('jc',c);s('jm','"'+d[0]+'"');
+s('v',T[d[2]].v);s('o',T[d[2]].o);
+s('time',new Date().toISOString().replace('T',' ').slice(0,19)+' UTC');
+var r='';for(var i=0;i<16;i++)r+=Math.floor(Math.random()*16).toString(16);s('ray',r);
+var n=document.querySelectorAll('.node'),b=-1;
+n.forEach(function(e,i){if(e.dataset.n===d[2])b=i});
+n.forEach(function(e,i){
+  var bad=i===b;
+  if(bad)e.classList.add('bad');
+  if(i===b||i+1===b)e.classList.add('brk');
+  e.querySelector('.ic').innerHTML=bad?X:K;
+  e.querySelector('.st').textContent=bad?'Error':'Working';
+});
+})();
+</script>
+</body>
+</html>

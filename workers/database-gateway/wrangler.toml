@@ -1,0 +1,20 @@
+# GenofX Database Gateway — real SQLite per user database via Durable Objects.
+# Deployed to: db.genofx.com (route attached in .github/workflows/deploy-workers.yml)
+# Auth: x-gateway-key (secret) — the GenofX backend is the only client.
+
+name = "genofx-database-gateway"
+main = "index.ts"
+compatibility_date = "2025-03-01"
+
+account_id = "5b49642f856e69ac463af10e6da43323"
+
+# One Durable Object per user database (SQLite storage backend — what D1 is built on)
+[[durable_objects.bindings]]
+name = "DB"
+class_name = "GenofxDatabase"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GenofxDatabase"]
+
+# GATEWAY_KEY is set as a secret: wrangler secret put GATEWAY_KEY

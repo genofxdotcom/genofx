@@ -1,0 +1,8 @@
+{
+  "type": "api",
+  "description": "Serverless JS function (GenofX Functions / Lambda)",
+  "files": {
+    "index.js": "// GenofX serverless function.\n// Receives a request + bindings (database/storage/email/functions).\n// Must return { statusCode, headers, body }.\nexport default async function handler(request, bindings) {\n  try {\n    const body = request.json || {};\n    return {\n      statusCode: 200,\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ message: 'Hello from GenofX Functions', input: body, ts: new Date().toISOString() }),\n    };\n  } catch (err) {\n    return { statusCode: 500, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ error: err.message }) };\n  }\n}\n",
+    "genofx.toml": "[project]\nname = \"my-function\"\ntype = \"function\"\n\n[function]\nruntime = \"javascript\"\nentry = \"index.js\"\n\n[bindings]\nstorage = false\ndb = false\nemail = false\n"
+  }
+}

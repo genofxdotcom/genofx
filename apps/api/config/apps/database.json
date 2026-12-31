@@ -1,0 +1,23 @@
+{
+  "slug": "database",
+  "name": "Database",
+  "short_description": "Create and manage databases and tables",
+  "long_description": "Built-in database management system for creating tables, managing relationships, and executing queries.",
+  "icon_url": "/apps/icons/manual/database.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["data"],
+  "tags": ["database", "tables", "data-management"],
+  "version": "1.0.0",
+  "rating": 4.9,
+  "rating_count": 245,
+  "install_count": 8900,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:database", "write:database", "manage:database"],
+  "status": "published",
+  "published_at": "2024-04-01T00:00:00.000Z",
+  "created_at": "2024-04-01T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": true,
+  "installable": false
+}

@@ -1,0 +1,24 @@
+# secrets and keys: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+.dev.vars
+
+# dependencies and build output
+node_modules/
+dist/
+build/
+.wrangler/
+coverage/
+*.log
+
+# editor and OS
+.DS_Store
+.idea/
+.vscode/
+
+# generated context (graphify keeps the graph local; regenerate with `graphify update .`)
+graphify-out/cache/

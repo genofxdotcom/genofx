@@ -1,0 +1,23 @@
+{
+  "slug": "inventory",
+  "name": "Inventory",
+  "short_description": "Inventory and stock management",
+  "long_description": "Inventory management system for tracking stock levels, SKUs, and warehouse operations.",
+  "icon_url": "/apps/icons/manual/inventory.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["operations"],
+  "tags": ["inventory", "stock", "warehouse"],
+  "version": "1.0.0",
+  "rating": 4.4,
+  "rating_count": 38,
+  "install_count": 750,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:inventory", "write:inventory"],
+  "status": "published",
+  "published_at": "2024-09-20T00:00:00.000Z",
+  "created_at": "2024-09-20T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": false,
+  "installable": true
+}

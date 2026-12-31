@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=App Store
+Comment=Browse and install applications
+Exec=xdg-open https://store.genofx.com
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;
+StartupNotify=true

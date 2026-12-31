@@ -1,0 +1,23 @@
+{
+  "slug": "kananadvanced",
+  "name": "Kanban Advanced",
+  "short_description": "Advanced Kanban with rich features",
+  "long_description": "Extended Kanban board with swimlanes, custom fields, automation rules, and integration capabilities.",
+  "icon_url": "/apps/icons/manual/kanbanadvanced.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["productivity"],
+  "tags": ["kanban", "advanced", "board"],
+  "version": "1.0.0",
+  "rating": 4.6,
+  "rating_count": 71,
+  "install_count": 1450,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:workspace", "write:workspace"],
+  "status": "published",
+  "published_at": "2024-10-05T00:00:00.000Z",
+  "created_at": "2024-10-05T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": false,
+  "installable": true
+}

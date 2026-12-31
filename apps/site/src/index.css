@@ -1,0 +1,363 @@
+/* Orbitron is self-hosted: public/fonts/fonts.css (loaded from index.html) */
+
+/* Use Tailwind CSS - VSCode may warn about unknown at-rules, but PostCSS will process them correctly */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 3.5%; /* Black: the page is black, not grey */
+    --foreground: 249 21% 90%; /* #e1dfea */
+
+    --card: 0 0% 11%;
+    --card-foreground: 249 21% 90%;
+
+    --popover: 0 0% 14%;
+    --popover-foreground: 249 21% 90%;
+
+    --primary: 263 91% 53%; /* #6e1af4 */
+    --primary-foreground: 249 21% 98%;
+
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 249 21% 85%;
+
+    --muted: 0 0% 22%;
+    --muted-foreground: 249 10% 65%;
+
+    --accent: 263 91% 53%; /* #6e1af4 */
+    --accent-foreground: 249 21% 98%;
+
+    --accent-soft: 270 100% 92%;
+    --accent-soft-foreground: 263 91% 40%;
+
+    /* Third brand color — cosmic red #FF2D55. Used sparingly as an energy accent
+       and as the hue of the floating "needle thread" background on lumina. */
+    --cosmic: 347 100% 59%;            /* #FF2D55 */
+    --cosmic-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 26%;
+    --input: 0 0% 12%;
+    --ring: 263 91% 53%;
+
+    --radius: 0.75rem;
+
+    /* Glass effect with purple tint */
+    --glass-bg: 0 0% 4.5%;
+    --glass-border: 263 50% 50%;
+
+    /* Purple glow */
+    --glow-purple: 263 91% 53%;
+    --glow-lavender: 270 100% 92%;
+
+    /* Shadows */
+    --shadow-depth: 0 20px 60px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 40px hsl(263 91% 53% / 0.3);
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-feature-settings: "kern" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted));
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--primary));
+  }
+}
+
+@layer utilities {
+  .search-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: center;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+}
+
+/* Glass morphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  
+  border: 1px solid hsl(var(--glass-border) / 0.15);
+}
+
+.ios-glass {
+  background: rgba(11, 15, 26, 0.4);
+  
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  
+  border: 1px solid hsl(var(--glass-border) / 0.1);
+}
+
+
+.glass-intense {
+  background: rgba(255, 255, 255, 0.05);
+  
+  border: 1px solid hsl(var(--glass-border) / 0.15);
+}
+
+
+/* Hover lift effect */
+.hover-lift {
+  transition: var(--transition-smooth);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-depth);
+}
+
+/* ── App Loader ── */
+#app-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--loader-bg, #000000);
+  transition: opacity 500ms ease, background-color 300ms ease;
+  overflow: hidden;
+}
+
+#app-loader.loader-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  animation: loader-pulse 2s ease-in-out infinite;
+}
+
+.loader-logo {
+  height: 52px;
+  width: auto;
+  filter: drop-shadow(0 0 15px rgba(110, 26, 244, 0.4));
+}
+
+.loader-progress-track {
+  width: 180px;
+  height: 2px;
+  background: rgba(110, 26, 244, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, #6E1AF4, transparent);
+  animation: loader-slide 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes loader-slide {
+  from { left: -40%; }
+  to { left: 100%; }
+}
+
+@keyframes loader-pulse {
+  0%, 100% { opacity: 0.8; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Hero Network Visual ── */
+
+/* Floating cards */
+.network-card {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+  box-shadow: 0 0 25px rgba(110, 26, 244, 0.15);
+  animation: float-card 6s ease-in-out infinite;
+  transition: all 0.3s ease;
+  z-index: 3;
+}
+
+.network-card:hover {
+  box-shadow: 0 0 35px rgba(110, 26, 244, 0.4);
+  border-color: #6e1af4;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+@keyframes float-card {
+  0%, 100% { transform: translateY(0px) rotate(0deg);   }
+  50%       { transform: translateY(-10px) rotate(1deg);  }
+}
+
+/* Center glowing node */
+.center-node {
+  position: absolute;
+}
+
+.center-node-core {
+  width: 24px;
+  height: 24px;
+  background: #6e1af4;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #6e1af4, 0 0 50px rgba(110, 26, 244, 0.6);
+  position: relative;
+  z-index: 2;
+}
+
+.center-node-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(110, 26, 244, 0.4);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ring-pulse 2.4s ease-out infinite;
+}
+
+.center-node-ring:nth-child(1) {
+  width: 44px;
+  height: 44px;
+  animation-delay: 0s;
+}
+
+.center-node-ring.ring-2 {
+  width: 72px;
+  height: 72px;
+  animation-delay: 0.8s;
+}
+
+@keyframes ring-pulse {
+  0%   { opacity: 0.7; transform: translate(-50%, -50%) scale(0.85); }
+  100% { opacity: 0;   transform: translate(-50%, -50%) scale(1.4);  }
+}
+
+/* Hero arc — always-on neon glow breathing on the sweeping line + bright spot. */
+/* Hero surface — near-black in dark mode, soft off-white in light mode. */
+/* Editor-style code window — dark in both themes (like a real editor), but in light mode it
+   gets a subtle ring + stronger shadow so it doesn't float flatly on the pale surface. */
+.code-window {
+  background: #0d1117;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[vt-drift_26s_ease-in-out_infinite\] { animation: none !important; }
+}
+
+/* ── Cosmic red (#FF2D55) — defined roles on lumina ───────────────────────────
+   1. Emphasis text in headlines  2. Section divider line  3. Text selection
+   4. Interactive glow            5. Footer wordmark + link hovers              */
+::selection { background: hsl(var(--cosmic) / 0.45); color: #fff; }
+
+.text-cosmic-gradient {
+  background: linear-gradient(95deg, hsl(var(--cosmic)) 0%, #ff7a93 45%, hsl(var(--accent)) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Hairline between sections: fades in from the edges, red → purple → transparent. */
+.section-divider { position: relative; }
+.section-divider::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, hsl(var(--cosmic) / 0.7) 30%, hsl(var(--accent) / 0.6) 70%, transparent 100%);
+}
+
+/* ── Floating glass panel ──────────────────────────────────────────────────────────────────
+   A small dark "frosted" surface behind a section's CONTENT only, so the threads read through the
+   gaps while text always sits on a calm backdrop. Deliberately NO backdrop-filter: a live blur over
+   a moving background was measured at ~50% of the page's scroll cost. Over our near-black page a
+   layered dark gradient + soft edge glow is visually equivalent and costs nothing per frame. */
+.glass-panel {
+  position: relative;
+  border-radius: 28px;
+  background: rgba(10, 10, 14, 0.96);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05) inset, 0 0 60px 18px rgba(4, 4, 8, 0.85), 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+  padding: clamp(16px, 4vw, 48px) clamp(14px, 3.5vw, 44px);
+}
+@media (max-width: 767px) { .glass-panel { border-radius: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,0.05) inset; } }
+
+
+/* ── Scene art: .scene-bg sits inside a glass-panel as its background; content floats above ── */
+.glass-panel > .scene-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.glass-panel > .scene-bg img { width: 100%; height: 100%; object-fit: cover; }
+.glass-panel > *:not(.scene-bg) { position: relative; }
+
+/* ── Scene art, generic: any section with class has-scene-bg can host a .scene-bg ── */
+.has-scene-bg { position: relative; }
+.has-scene-bg > .scene-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.has-scene-bg > .scene-bg img { width: 100%; height: 100%; object-fit: cover; }
+/* Scene sections: the scene is the section background (full opacity, drawn outside the panel).
+   The content container (glass panel) is a solid black plate, so content always reads clearly. */
+.has-scene-bg > .glass-panel { background: rgba(0, 0, 0, 0.92); }
+.has-scene-bg > *:not(.scene-bg) { position: relative; }
+
+/* ── Text plate: dark readable backing for text sitting over scene art ── */
+.text-plate { background: rgba(6, 6, 10, 0.86); border-radius: 18px; }
+
+/* Manual grey plates: applied per section (hero and a few below it), not to the whole page.
+   The page background is grey already; these sections match it instead of sitting on black. */
+.plate-grey { background-color: hsl(0 0% 3.5%); }
+.plate-grey > .glass-panel,
+.has-scene-bg.plate-grey > .glass-panel {
+  background: hsl(0 0% 19% / 0.94);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}

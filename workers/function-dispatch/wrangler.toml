@@ -1,0 +1,11 @@
+name = "genofx-function-dispatch"
+main = "index.ts"
+compatibility_date = "2024-09-01"
+account_id = "5b49642f856e69ac463af10e6da43323"
+
+# Environment variables
+[vars]
+API_BASE = "https://api.genofx.com"
+
+# Routes: function.genofx.com/*
+# Attached via deploy-workers.yml workflow

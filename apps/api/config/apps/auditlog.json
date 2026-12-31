@@ -1,0 +1,23 @@
+{
+  "slug": "auditlog",
+  "name": "Audit Log",
+  "short_description": "Track and audit all workspace activities",
+  "long_description": "Comprehensive audit log for tracking user actions, data changes, and system events for compliance and security.",
+  "icon_url": "/apps/icons/manual/auditlog.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["security"],
+  "tags": ["audit", "logging", "compliance", "security"],
+  "version": "1.0.0",
+  "rating": 4.6,
+  "rating_count": 45,
+  "install_count": 1200,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:audit", "read:workspace"],
+  "status": "published",
+  "published_at": "2024-07-01T00:00:00.000Z",
+  "created_at": "2024-07-01T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": true,
+  "installable": false
+}

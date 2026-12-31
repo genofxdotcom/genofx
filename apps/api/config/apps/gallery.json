@@ -1,0 +1,23 @@
+{
+  "slug": "gallery",
+  "name": "Gallery",
+  "short_description": "Image gallery and media management",
+  "long_description": "Media gallery for organizing, displaying, and managing images and media assets with lightbox views.",
+  "icon_url": "/apps/icons/manual/gallery.svg",
+  "publisher_id": "genofx",
+  "publisher_name": "GenOfX",
+  "categories": ["media"],
+  "tags": ["gallery", "images", "media"],
+  "version": "1.0.0",
+  "rating": 4.3,
+  "rating_count": 41,
+  "install_count": 890,
+  "price": { "amount": 0, "currency": "USD", "billing_type": "free" },
+  "permissions": ["read:media", "write:media"],
+  "status": "published",
+  "published_at": "2024-09-12T00:00:00.000Z",
+  "created_at": "2024-09-12T00:00:00.000Z",
+  "updated_at": "2025-01-01T00:00:00.000Z",
+  "is_system": false,
+  "installable": true
+}

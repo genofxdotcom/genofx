@@ -1,0 +1,66 @@
+// HTMLRewriter (Cloudflare): the subset Workers use to read a page's head. Supports selectors "tag", "tag[attr=\"value\"]",
+// and "tag[attr]" with element handlers (getAttribute) and text handlers (the text inside the element).
+if (typeof HTMLRewriter === "undefined") {
+  const __decode = (s) => String(s).replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const __attrsOf = (raw) => {
+    const out = {};
+    const re = /([^\s=\/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+    let m; while ((m = re.exec(raw))) { out[m[1].toLowerCase()] = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : m[4] !== undefined ? m[4] : ''; }
+    return out;
+  };
+  const __parseSel = (sel) => {
+    const m = String(sel).trim().match(/^([a-zA-Z][a-zA-Z0-9-]*)?(?:\[([^\]=]+)(?:=["']?([^"'\]]*)["']?)?\])?$/);
+    if (!m) return null;
+    return { tag: m[1] ? m[1].toLowerCase() : null, attr: m[2] ? m[2].toLowerCase() : null, value: m[3] !== undefined ? m[3] : null };
+  };
+  const __matches = (sel, tag, attrs) => {
+    if (sel.tag && sel.tag !== tag) return false;
+    if (sel.attr) { if (!(sel.attr in attrs)) return false; if (sel.value !== null && attrs[sel.attr] !== sel.value) return false; }
+    return true;
+  };
+  globalThis.HTMLRewriter = class HTMLRewriter {
+    constructor() { this.__handlers = []; }
+    on(selector, handlers) { this.__handlers.push({ sel: __parseSel(selector), handlers: handlers || {} }); return this; }
+    transform(response) {
+      const handlers = this.__handlers;
+      const src = response;
+      const body = new ReadableStream({
+        async start(controller) {
+          const html = await src.text();
+          const voids = new Set(['meta', 'link', 'img', 'br', 'hr', 'input', 'source', 'area', 'base', 'col', 'embed', 'wbr']);
+          const tagRe = /<([a-zA-Z][a-zA-Z0-9-]*)((?:\s[^>]*)?)>/g;
+          let m;
+          while ((m = tagRe.exec(html))) {
+            const tag = m[1].toLowerCase(); const attrs = __attrsOf(m[2] || '');
+            const el = { tagName: tag, getAttribute: (n) => (n.toLowerCase() in attrs ? __decode(attrs[n.toLowerCase()]) : null), hasAttribute: (n) => n.toLowerCase() in attrs };
+            for (const h of handlers) if (h.sel && h.handlers.element && __matches(h.sel, tag, attrs)) h.handlers.element(el);
+            if (!voids.has(tag)) {
+              const close = html.indexOf('</' + tag, tagRe.lastIndex);
+              const text = close >= 0 ? html.slice(tagRe.lastIndex, close) : '';
+              for (const h of handlers) if (h.sel && h.handlers.text && __matches(h.sel, tag, attrs)) h.handlers.text({ text: __decode(text.replace(/<[^>]*>/g, '')), lastInTextNode: true });
+            }
+          }
+          controller.enqueue(new TextEncoder().encode(html));
+          controller.close();
+        },
+      });
+      return new Response(body, { status: src.status, statusText: src.statusText, headers: src.headers });
+    }
+  };
+}
+
+// addEventListener('fetch', ...) (service-worker style, Hono's fire()): the listeners are kept while the module loads, and
+// a request is answered by the first one that calls event.respondWith(promise).
+if (typeof addEventListener === "undefined") {
+  globalThis.__genofxFetchListeners = [];
+  globalThis.addEventListener = (type, fn) => { if (type === "fetch") globalThis.__genofxFetchListeners.push(fn); };
+  globalThis.__genofxListenerFetch = async (request, env, ctx) => {
+    let answer;
+    for (const fn of globalThis.__genofxFetchListeners) {
+      fn({ request, respondWith(p) { answer = p; }, waitUntil() {}, passThroughOnException() {} });
+      if (answer !== undefined) break;
+    }
+    if (answer === undefined) return new Response('No fetch listener answered', { status: 500 });
+    return await answer;
+  };
+}
