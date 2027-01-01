@@ -1,5 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { EarthBlaze } from "@/components/ui/earth-blaze";
+import { HeroComposition } from "@/components/landing/HeroComposition";
+import { InfraMap } from "@/components/landing/InfraMap";
 import { PITCH, SITE_TITLE } from "@/lib/pitch";
 import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -8,7 +10,7 @@ import { Section, SectionTitle, Card, Pill, ButtonPrimary, ButtonGhost, GITHUB_U
 const SIGN_UP = "https://dash.genofx.com/auth/signup";
 
 const PLATFORM = [
-  { title: "Hosting", body: "Run a Git repository or a Docker image as a live app. Pick a region and a memory size; pay by the hour.", shot: "/showcase/hosting.jpg" },
+  { title: "Hosting", body: "Run a Git repository or a Docker image as a live app. Pick a region and a memory size; pay by the hour." },
   { title: "Functions", body: "Serverless code with its own HTTPS URL. Node and Python, cron schedules, and bindings for KV and databases." },
   { title: "Pages", body: "Static sites and framework apps built from your repository. Redirects, headers, and edge functions on /api/*." },
   { title: "Database", body: "SQLite databases you can query from your code, with migrations run at deploy time." },
@@ -58,11 +60,7 @@ const Index = () => (
           <ButtonGhost href={CONTRIBUTE_URL}>Contribute on GitHub →</ButtonGhost>
         </div>
       </div>
-      <pre className="mt-12 overflow-x-auto rounded-[4px] border border-border bg-card p-5 font-mono text-sm leading-relaxed text-muted-foreground">
-        <span className="text-foreground/50">$ </span>genofx auth login{"\n"}
-        <span className="text-foreground/50">$ </span>genofx hosting create{"\n"}
-        <span className="text-foreground/50"># your app gets a live URL</span>
-      </pre>
+      <HeroComposition />
     </Section>
     </section>
 
@@ -71,10 +69,12 @@ const Index = () => (
       <SectionTitle eyebrow="Platform" title="Everything a product needs, in one place.">
         One account, one bill, one dashboard. Each service is metered on its own, so you only pay for what runs.
       </SectionTitle>
+      <div className="mb-10 rounded-[6px] border border-border bg-[#0d0d10] p-6 md:p-10">
+        <InfraMap className="mx-auto max-w-[560px]" />
+      </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {PLATFORM.map((s) => (
           <Card key={s.title}>
-            {s.shot && <img src={s.shot} alt={`${s.title} in the GenofX dashboard`} loading="lazy" className="mb-5 aspect-[16/10] w-full rounded-[4px] border border-border object-cover" />}
             <h3 className="text-lg font-semibold">{s.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
           </Card>
