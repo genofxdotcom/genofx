@@ -1,7 +1,10 @@
 import { Navbar } from "@/components/Navbar";
 import { EarthBlaze } from "@/components/ui/earth-blaze";
-import { HeroComposition } from "@/components/landing/HeroComposition";
-import { InfraMap } from "@/components/landing/InfraMap";
+import { BentoGrid } from "@/components/landing/BentoGrid";
+import { McpCliSection } from "@/components/landing/McpCliSection";
+import { EdgeSection } from "@/components/landing/EdgeGlobe";
+import { CompareTable } from "@/components/landing/CompareTable";
+import { OpenSource } from "@/components/landing/OpenSource";
 import { PITCH, SITE_TITLE } from "@/lib/pitch";
 import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -60,26 +63,13 @@ const Index = () => (
           <ButtonGhost href={CONTRIBUTE_URL}>Contribute on GitHub →</ButtonGhost>
         </div>
       </div>
-      <HeroComposition />
     </Section>
     </section>
 
-    {/* Platform */}
+    {/* Platform: one bento, every tile a service drawn as a 2.5D scene */}
     <Section id="features">
-      <SectionTitle eyebrow="Platform" title="Everything a product needs, in one place.">
-        One account, one bill, one dashboard. Each service is metered on its own, so you only pay for what runs.
-      </SectionTitle>
-      <div className="mb-10 rounded-[6px] border border-border bg-[#0d0d10] p-6 md:p-10">
-        <InfraMap className="mx-auto max-w-[560px]" />
-      </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {PLATFORM.map((s) => (
-          <Card key={s.title}>
-            <h3 className="text-lg font-semibold">{s.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-          </Card>
-        ))}
-      </div>
+      <SectionTitle eyebrow="Platform" title="Everything a product needs, in one place." />
+      <BentoGrid />
     </Section>
 
     {/* How it works */}
@@ -96,22 +86,19 @@ const Index = () => (
       </ol>
     </Section>
 
-    {/* Open code */}
+    {/* CLI and MCP */}
+    <McpCliSection />
+
+    {/* Edge locations */}
     <Section>
-      <Card className="flex flex-col gap-6 p-8 md:flex-row md:items-center md:justify-between">
-        <div className="max-w-[560px]">
-          <p className="font-mono text-sm text-muted-foreground">Public code</p>
-          <h2 className="mt-3 text-[26px] md:text-[32px] font-semibold leading-tight">Read it, report on it, contribute to it.</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            The platform code is on GitHub. Contributions go through pull requests. Security reports go to SECURITY.md, not to a public issue.
-          </p>
-        </div>
-        <div className="flex shrink-0 flex-wrap gap-3">
-          <ButtonPrimary href={GITHUB_URL}>View on GitHub</ButtonPrimary>
-          <ButtonGhost href={CONTRIBUTE_URL}>Contribution guide</ButtonGhost>
-        </div>
-      </Card>
+      <EdgeSection />
     </Section>
+
+    {/* Comparison */}
+    <CompareTable />
+
+    {/* Public code */}
+    <OpenSource />
 
     {/* Pricing teaser */}
     <Section>
