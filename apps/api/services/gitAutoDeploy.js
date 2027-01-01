@@ -121,11 +121,16 @@ async function enable(userId, service, targetId) {
       name: 'web', active: true, events: ['push'],
       config: { url: `${PUBLIC_API}/api/git-deploy/hooks/${hookId}`, content_type: 'json', secret, insecure_ssl: '0' },
     });
-    if (!created.ok) {
+    if (created.ok) {
+      ghHookId = String(created.data.id);
+    } else if (process.env.GITHUB_APP_WEBHOOK_SECRET && (created.status === 403 || created.status === 404 || created.status === 422)) {
+      // The GitHub App connection cannot create repository hooks (its permissions do not include webhooks). The App's
+      // own webhook (configured on the App, one URL for every installed repository) delivers the pushes instead.
+      ghHookId = 'app';
+    } else {
       const msg = created.data?.message || `GitHub answered ${created.status}`;
-      throw Object.assign(new Error(`Could not register the webhook on ${repo}: ${msg}. You need admin access to the repository.`), { status: 422 });
+      throw Object.assign(new Error(`Could not register the webhook on ${repo}: ${msg}. Deploy on push needs a GitHub App with the Webhooks permission and the push event, or admin access to the repository.`), { status: 422 });
     }
-    ghHookId = String(created.data.id);
   }
   await db.query(
     `INSERT INTO git_auto_deploy (id, user_id, service, target_id, provider, repo_full, branch, secret, github_hook_id, enabled)
