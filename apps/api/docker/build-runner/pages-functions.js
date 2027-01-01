@@ -11,6 +11,10 @@
  * A file exports onRequest (any method) or onRequestGet / onRequestPost / ... (one method). Handlers receive
  * { request, env, params, waitUntil, next, data }. Files starting with "_" (such as _middleware) are skipped for now.
  *
+ * Only files under functions/api/ are served. GenofX routes /api/* of a site to this worker (the router strips the
+ * /api prefix before it calls the worker), so the worker matches against the path with /api put back. Files outside
+ * functions/api/ are listed as skipped.
+ *
  * Usage: node pages-functions.js <functions-dir> <entry-file-to-write>   (prints one line per route)
  */
 const fs = require('fs');
@@ -47,11 +51,12 @@ function routeOf(rel) {
 
 function generate(dir) {
   const files = walk(dir);
-  const routes = files.map((rel) => ({ file: rel, ...routeOf(rel) }));
+  const skipped = files.filter((rel) => rel.split('/')[0] !== 'api');
+  const routes = files.filter((rel) => rel.split('/')[0] === 'api').map((rel) => ({ file: rel, ...routeOf(rel) }));
   // most specific first: static segments before params, params before catch-alls, longer before shorter
   const score = (r) => r.segments.reduce((n, s) => n + (s.kind === 'static' ? 4 : s.kind === 'param' ? 2 : 0), 0) * 10 + r.segments.length;
   routes.sort((a, b) => score(b) - score(a) || a.file.localeCompare(b.file));
-  return { files, routes };
+  return { files, routes, skipped };
 }
 
 function entrySource(routes) {
@@ -80,10 +85,12 @@ function match(segments, pathname) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // the router forwards /api/* with the /api prefix removed; routes are written with it, so put it back
+    const pathname = url.pathname === '/' ? '/api' : '/api' + url.pathname;
     const method = request.method.toUpperCase();
     let pathMatched = false;
     for (const r of routes) {
-      const params = match(r.segments, url.pathname);
+      const params = match(r.segments, pathname);
       if (!params) continue;
       pathMatched = true;
       const fn = r.mod['onRequest' + method.charAt(0) + method.slice(1).toLowerCase()] || r.mod.onRequest;
@@ -109,9 +116,10 @@ export default {
 if (require.main === module) {
   const [dir, out] = process.argv.slice(2);
   if (!dir || !out) { console.error('usage: pages-functions.js <functions-dir> <entry-file>'); process.exit(2); }
-  const { files, routes } = generate(dir);
+  const { files, routes, skipped } = generate(dir);
   fs.writeFileSync(out, entrySource(routes));
   for (const r of routes) console.log(`${r.pattern}  <- functions/${r.file}`);
+  for (const f of skipped) console.log(`skipped: functions/${f} (only functions/api/ is served as /api/*)`);
   if (!files.length) console.log('no function files');
 }
 
