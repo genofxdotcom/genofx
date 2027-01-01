@@ -8,8 +8,8 @@ import { DeploySequence } from "./DeploySequence";
  */
 export function HeroComposition() {
   return (
-    <SpatialStage className="mt-12 h-[500px] sm:h-[520px] md:h-[520px]">
-      <DepthPlane z={-60} className="left-1/2 top-0 h-[290px] w-[min(460px,100%)] -translate-x-1/2">
+    <SpatialStage className="mt-12 h-[560px] sm:h-[600px] md:h-[600px]">
+      <DepthPlane z={-60} className="left-1/2 top-0 h-[360px] w-[min(600px,100%)] -translate-x-1/2">
         <InfraMap className="h-full w-full" />
       </DepthPlane>
       <DepthPlane z={90} className="bottom-0 left-[2%] w-[46%] max-w-[420px]">
