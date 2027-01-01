@@ -70,21 +70,26 @@ function authCommand(program) {
     });
 
   // Token management
-  auth.command('token')
-    .description('Manage CLI tokens')
-    .command('create')
-    .description('Create a new CLI token')
-    .option('--name <name>', 'Token name', 'cli-token')
+  // CI / scripts: a long-lived gfx_live_ token for the account you are signed in to. Shown once; store it as a secret.
+  const token = auth.command('token').description('Manage long-lived tokens (CI, scripts)');
+  token.command('create')
+    .description('Create a token for CI (shown once)')
+    .option('--name <name>', 'Label for the token', 'CI token')
+    .option('--days <n>', 'Days until it expires (1-365)', '90')
     .action(async (options) => {
-      console.log(chalk.blue('🔑 Creating CLI Token\n'));
-      
-      // This would call the backend API to create a token
-      // For now, we'll show instructions
-      console.log(chalk.yellow('To create a CLI token:'));
-      console.log('1. Go to https://dash.genofx.com/settings/tokens');
-      console.log('2. Click "Create CLI Token"');
-      console.log('3. Copy the generated token (starts with gfx_live_cli_)');
-      console.log('4. Run ' + chalk.cyan('genofx auth login --token <your-token>'));
+      const base = config.getApiUrl();
+      const session = process.env.GENOFX_API_TOKEN || config.getToken();
+      if (!session) { console.error(chalk.red('Sign in first: genofx auth login')); process.exitCode = 1; return; }
+      const r = await fetch(`${base}/api/cli-auth/tokens`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session}` },
+        body: JSON.stringify({ name: options.name, days: Number(options.days) }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) { console.error(chalk.red(`Could not create the token: ${data.error || r.status}`)); process.exitCode = 1; return; }
+      console.log(chalk.green('✓ Token created. It is shown once; store it as a secret.\n'));
+      console.log(data.token);
+      console.log(chalk.gray(`\nUse it: export GENOFX_API_TOKEN=<token>  (expires ${data.expires_at ? new Date(data.expires_at).toISOString().slice(0, 10) : 'never'})`));
     });
 
   // Workspace management

@@ -1,6 +1,6 @@
 {
   "name": "genofx-cli",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "GenofX Command Line Interface",
   "main": "bin/genofx.js",
   "bin": {

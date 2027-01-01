@@ -9,7 +9,7 @@ export const MCP_CONFIG = `{
     }
   }
 }`;
-export const CI_TOKEN = "export GENOFX_API_TOKEN=gfx_live_...  # from Settings, for CI only";
+export const CI_TOKEN = "genofx auth token create --name ci\n# then in CI: export GENOFX_API_TOKEN=<token>";
 
 /** CLI and MCP: the two ways in. Every block is a command or config that exists today. */
 export function McpCliSection() {
@@ -24,7 +24,7 @@ export function McpCliSection() {
           </div>
           <CopyCommand label="install" code={CLI_INSTALL} />
           <CopyCommand label="sign in" code={"genofx auth login\ngenofx hosting create"} />
-          <p className="text-xs text-muted-foreground">`genofx auth login` opens your browser and shows a code to approve. CI: set GENOFX_API_TOKEN instead.</p>
+          <p className="text-xs text-muted-foreground">`genofx auth login` opens your browser and shows a code to approve. For CI: genofx auth token create, then set GENOFX_API_TOKEN.</p>
         </Card>
         <Card className="flex flex-col gap-4">
           <div>

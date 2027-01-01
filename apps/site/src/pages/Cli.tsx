@@ -72,7 +72,7 @@ export default function CliPage() {
     {
       icon: <Key className="w-5 h-5" />,
       title: 'Secure Authentication',
-      description: 'Sign in with your browser: no token to copy. Tokens for CI are created in Settings'
+      description: 'Sign in with your browser, no token to copy. For CI, create a token with genofx auth token create'
     },
     {
       icon: <Users className="w-5 h-5" />,

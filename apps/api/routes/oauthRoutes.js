@@ -137,6 +137,23 @@ const decide = (status) => async (req, res) => {
 cli.post('/approve', requireAuth, decide('approved'));
 cli.post('/deny', requireAuth, decide('denied'));
 
+// ─── long-lived tokens for the signed-in user (CI, scripts) ───────────────────
+// Created from a signed-in session (`genofx auth token create`), or from the dashboard later. Shown once.
+cli.post('/tokens', requireAuth, async (req, res) => {
+  const days = Math.min(Math.max(Number(req.body?.days) || 90, 1), 365);
+  const name = String(req.body?.name || 'CI token').slice(0, 80);
+  const t = await tokens.issue({ userId: String(req.user.sub || req.user.id), kind: 'ci', name, days });
+  res.status(201).json({ token: t.token, id: t.id, name, expires_at: t.expiresAt });
+});
+cli.get('/tokens', requireAuth, async (req, res) => {
+  res.json({ tokens: await tokens.list(String(req.user.sub || req.user.id)) });
+});
+cli.delete('/tokens/:id', requireAuth, async (req, res) => {
+  const ok = await tokens.revoke(String(req.user.sub || req.user.id), req.params.id);
+  if (!ok) return res.status(404).json({ error: 'Token not found' });
+  res.json({ ok: true });
+});
+
 // ─── MCP OAuth (authorization code + PKCE) ────────────────────────────────────
 const oauth = express.Router();
 oauth.use(express.json());
