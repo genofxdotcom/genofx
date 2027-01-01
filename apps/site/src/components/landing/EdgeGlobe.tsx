@@ -79,8 +79,10 @@ function EdgeGlobe({ play }: { play: boolean }) {
       if (!reduce && play) { rot = (rot + 0.25) % 360; raf = requestAnimationFrame(draw); }
     };
     draw();
-    window.addEventListener("resize", size);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", size); };
+    // Resizing clears the canvas; redraw straight away so the globe never goes blank.
+    const onResize = () => { size(); draw(); };
+    window.addEventListener("resize", onResize);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", onResize); };
   }, [reduce, play]);
 
   return (

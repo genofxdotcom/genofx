@@ -38,7 +38,7 @@ export function BentoGrid() {
       <Tile title="Functions" body={COPY.functions} scene={<FunctionsScene />} />
       <Tile title="Pages" body={COPY.pages} scene={<PagesScene />} />
       <Tile title="Database" body={COPY.database} scene={<DatabaseScene />} />
-      <Tile title="Storage" body={COPY.storage} scene={<StorageScene />} className="md:col-span-2" />
+      <Tile title="Storage" body={COPY.storage} scene={<StorageScene />} className="md:col-span-3" />
     </div>
   );
 }

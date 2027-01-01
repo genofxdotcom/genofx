@@ -6,7 +6,9 @@ export const MCP_CONFIG = `{
   "mcpServers": {
     "genofx": {
       "url": "https://api.genofx.com/api/mcp",
-      "headers": { "Authorization": "Bearer <your-token>" }
+      "headers": {
+        "Authorization": "Bearer <your-token>"
+      }
     }
   }
 }`;
