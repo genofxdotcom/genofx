@@ -4,6 +4,7 @@ import { ArrowLeft01Icon as ArrowLeft } from '@hugeicons/core-free-icons';
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
+import { Command } from "lucide-react";
 
 const NotFound = () => {
   const location = useLocation();

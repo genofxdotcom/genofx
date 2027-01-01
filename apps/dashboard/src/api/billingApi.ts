@@ -56,11 +56,18 @@ function buildUrl(path: string): string {
 export async function createCheckout(packId: string = 'growth'): Promise<CheckoutResponse> {
   const url = buildUrl('/api/billing/checkout');
 
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: getAuthHeaders(),
-    body: JSON.stringify({ pack: packId }),
-  });
+  // A network failure (offline, a dropped connection, a blocked request) reaches here as "Failed to fetch".
+  // Say what happened and what to do, instead of the browser's wording.
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ pack: packId }),
+    });
+  } catch {
+    throw new Error('Could not reach GenofX to start the payment. Check your connection, then try again.');
+  }
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
