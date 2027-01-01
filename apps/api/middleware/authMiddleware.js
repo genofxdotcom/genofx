@@ -46,6 +46,16 @@ async function authMiddleware(req, res, next) {
     });
   }
 
+  // long-lived tokens (CLI, MCP, CI) are checked against their stored hash; everything else is a session JWT
+  if (String(token).startsWith('gfx_live_')) {
+    const apiTokens = require('../services/apiTokens');
+    const tok = await apiTokens.verify(token).catch(() => null);
+    if (!tok) return res.status(401).json({ error: 'Token expired or revoked', code: 'TOKEN_INVALID', message: 'This access token is invalid, expired or was revoked.' });
+    req.user = tok;
+    req.realUser = tok;
+    return next();
+  }
+
   try {
     const payload = localAuthService.verifyAccessToken(token);
     req.user = payload;

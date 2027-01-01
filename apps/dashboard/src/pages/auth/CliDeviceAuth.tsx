@@ -1,314 +1,87 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { toast } from 'sonner';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import CONFIG from '@/config/env';
+import { Button } from '@/components/ui/button';
 
-interface Workspace {
-  id: string;
-  name: string;
-}
-
-interface User {
-  id: string;
-  email: string;
-  name: string;
-  avatar_url?: string;
-  workspaces: Workspace[];
-}
+/**
+ * Approve a CLI sign-in. The terminal shows a code (`genofx auth login`); the user types it here, checks it, and
+ * approves. The CLI then receives a long-lived token. Nothing is approved without the signed-in user's click.
+ */
+type Info = { client_name: string; status: string; expired: boolean };
 
 export default function CliDeviceAuth() {
   const navigate = useNavigate();
-  const [userCode, setUserCode] = useState<string>('');
-  const [user, setUser] = useState<User | null>(null);
-  const [selectedWorkspace, setSelectedWorkspace] = useState<string | null>(null);
-  const [status, setStatus] = useState('Enter your authentication code');
-  const [loading, setLoading] = useState(false);
-  const [isApproving, setIsApproving] = useState(false);
-  const [codeSubmitted, setCodeSubmitted] = useState(false);
+  const location = useLocation();
+  const [params] = useSearchParams();
+  const [code, setCode] = useState((params.get('code') || '').toUpperCase());
+  const [info, setInfo] = useState<Info | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleCodeSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!userCode.trim()) {
-      toast.error('Please enter the authentication code');
-      return;
+  const token = () => localStorage.getItem('genofx:token');
+
+  useEffect(() => {
+    if (!token()) {
+      navigate(`/auth/login?returnTo=${encodeURIComponent(location.pathname + location.search)}`, { replace: true });
     }
+  }, [location.pathname, location.search, navigate]);
 
-    try {
-      setLoading(true);
-      setStatus('Verifying code...');
-      
-      // Check if user is logged in
-      const token = localStorage.getItem('genofx:token');
-      
-      if (!token) {
-        setStatus('Please log in first');
-        setLoading(false);
-        // Redirect to login with return URL
-        setTimeout(() => {
-          navigate(`/auth/login?redirect=/auth/cli`);
-        }, 1500);
-        return;
-      }
-
-      // Get user data
-      const userResponse = await fetch(`${CONFIG.API_BASE}/api/profile`, {
-        headers: { 'Authorization': `Bearer ${token}` },
-      });
-
-      if (!userResponse.ok) {
-        throw new Error('Failed to load user data');
-      }
-
-      const userData = await userResponse.json() as User;
-      setUser(userData);
-      
-      // Auto-select first workspace if only one
-      if (userData.workspaces && userData.workspaces.length === 1) {
-        setSelectedWorkspace(userData.workspaces[0].id);
-      }
-      
-      setStatus('Select a workspace to approve');
-      setCodeSubmitted(true);
-      setLoading(false);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Unknown error';
-      setStatus(`Error: ${message}`);
-      toast.error(`Failed to verify code: ${message}`);
-      setLoading(false);
-    }
+  const lookup = async (c: string) => {
+    setError(null); setInfo(null);
+    if (c.replace(/[^A-Z0-9]/g, '').length < 8) return;
+    const r = await fetch(`${CONFIG.API_BASE}/api/cli-auth/code?user_code=${encodeURIComponent(c)}`, { headers: { Authorization: `Bearer ${token()}` } });
+    if (!r.ok) { setError('That code is unknown or has expired. Run genofx auth login again in your terminal.'); return; }
+    const d = await r.json();
+    if (d.expired) { setError('That code has expired. Run genofx auth login again.'); return; }
+    if (d.status !== 'pending') { setError('That code was already answered.'); return; }
+    setInfo(d);
   };
 
-  const handleApprove = async () => {
-    if (!selectedWorkspace || !userCode) {
-      toast.error('Please select a workspace');
-      return;
-    }
+  useEffect(() => { if (code) lookup(code); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
 
-    try {
-      setIsApproving(true);
-      setStatus('Approving...');
-      
-      const token = localStorage.getItem('genofx:token');
-      
-      if (!token) {
-        throw new Error('Not authenticated');
-      }
-
-      // Approve the device code using user code
-      const approveResponse = await fetch(`${CONFIG.API_BASE}/api/cli-tokens/device-code/${userCode}/approve`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          workspace_id: selectedWorkspace,
-          workspace_name: user?.workspaces.find(w => w.id === selectedWorkspace)?.name,
-        }),
-      });
-
-      if (!approveResponse.ok) {
-        const error = await approveResponse.text();
-        throw new Error(`Failed to approve device code: ${error}`);
-      }
-
-      setStatus('✓ Approved! Check your terminal.');
-      toast.success('CLI authentication approved!');
-      
-      setTimeout(() => {
-        window.close();
-      }, 2000);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Unknown error';
-      setStatus(`Error: ${message}`);
-      toast.error(`Approval failed: ${message}`);
-      setIsApproving(false);
-    }
+  const answer = async (action: 'approve' | 'deny') => {
+    setBusy(true); setError(null);
+    const r = await fetch(`${CONFIG.API_BASE}/api/cli-auth/${action}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token()}` },
+      body: JSON.stringify({ user_code: code }),
+    });
+    setBusy(false);
+    if (!r.ok) { setError((await r.json().catch(() => ({}))).error || 'Something went wrong. Try again.'); return; }
+    setDone(action === 'approve' ? `Approved. ${info?.client_name ?? 'The CLI'} is signed in. You can close this tab.` : 'Denied. You can close this tab.');
   };
-
-  const handleDeny = async () => {
-    if (!userCode) return;
-
-    try {
-      setStatus('Denying...');
-      
-      const token = localStorage.getItem('genofx:token');
-      
-      if (!token) {
-        throw new Error('Not authenticated');
-      }
-
-      await fetch(`${CONFIG.API_BASE}/api/cli-tokens/device-code/${userCode}/deny`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
-        },
-      });
-
-      setStatus('✓ Denied. You can close this window.');
-      toast.info('CLI authentication denied');
-      
-      setTimeout(() => {
-        window.close();
-      }, 2000);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Unknown error';
-      setStatus(`Error: ${message}`);
-      toast.error(`Denial failed: ${message}`);
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/10 border border-white/20">
-            <div className="w-8 h-8 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-          </div>
-          <h1 className="text-2xl font-semibold text-white">CLI Authentication</h1>
-          <p className="text-white/60">{status}</p>
-        </div>
-      </div>
-    );
-  }
-
-  // Code input screen
-  if (!codeSubmitted) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
-        <div className="w-full max-w-md space-y-6">
-          {/* Header */}
-          <div className="text-center space-y-2">
-            <h1 className="text-3xl font-semibold text-white">GenOfX CLI</h1>
-            <p className="text-white/60">Device Authorization</p>
-          </div>
-
-          {/* Instructions */}
-          <div className="bg-white/5 border border-white/10 rounded-lg p-4 space-y-3">
-            <p className="text-sm text-white/80">
-              Enter the authentication code from your terminal:
-            </p>
-            <form onSubmit={handleCodeSubmit} className="space-y-3">
-              <input
-                type="text"
-                value={userCode}
-                onChange={(e) => setUserCode(e.target.value.toUpperCase())}
-                placeholder="Enter code (e.g., XXXXXX)"
-                maxLength={6}
-                className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/40 text-center text-2xl font-mono  focus:outline-none focus:border-[#3C24DB]"
-                autoFocus
-              />
-              <button
-                type="submit"
-                className="w-full h-11 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 text-white font-semibold transition-all"
-              >
-                Continue
-              </button>
-            </form>
-          </div>
-
-          {/* Status */}
-          <p className="text-center text-sm text-white/60">{status}</p>
-        </div>
-      </div>
-    );
-  }
-
-  // Workspace selection screen
-  if (!user) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
-        <div className="text-center space-y-4 max-w-md">
-          <h1 className="text-2xl font-semibold text-white">CLI Authentication</h1>
-          <p className="text-white/60">{status}</p>
-          <p className="text-sm text-white/40">Redirecting to login...</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md space-y-6">
-        {/* Header */}
-        <div className="text-center space-y-2">
-          <h1 className="text-3xl font-semibold text-white">GenOfX CLI</h1>
-          <p className="text-white/60">Device Authorization</p>
-        </div>
-
-        {/* Code Display */}
-        <div className="bg-white/5 border border-white/10 rounded-lg p-4 text-center">
-          <p className="text-xs text-white/40 mb-2">Your authentication code:</p>
-          <p className="text-3xl font-mono font-semibold text-[#3C24DB] ">{userCode}</p>
-        </div>
-
-        {/* User Info */}
-        <div className="bg-white/5 border border-white/10 rounded-lg p-4 space-y-3">
-          <p className="text-sm text-white/60">Authenticating as:</p>
-          <div className="flex items-center gap-3">
-            {user.avatar_url && (
-              <img 
-                src={user.avatar_url} 
-                alt={user.name}
-                className="w-10 h-10 rounded-full"
-              />
-            )}
-            <div className="text-left">
-              <p className="text-white font-medium">{user.name}</p>
-              <p className="text-xs text-white/40">{user.email}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Workspace Selection */}
-        <div className="space-y-3">
-          <label className="text-sm font-medium text-white/80">Select Workspace:</label>
-          <div className="space-y-2">
-            {user.workspaces && user.workspaces.length > 0 ? (
-              user.workspaces.map((workspace) => (
-                <button
-                  key={workspace.id}
-                  onClick={() => setSelectedWorkspace(workspace.id)}
-                  disabled={isApproving}
-                  className={`w-full p-3 rounded-lg border transition-all text-left ${
-                    selectedWorkspace === workspace.id
-                      ? 'bg-[#3C24DB]/20 border-[#3C24DB] text-white'
-                      : 'bg-white/5 border-white/10 text-white/80 hover:bg-white/10'
-                  } ${isApproving ? 'opacity-50 cursor-not-allowed' : ''}`}
-                >
-                  <p className="font-medium">{workspace.name}</p>
-                  <p className="text-xs text-white/40">ID: {workspace.id}</p>
-                </button>
-              ))
-            ) : (
-              <p className="text-white/40 text-sm">No workspaces available</p>
-            )}
-          </div>
-        </div>
-
-        {/* Actions */}
-        <div className="flex gap-3">
-          <button
-            onClick={handleApprove}
-            disabled={!selectedWorkspace || isApproving}
-            className="flex-1 h-11 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-white/10 disabled:text-white/40 text-white font-semibold transition-all"
-          >
-            {isApproving ? 'Approving...' : 'Approve'}
-          </button>
-          <button
-            onClick={handleDeny}
-            disabled={isApproving}
-            className="flex-1 h-11 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-50 text-white font-semibold transition-all"
-          >
-            Deny
-          </button>
-        </div>
-
-        {/* Status */}
-        <p className="text-center text-sm text-white/60">{status}</p>
+    <div className="mx-auto flex w-full max-w-md flex-col gap-6 p-8">
+      <div>
+        <h1 className="text-xl font-semibold">Sign in to the CLI</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Check that the code matches the one in your terminal, then approve.</p>
       </div>
+
+      {done ? (
+        <p className="rounded-md border border-border p-4 text-sm">{done}</p>
+      ) : !info ? (
+        <form onSubmit={(e) => { e.preventDefault(); lookup(code); }} className="flex flex-col gap-3">
+          <label htmlFor="code" className="text-sm text-muted-foreground">Code from your terminal</label>
+          <input id="code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="ABCD-EFGH"
+            autoComplete="off" className="rounded-md border border-border bg-background px-3 py-2 font-mono text-lg tracking-widest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+          <Button type="submit">Continue</Button>
+        </form>
+      ) : (
+        <div className="flex flex-col gap-4">
+          <p className="text-sm">
+            <span className="text-muted-foreground">Client</span> <span className="font-medium">{info.client_name}</span>
+          </p>
+          <p className="font-mono text-lg tracking-widest">{code}</p>
+          <p className="text-sm text-muted-foreground">Approving gives this client a token for your account. Revoke it any time in Settings.</p>
+          <div className="flex gap-3">
+            <Button onClick={() => answer('approve')} disabled={busy}>Approve</Button>
+            <Button variant="outline" onClick={() => answer('deny')} disabled={busy}>Deny</Button>
+          </div>
+        </div>
+      )}
+      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
     </div>
   );
 }

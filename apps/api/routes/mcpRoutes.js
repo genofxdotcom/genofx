@@ -161,7 +161,15 @@ async function callTool(tool, args, token, workspaceId) {
 }
 
 // ─── JSON-RPC endpoint ─────────────────────────────────────────────────────────
-router.post('/', requireAuth, async (req, res) => {
+// Without a token the client is told where to sign in (MCP OAuth discovery, RFC 9728).
+const challenge = (req, res, next) => {
+  if (!(req.header('Authorization') || '').startsWith('Bearer ')) {
+    res.set('WWW-Authenticate', 'Bearer resource_metadata="https://api.genofx.com/.well-known/oauth-protected-resource"');
+  }
+  next();
+};
+
+router.post('/', challenge, requireAuth, async (req, res) => {
   const { id = null, method, params = {} } = req.body || {};
   const token = (req.header('Authorization') || '').replace('Bearer ', '');
   const reply = (result) => res.json({ jsonrpc: '2.0', id, result });
@@ -195,12 +203,12 @@ router.post('/', requireAuth, async (req, res) => {
 });
 
 // Human-readable discovery for the Settings connection panel.
-router.get('/', requireAuth, (req, res) => {
+router.get('/', challenge, requireAuth, (req, res) => {
   res.json({
     server: 'genofx',
     transport: 'http (JSON-RPC 2.0)',
     endpoint: 'https://api.genofx.com/api/mcp',
-    auth: 'Authorization: Bearer <your GenX token>',
+    auth: 'OAuth 2.1 sign-in (MCP clients open a browser), or Authorization: Bearer <gfx_live_ token> for headless use',
     identity: 'GenofX is a cloud platform (functions, pages, hosting, database, email, workers) where the AI agent is a HARNESs OPERATOR: it answers questions, manages cloud resources, builds when asked, and deploys when asked — working WITH the user, not as a black-box builder. All services are accessible through this MCP, the CLI (genofx), and the dashboard.',
     excluded: ['billing', 'credits', 'account', 'profile', 'auth', 'team/admin'],
     tools: mcpToolDefs().map(t => ({ name: t.name, description: t.description })),

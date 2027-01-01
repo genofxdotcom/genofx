@@ -321,6 +321,11 @@ app.use('/api/docs', require('./routes/docsRoutes'));
   app.use('/api/usage', safeRoute('./routes/buildUsageRoutes', 'buildUsage'));
 app.use('/api/secrets', safeRoute('./routes/secretsRoutes', 'secrets'));
 app.use('/api/mcp', safeRoute('./routes/mcpRoutes', 'mcp'));
+// Browser sign-in for the CLI (device flow), MCP OAuth (authorization code + PKCE) and discovery metadata.
+const oauthRoutes = require('./routes/oauthRoutes');
+app.use('/.well-known', oauthRoutes.wellKnown);
+app.use('/api/cli-auth', oauthRoutes.cli);
+app.use('/api/oauth', oauthRoutes.oauth);
 app.use('/api/marketplace', safeRoute('./routes/marketplaceRoutes', 'marketplace'));
 // Branded error pages (apps / functions / pages) — public, static, cacheable.
 app.use('/api/errors', safeRoute('./routes/errorPagesRoutes', 'errorPages'));

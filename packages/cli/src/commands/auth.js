@@ -2,65 +2,62 @@ const inquirer = require('inquirer');
 const chalk = require('chalk');
 const config = require('../config');
 const api = require('../utils/api');
+const { spawn } = require('child_process');
+
+/** Best effort: open the URL in the default browser. The URL is always printed too. */
+function openBrowser(url) {
+  const cmd = process.platform === 'darwin' ? ['open', [url]] : process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]] : ['xdg-open', [url]];
+  try { spawn(cmd[0], cmd[1], { stdio: 'ignore', detached: true }).on('error', () => {}).unref(); } catch (_) {}
+}
 
 function authCommand(program) {
   const auth = program.command('auth')
     .description('Authentication and workspace management')
     .alias('login');
 
-  // Login command
+  // Login: by default the browser opens on dash.genofx.com and the user approves a code shown here.
+  // --token keeps the pasted-token path for scripts and CI (GENOFX_API_TOKEN works everywhere, no login needed).
   auth.command('login')
-    .description('Authenticate with GenofX')
-    .option('--token <token>', 'Use specific MCP token')
-    .option('--workspace <id>', 'Set workspace ID')
+    .description('Sign in with your browser (or --token for scripts and CI)')
+    .option('--token <token>', 'Use a gfx_live_ token instead of the browser (scripts, CI)')
     .action(async (options) => {
-      console.log(chalk.blue('🔐 GenofX Authentication\n'));
-      
-      let token = options.token;
-      let workspaceId = options.workspace;
-
-      // If token not provided via flag, prompt for it
-      if (!token) {
-        const answers = await inquirer.prompt([
-          {
-            type: 'password',
-            name: 'token',
-            message: 'Enter your MCP token:',
-            mask: '*',
-            validate: (input) => input.length > 0 || 'Token is required'
-          }
-        ]);
-        token = answers.token;
+      if (options.token) {
+        config.setToken(options.token);
+        api.refreshCredentials();
+        console.log(chalk.green('✓ Token saved.'));
+        return;
       }
-
-      // Validate token format (gfx_live_cli_*)
-      if (!token.startsWith('gfx_live_cli_')) {
-        console.log(chalk.gray('Using a session token (the server accepts it; gfx_live_cli_ tokens are not issued yet).'));
+      const base = config.getApiUrl();
+      const post = async (path, body) => {
+        const r = await fetch(`${base}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+        const data = await r.json().catch(() => ({}));
+        return { ok: r.ok, data };
+      };
+      const start = await post('/api/cli-auth/device', { client_name: 'GenofX CLI' });
+      if (!start.ok) { console.error(chalk.red(`Could not start sign-in: ${start.data.error || 'server error'}`)); process.exitCode = 1; return; }
+      const { device_code: deviceCode, user_code: code, verification_uri_complete: url, expires_in: ttl } = start.data;
+      console.log(chalk.blue('🔐 Sign in to GenofX\n'));
+      console.log(`  Open ${chalk.bold(url)}`);
+      console.log(`  and check the code ${chalk.bold(code)}\n`);
+      openBrowser(url);
+      console.log(chalk.gray('Waiting for approval in the browser…'));
+      let interval = (start.data.interval || 5) * 1000;
+      const deadline = Date.now() + ttl * 1000;
+      while (Date.now() < deadline) {
+        await new Promise((r) => setTimeout(r, interval));
+        const poll = await post('/api/cli-auth/token', { device_code: deviceCode });
+        if (poll.ok && poll.data.access_token) {
+          config.setToken(poll.data.access_token);
+          api.refreshCredentials();
+          console.log(chalk.green('\n✓ Signed in. The token is saved for this profile.'));
+          return;
+        }
+        const err = poll.data.error;
+        if (err === 'slow_down') interval += 5000;
+        else if (err && err !== 'authorization_pending') { console.error(chalk.red(`\nSign-in stopped: ${poll.data.error_description || err}`)); process.exitCode = 1; return; }
       }
-
-      // If workspace not provided via flag, prompt for it
-      if (!workspaceId) {
-        const answers = await inquirer.prompt([
-          {
-            type: 'input',
-            name: 'workspaceId',
-            message: 'Enter workspace ID:',
-            validate: (input) => input.length > 0 || 'Workspace ID is required'
-          }
-        ]);
-        workspaceId = answers.workspaceId;
-      }
-
-      // Save credentials
-      config.setToken(token);
-      config.setWorkspaceId(workspaceId);
-      
-      // Refresh API credentials
-      api.refreshCredentials();
-
-      console.log(chalk.green('✓ Authentication successful!'));
-      console.log(chalk.gray(`Workspace: ${workspaceId}`));
-      console.log(chalk.gray('Token saved to configuration.'));
+      console.error(chalk.red('\nThe code expired. Run genofx auth login again.'));
+      process.exitCode = 1;
     });
 
   // Logout command

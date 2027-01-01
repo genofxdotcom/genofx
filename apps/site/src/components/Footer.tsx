@@ -47,6 +47,9 @@ export const Footer = () => (
         </nav>
       ))}
     </div>
+    <div className="mx-auto max-w-[1080px] overflow-hidden px-5 md:px-8" aria-hidden="true">
+      <p className="select-none whitespace-nowrap text-center font-semibold leading-[0.8] tracking-[-0.04em] text-foreground/[0.07] text-[clamp(5rem,22vw,20rem)]">GenofX</p>
+    </div>
     <div className="border-t border-border">
       <div className="mx-auto flex max-w-[1080px] flex-col gap-2 px-5 py-6 font-mono text-xs text-muted-foreground md:flex-row md:justify-between md:px-8">
         <span>© 2026 GenofX. All rights reserved.</span>

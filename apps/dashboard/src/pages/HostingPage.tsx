@@ -73,6 +73,7 @@ export default function HostingPage() {
 
   return (
     <div className="p-6 max-w-6xl mx-auto space-y-6">
+      <ServiceHero art="hosting" title="Hosting" />
       {/* Header */}
       <PageHeader
         title="Hosting"

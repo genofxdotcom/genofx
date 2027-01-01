@@ -7,7 +7,7 @@ const useMock = process.env.NODE_ENV === 'test' || process.env.GENOFX_CLI_MOCK =
 class GenofXAPI {
   constructor() {
     this.baseURL = config.getApiUrl();
-    this.token = config.getToken();
+    this.token = process.env.GENOFX_API_TOKEN || config.getToken();
     this.workspaceId = config.getWorkspaceId();
     
     this.client = axios.create({
@@ -158,7 +158,7 @@ class GenofXAPI {
 
   // Update token and workspace from config
   refreshCredentials() {
-    this.token = config.getToken();
+    this.token = process.env.GENOFX_API_TOKEN || config.getToken();
     this.workspaceId = config.getWorkspaceId();
     
     // Update axios instance headers

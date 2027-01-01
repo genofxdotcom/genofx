@@ -72,7 +72,7 @@ export default function CliPage() {
     {
       icon: <Key className="w-5 h-5" />,
       title: 'Secure Authentication',
-      description: 'MCP token-based auth with workspace isolation'
+      description: 'Sign in with your browser: no token to copy. Tokens for CI are created in Settings'
     },
     {
       icon: <Users className="w-5 h-5" />,
@@ -120,13 +120,13 @@ export default function CliPage() {
                   <span className="text-sm font-mono text-muted-foreground">Install with:</span>
                   <button 
                     className="text-xs px-3 py-1 bg-accent/10 border border-accent/20 rounded-md hover:bg-accent/20"
-                    onClick={() => navigator.clipboard.writeText('curl -sSL https://genofx.com/cli/install | bash')}
+                    onClick={() => navigator.clipboard.writeText('curl -sSL https://genofx.com/cli/install.sh | bash')}
                   >
                     Copy
                   </button>
                 </div>
                 <code className="block font-mono text-sm bg-background/50 rounded-lg px-4 py-3 overflow-x-auto whitespace-nowrap">
-                  curl -sSL https://genofx.com/cli/install | bash
+                  curl -sSL https://genofx.com/cli/install.sh | bash
                 </code>
                 <p className="text-xs text-muted-foreground mt-3">
                   Works on Linux, macOS, and Windows (WSL/Git Bash)
@@ -194,7 +194,7 @@ export default function CliPage() {
                   step: '1',
                   title: 'Install',
                   description: 'Run the install command',
-                  code: 'curl -sSL https://genofx.com/cli/install | bash'
+                  code: 'curl -sSL https://genofx.com/cli/install.sh | bash'
                 },
                 {
                   step: '2',

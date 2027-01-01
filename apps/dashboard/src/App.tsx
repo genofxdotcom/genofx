@@ -35,6 +35,7 @@ import Auth from "@/pages/auth";
 import AuthCallback from "@/pages/auth/AuthCallback";
 import CliCallback from "@/pages/auth/CliCallback";
 import CliDeviceAuth from "@/pages/auth/CliDeviceAuth";
+import McpAuth from "@/pages/auth/McpAuth";
 import NotFound from "@/pages/NotFound";
 import PublicSharePage from "@/pages/PublicSharePage";
 import PublicFrame from "@/pages/PublicFrame";
@@ -118,6 +119,7 @@ const App = () => {
                         <Route path="login"    element={<Auth mode="login" />} />
                         <Route path="cli"      element={<CliDeviceAuth />} />
                         <Route path="cli/callback" element={<CliCallback />} />
+                        <Route path="mcp" element={<McpAuth />} />
                         <Route path="reset"    element={<Auth mode="reset" />} />
                         <Route path="verify"   element={<Auth mode="verify" />} />
                         <Route path="callback" element={<AuthCallback />} />

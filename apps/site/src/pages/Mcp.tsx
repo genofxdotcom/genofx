@@ -140,17 +140,13 @@ export default function McpPage() {
             <div className="max-w-2xl mx-auto mb-12">
               <div className="bg-card/50 border border-border rounded-xl p-4">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm font-mono text-muted-foreground">MCP config:</span>
+                  <span className="text-sm font-mono text-muted-foreground">MCP config (no token: your client opens a browser to sign in):</span>
                   <button 
                     className="text-xs px-3 py-1 bg-accent/10 border border-accent/20 rounded-md hover:bg-accent/20"
                     onClick={() => navigator.clipboard.writeText(JSON.stringify({
                       "mcpServers": {
                         "genofx": {
-                          "command": "npx",
-                          "args": ["-y", "@genofx/mcp-server"],
-                          "env": {
-                            "GENOFX_API_TOKEN": "${GENOFX_API_TOKEN}"
-                          }
+                          "url": "https://api.genofx.com/api/mcp"
                         }
                       }
                     }, null, 2))}
@@ -162,11 +158,7 @@ export default function McpPage() {
 {`{
   "mcpServers": {
     "genofx": {
-      "command": "npx",
-      "args": ["-y", "@genofx/mcp-server"],
-      "env": {
-        "GENOFX_API_TOKEN": "\${GENOFX_API_TOKEN}"
-      }
+      "url": "https://api.genofx.com/api/mcp"
     }
   }
 }`}</pre>

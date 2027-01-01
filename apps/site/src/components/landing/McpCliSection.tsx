@@ -5,13 +5,11 @@ export const CLI_INSTALL = "curl -sSL https://genofx.com/cli/install.sh | bash";
 export const MCP_CONFIG = `{
   "mcpServers": {
     "genofx": {
-      "url": "https://api.genofx.com/api/mcp",
-      "headers": {
-        "Authorization": "Bearer <your-token>"
-      }
+      "url": "https://api.genofx.com/api/mcp"
     }
   }
 }`;
+export const CI_TOKEN = "export GENOFX_API_TOKEN=gfx_live_...  # from Settings, for CI only";
 
 /** CLI and MCP: the two ways in. Every block is a command or config that exists today. */
 export function McpCliSection() {
@@ -26,11 +24,12 @@ export function McpCliSection() {
           </div>
           <CopyCommand label="install" code={CLI_INSTALL} />
           <CopyCommand label="sign in" code={"genofx auth login\ngenofx hosting create"} />
+          <p className="text-xs text-muted-foreground">`genofx auth login` opens your browser and shows a code to approve. CI: set GENOFX_API_TOKEN instead.</p>
         </Card>
         <Card className="flex flex-col gap-4">
           <div>
             <h3 className="text-lg font-semibold">MCP</h3>
-            <p className="mt-2 text-sm text-muted-foreground">Connect an agent to the platform. Create a token with genofx auth token create, then paste it below.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Add the server to your client. The client opens a browser to sign in. No token to paste.</p>
           </div>
           <CopyCommand label="mcp config" code={MCP_CONFIG} />
         </Card>
