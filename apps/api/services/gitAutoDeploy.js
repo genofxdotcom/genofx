@@ -295,6 +295,8 @@ async function reportBuild(buildId, buildStatus, error) {
 
 /** Receive a webhook for one hook id. `raw` is the exact request body (the signature covers it). */
 async function receive(hookId, raw, headers) {
+  // hook ids are UUIDs; anything else is not a hook (and would otherwise fail the UUID cast in the query)
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(hookId || ''))) return { code: 404, body: { error: 'unknown hook' } };
   await ensureTable();
   const r = await db.query(`SELECT * FROM git_auto_deploy WHERE id=$1`, [hookId]);
   const hook = r.rows[0];
