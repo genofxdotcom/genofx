@@ -14,7 +14,7 @@ export type Cue =
 
 const CUES: Cue[] = ['hover', 'press', 'select', 'open', 'close', 'back', 'copy', 'delete', 'success', 'error', 'complete', 'achievement'];
 const PREF_KEY = 'genofx:sfx';
-const VOLUME = 0.3; // lowered (was louder); SFX stay quiet by default
+const VOLUME = 0.06; // barely audible: a sound is a cue, not a soundtrack
 const MIN_GAP_MS = 45;
 
 let base = '/sfx';

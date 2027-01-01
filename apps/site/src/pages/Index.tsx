@@ -5,6 +5,7 @@ import { McpCliSection } from "@/components/landing/McpCliSection";
 import { EdgeSection } from "@/components/landing/EdgeGlobe";
 import { CompareTable } from "@/components/landing/CompareTable";
 import { OpenSource } from "@/components/landing/OpenSource";
+import { Partners } from "@/components/landing/Partners";
 import { PITCH, SITE_TITLE } from "@/lib/pitch";
 import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -99,6 +100,9 @@ const Index = () => (
 
     {/* Public code */}
     <OpenSource />
+
+    {/* Partners */}
+    <Partners />
 
     {/* Pricing teaser */}
     <Section>

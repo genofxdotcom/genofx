@@ -90,7 +90,7 @@ const App = () => {
 
   // interface sounds: on by default in the dashboard (Settings > Appearance turns them off)
   useEffect(() => {
-    sfxInit({ base: "/sfx", defaultOn: true });
+    sfxInit({ base: "/sfx", defaultOn: false });
     installSfxListeners();
     installToastSfx(sfxToast);
   }, []);

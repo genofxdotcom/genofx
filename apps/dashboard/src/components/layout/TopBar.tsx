@@ -1,7 +1,8 @@
 import { useState, useCallback, useRef, useMemo, useEffect } from "react";
 
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Moon02Icon as Moon, Search01Icon as Search, Sun02Icon as Sun } from '@hugeicons/core-free-icons';
+import { Moon02Icon as Moon, Search01Icon as Search, Sun02Icon as Sun, VolumeHighIcon, VolumeOffIcon } from '@hugeicons/core-free-icons';
+import { sfxIsEnabled, sfxSetEnabled } from '@/lib/sfx';
 import { NotificationCenter } from "@/components/notifications/NotificationCenter";
 import { Button } from "@/components/ui/button";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
@@ -213,6 +214,7 @@ export function TopBar({ initialLoading = false }: { initialLoading?: boolean })
             </>
           ) : (
             <>
+              <SfxToggle />
               <ThemeToggle />
               <NotificationCenter />
             </>
@@ -220,6 +222,26 @@ export function TopBar({ initialLoading = false }: { initialLoading?: boolean })
         </div>
       ) : null}
     </header>
+  );
+}
+
+// ─── Sound effects toggle. Off by default in the dashboard; the choice is remembered on this device. ─
+function SfxToggle() {
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(sfxIsEnabled()), []);
+  const toggle = () => { const next = !on; sfxSetEnabled(next); setOn(next); };
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="h-9 w-9 rounded-full"
+      aria-label={on ? 'Turn sound effects off' : 'Turn sound effects on'}
+      aria-pressed={on}
+      title={on ? 'Sound effects on' : 'Sound effects off'}
+      onClick={toggle}
+    >
+      <HugeiconsIcon icon={on ? VolumeHighIcon : VolumeOffIcon} className="h-4 w-4" strokeWidth={1.5} />
+    </Button>
   );
 }
 
