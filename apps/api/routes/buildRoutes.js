@@ -16,6 +16,7 @@ const express = require('express');
 const router = express.Router();
 const { requireAuth } = require('../middleware/auth');
 const db = require('../config/db');
+require('../services/deployInfo').ensure();
 const meter = require('../services/meterService');
 const { log } = require('../utils/logger');
 
@@ -203,7 +204,7 @@ router.get('/targets/:type/:id', requireAuth, async (req, res) => {
   if (!['site', 'function'].includes(req.params.type)) return res.status(400).json({ error: 'type must be site or function' });
   try {
     const r = await db.query(
-      `SELECT id, status, phase, capacity, commit_sha, branch, duration_seconds, error, created_at, completed_at
+      `SELECT id, status, phase, capacity, commit_sha, commit_message, commit_author, deployed_by, trigger_type, branch, duration_seconds, error, created_at, completed_at
          FROM builds WHERE target_type=$1 AND target_id=$2 AND user_id=$3 ORDER BY created_at DESC LIMIT 20`,
       [req.params.type, req.params.id, userId]);
     res.json({ builds: r.rows });

@@ -309,9 +309,13 @@ async function deployApp(nodeLike, uuid, optsOrId = {}) {
 
   let depRow = { id: null };
   try {
+    await require('./deployInfo').ensure();
     const { rows: deps } = await db.query(
-      `INSERT INTO hosting_deployments (app_id, status, phase, trigger, created_at)
-       VALUES ($1, 'queued', 'preflight', $2, NOW()) RETURNING id`, [app.id, (typeof optsOrId === 'object' && optsOrId.trigger) || 'manual']);
+      `INSERT INTO hosting_deployments (app_id, status, phase, trigger, created_at, commit_sha, commit_message, commit_author, deployed_by)
+       VALUES ($1, 'queued', 'preflight', $2, NOW(), $3, $4, $5, $6) RETURNING id`,
+      [app.id, (typeof optsOrId === 'object' && optsOrId.trigger) || 'manual',
+       (typeof optsOrId === 'object' && optsOrId.commit?.sha) || null, (typeof optsOrId === 'object' && optsOrId.commit?.message) || null,
+       (typeof optsOrId === 'object' && optsOrId.commit?.author) || null, (typeof optsOrId === 'object' && optsOrId.commit?.by) || null]);
     depRow = deps[0];
   } catch (e) {
     log.warn('[hosting] deployment bookkeeping unavailable — deploying anyway', { slug, err: e.message.slice(0, 80) });

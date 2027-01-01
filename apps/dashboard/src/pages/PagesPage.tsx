@@ -66,6 +66,9 @@ export default function PagesPage() {
   const [branch, setBranch] = useState('main');
   const [buildCommand, setBuildCommand] = useState('npm run build');
   const [outputDir, setOutputDir] = useState('dist');
+  // monorepo: the folder of the site inside the repository ('' = the repository root)
+  const [rootDir, setRootDir] = useState('');
+  const [functionFiles, setFunctionFiles] = useState<string[]>([]);
   const [creating, setCreating] = useState(false);
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   // 'auto' (the default) detects the framework from the repository; detectedFw is what was found
@@ -190,7 +193,7 @@ export default function PagesPage() {
       const r = await authFetch('/api/pages/sites', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, slug, gitUrl, branch, buildCommand, outputDir, framework }),
+        body: JSON.stringify({ name, slug, gitUrl, branch, buildCommand, outputDir, framework, rootDir: rootDir.trim() || null }),
       });
       const d = await r.json();
       if (!r.ok) {
@@ -207,15 +210,16 @@ export default function PagesPage() {
     finally { setCreating(false); }
   };
 
-  const autoDetectFramework = async () => {
+  const autoDetectFramework = async (dir: string = rootDir) => {
     if (!gitUrl) return;
     // Try to detect framework from repo's package.json via GitHub API
     try {
       const repoPath = gitUrl.replace('https://github.com/', '');
       const [owner, repo] = repoPath.split('/');
-      const r = await authFetch(`/api/github/repos/${owner}/${repo}/detect-framework`);
+      const r = await authFetch(`/api/github/repos/${owner}/${repo}/detect-framework?rootDir=${encodeURIComponent(dir.trim())}`);
       if (r.ok) {
         const d = await r.json();
+        setFunctionFiles(Array.isArray(d.functions) ? d.functions : []);
         if (d.buildCommand) setBuildCommand(d.buildCommand);
         if (d.outputDir) setOutputDir(d.outputDir);
         if (d.branch) setBranch(d.branch);
@@ -462,6 +466,14 @@ export default function PagesPage() {
               <Input value={outputDir} onChange={e => setOutputDir(e.target.value)} className="h-9 font-mono text-xs" />
             </div>
           </div>
+          <div>
+            <label className="text-xs font-medium text-muted-foreground mb-1 block">Root directory</label>
+            <Input value={rootDir} onChange={e => setRootDir(e.target.value)} onBlur={() => autoDetectFramework(rootDir)} className="h-9 font-mono text-xs" placeholder="empty for the repository root, or a monorepo folder such as apps/site" />
+            <p className="mt-1 text-[11px] text-muted-foreground">Only this folder is built and served. The rest of the repository is ignored.</p>
+          </div>
+          {functionFiles.length > 0 && (
+            <p className="text-xs text-muted-foreground">functions/ found ({functionFiles.length} file{functionFiles.length === 1 ? '' : 's'}). They will run as this site's /api/* routes.</p>
+          )}
 
           <div className="flex justify-between pt-2">
             <Button variant="ghost" onClick={() => setWizardStep(0)}>Back</Button>
@@ -632,8 +644,8 @@ export default function PagesPage() {
                     <tr className="border-b border-border/40 bg-muted/30">
                       <th className="px-4 py-2.5 text-left font-medium text-muted-foreground text-xs">Version</th>
                       <th className="px-4 py-2.5 text-left font-medium text-muted-foreground text-xs">Status</th>
-                      <th className="px-4 py-2.5 text-left font-medium text-muted-foreground text-xs">Source</th>
-                      <th className="px-4 py-2.5 text-left font-medium text-muted-foreground text-xs">Files</th>
+                      <th className="px-4 py-2.5 text-left font-medium text-muted-foreground text-xs">Commit</th>
+                      <th className="px-4 py-2.5 text-left font-medium text-muted-foreground text-xs">Deployed by</th>
                       <th className="px-4 py-2.5 text-left font-medium text-muted-foreground text-xs">Deployed</th>
                       <th className="px-4 py-2.5 text-right font-medium text-muted-foreground text-xs">Actions</th>
                     </tr>
@@ -656,8 +668,11 @@ export default function PagesPage() {
                             <span className="text-muted-foreground capitalize">{dep.status || '—'}</span>
                           )}
                         </td>
-                        <td className="px-3 py-2 text-muted-foreground">{dep.source || 'upload'}</td>
-                        <td className="px-3 py-2 font-mono text-muted-foreground">{dep.files_uploaded ?? dep.file_count ?? '—'}</td>
+                        <td className="px-3 py-2 max-w-[280px]">
+                          {dep.commit_message ? <span className="block truncate text-foreground/90">{dep.commit_message}</span> : <span className="text-muted-foreground">—</span>}
+                          {dep.commit_author && <span className="block text-[10px] text-muted-foreground">{dep.commit_author}</span>}
+                        </td>
+                        <td className="px-3 py-2 text-muted-foreground">{dep.deployed_by || (dep.trigger_type === 'git-push' ? 'Push' : 'Manual deploy')}</td>
                         <td className="px-3 py-2 text-muted-foreground">
                           {dep.created_at ? new Date(dep.created_at).toLocaleString() : '—'}
                           {dep.build_id

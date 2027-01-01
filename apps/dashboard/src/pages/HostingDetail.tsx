@@ -263,8 +263,9 @@ function DeploymentsTab({ id }: { id: string }) {
             >
               <div className="flex items-center gap-2 min-w-0">
                 <StatusBadge status={d.status} activity={d.phase} />
-                <span className="text-muted-foreground text-xs">{d.trigger}</span>
-                {d.commit_sha && <span className="font-mono text-xs text-muted-foreground">{d.commit_sha.slice(0, 7)}</span>}
+                {d.commit_sha && <span className="font-mono text-xs">{d.commit_sha.slice(0, 7)}</span>}
+                {d.commit_message && <span className="text-xs text-muted-foreground truncate max-w-[280px]">{d.commit_message}</span>}
+                <span className="text-xs text-muted-foreground shrink-0">{d.deployed_by || (d.trigger === 'manual' ? 'Manual deploy' : d.trigger)}</span>
                 {active && d.phase && <span className="text-xs text-yellow-600 truncate">{d.phase}…</span>}
                 {d.status === 'success' && d.build_seconds != null && <span className="text-xs text-muted-foreground">{d.build_seconds}s</span>}
               </div>

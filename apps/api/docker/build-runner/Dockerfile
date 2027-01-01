@@ -16,7 +16,7 @@ RUN curl -s "https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m).zip" -o /
     && unzip -q /tmp/awscli.zip -d /tmp && /tmp/aws/install && rm -rf /tmp/aws /tmp/awscli.zip
 
 RUN mkdir -p /usr/local/lib/genofx
-COPY wranglerParser.js resolve-worker-config.js /usr/local/lib/genofx/
+COPY wranglerParser.js resolve-worker-config.js pages-functions.js /usr/local/lib/genofx/
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 

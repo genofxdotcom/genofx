@@ -22,6 +22,7 @@ router.param('id', (req, res, next, id) => (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4
 
 const { requireAuth } = require('../middleware/auth');
 const db = require('../config/db');
+require('../services/deployInfo').ensure();
 const meter = require('../services/meterService');
 const { log } = require('../utils/logger');
 
@@ -218,16 +219,17 @@ router.get('/sites/:id', requireAuth, async (req, res) => {
 // Update site
 router.patch('/sites/:id', requireAuth, async (req, res) => {
   const userId = req.user.sub || req.user.id;
-  const { name, gitUrl, branch, buildCommand, installCommand, outputDir, framework, envVars, customDomain } = req.body;
+  const { name, gitUrl, branch, buildCommand, installCommand, outputDir, framework, envVars, customDomain, rootDir } = req.body;
   try {
     const r = await db.query(
       `UPDATE user_sites SET
         name=COALESCE($3,name), git_url=COALESCE($4,git_url), branch=COALESCE($5,branch),
         build_command=COALESCE($6,build_command), install_command=COALESCE($7,install_command),
         output_dir=COALESCE($8,output_dir), framework=COALESCE($9,framework),
-        env_vars=COALESCE($10,env_vars), custom_domain=COALESCE($11,custom_domain), updated_at=NOW()
+        env_vars=COALESCE($10,env_vars), custom_domain=COALESCE($11,custom_domain),
+        root_dir=COALESCE($12,root_dir), updated_at=NOW()
        WHERE id=$1 AND user_id=$2 RETURNING *`,
-      [req.params.id, userId, name, gitUrl, branch, buildCommand, installCommand, outputDir, framework, envVars ? JSON.stringify(envVars) : null, customDomain]
+      [req.params.id, userId, name, gitUrl, branch, buildCommand, installCommand, outputDir, framework, envVars ? JSON.stringify(envVars) : null, customDomain, rootDir === undefined ? null : String(rootDir || '').replace(/^\/+|\/+$/g, '')]
     );
     if (!r.rows[0]) return res.status(404).json({ error: 'Site not found' });
     res.json({ site: r.rows[0] });
@@ -341,7 +343,7 @@ router.get('/sites/:id/deployments', requireAuth, async (req, res) => {
     const site = await db.query(`SELECT current_deployment_id FROM user_sites WHERE id=$1 AND user_id=$2`, [req.params.id, userId]);
     if (!site.rows[0]) return res.status(404).json({ error: 'Site not found' });
     const r = await db.query(
-      `SELECT d.id, d.status, d.commit_sha, d.commit_message, d.duration_seconds, d.files_uploaded, d.size_bytes, d.url, d.error, d.created_at, d.completed_at,
+      `SELECT d.id, d.status, d.commit_sha, d.commit_message, d.commit_author, d.deployed_by, d.trigger_type, d.duration_seconds, d.files_uploaded, d.size_bytes, d.url, d.error, d.created_at, d.completed_at,
               d.preview_slug, d.activated_at, d.build_id, b.phase AS build_phase, b.capacity AS build_capacity
          FROM site_deployments d LEFT JOIN builds b ON b.id::text = d.build_id
         WHERE d.site_id=$1 AND d.user_id=$2 ORDER BY d.created_at DESC LIMIT 20`,

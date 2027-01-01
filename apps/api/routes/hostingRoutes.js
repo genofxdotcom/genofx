@@ -9,6 +9,7 @@ const express = require('express');
 const router = express.Router();
 const { requireAuth } = require('../middleware/auth');
 const db = require('../config/db');
+require('../services/deployInfo').ensure();
 // the app's favicon column (set by services/hosting/favicon.js); created here so the list never reads a missing column
 db.query('ALTER TABLE hosting_apps ADD COLUMN IF NOT EXISTS icon_data TEXT').catch(() => {});
 const { log } = require('../utils/logger');
@@ -790,7 +791,7 @@ router.get('/apps/:id/deployments', requireAuth, async (req, res) => {
     const own = await db.query(`SELECT id FROM hosting_apps WHERE id=$1 AND user_id=$2`, [req.params.id, userId]);
     if (!own.rows[0]) return res.status(404).json({ error: 'App not found' });
     const r = await db.query(
-      `SELECT id, status, phase, stages, commit_sha, trigger, build_seconds, error, created_at, completed_at,
+      `SELECT id, status, phase, stages, commit_sha, commit_message, commit_author, deployed_by, trigger, build_seconds, error, created_at, completed_at,
               (logs IS NOT NULL AND logs != '') AS has_logs
        FROM hosting_deployments WHERE app_id=$1 ORDER BY created_at DESC LIMIT 20`, [req.params.id]);
     res.json({ deployments: r.rows });

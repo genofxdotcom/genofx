@@ -285,19 +285,31 @@ router.get('/repos/:owner/:repo/branches', requireAuth, async (req, res) => {
 router.get('/repos/:owner/:repo/detect-framework', requireAuth, async (req, res) => {
   const userId = req.user.sub || req.user.id;
   const { owner, repo } = req.params;
+  // monorepo: the folder of the site (for example apps/site). Detection reads that folder's package.json and functions/.
+  const rootDir = String(req.query.rootDir || '').replace(/^\/+|\/+$/g, '').replace(/\.\.(\/|$)/g, '');
+  const prefix = rootDir ? `${rootDir}/` : '';
 
   try {
     const conn = await db.query(`SELECT access_token FROM github_connections WHERE user_id = $1 AND is_active=true ORDER BY is_default DESC, connected_at DESC LIMIT 1`, [userId]);
     if (!conn.rows[0]) return res.status(403).json({ error: 'GitHub not connected' });
+    const ghHeaders = { Authorization: `Bearer ${conn.rows[0].access_token}`, 'User-Agent': 'GenofX' };
+
+    // Does the folder contain a functions/ directory with code in it? (Pages functions, served as /api/*)
+    let functionFiles = [];
+    const fnRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${prefix}functions`, { headers: ghHeaders });
+    if (fnRes.ok) {
+      const list = await fnRes.json().catch(() => []);
+      if (Array.isArray(list)) functionFiles = list.filter((f) => f.type === 'file' && /\.(m?js|ts)$/.test(f.name) && !f.name.startsWith('_')).map((f) => f.name);
+    }
 
     // Fetch package.json from the repo
-    const ghRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/package.json`, {
-      headers: { Authorization: `Bearer ${conn.rows[0].access_token}`, 'User-Agent': 'GenofX', 'Accept': 'application/vnd.github.v3.raw' },
+    const ghRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${prefix}package.json`, {
+      headers: { ...ghHeaders, 'Accept': 'application/vnd.github.v3.raw' },
     });
 
     if (!ghRes.ok) {
       // No package.json — assume static site
-      return res.json({ buildCommand: '', outputDir: '.', framework: 'static' });
+      return res.json({ buildCommand: '', outputDir: '.', framework: 'static', functions: functionFiles, rootDir });
     }
 
     const pkgJson = await ghRes.json();
@@ -313,7 +325,7 @@ router.get('/repos/:owner/:repo/detect-framework', requireAuth, async (req, res)
       branch = repoData.default_branch || 'main';
     }
 
-    res.json({ framework, buildCommand, outputDir, branch });
+    res.json({ framework, buildCommand, outputDir, branch, functions: functionFiles, rootDir });
   } catch (e) {
     sendError(res, e, 'githubIntegrationRoutes');
   }

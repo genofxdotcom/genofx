@@ -113,7 +113,9 @@ async function enable(userId, service, targetId) {
   const secret = existing.rows[0]?.secret || crypto.randomBytes(32).toString('hex');
   let ghHookId = existing.rows[0]?.github_hook_id || null;
 
-  if (!ghHookId && process.env.GITHUB_APP_WEBHOOK_SECRET) ghHookId = 'app';   // the App webhook delivers this repository's pushes
+  // Always register the repository's own push webhook with the user's token. (Earlier versions skipped this when a
+  // GitHub App secret was set and relied on the App, which was never installed, so no push ever arrived.)
+  if (ghHookId === 'app') ghHookId = null;
   if (!ghHookId) {
     const created = await gh('POST', `/repos/${repo}/hooks`, token, {
       name: 'web', active: true, events: ['push'],
@@ -230,11 +232,12 @@ async function recordLast(service, targetId, sha, status, message) {
 }
 
 /** Start the deploy for one target. Returns the id of the build (or null for hosting, which deploys in-process). */
-async function trigger(hook, sha, message) {
+async function trigger(hook, sha, message, author) {
   const { user_id: userId, service, target_id: targetId, repo_full: repo } = hook;
   const target = buildUrl(service, targetId);
   await recordLast(service, targetId, sha, 'pending', message);
-  await setCommitStatus({ userId, repo, sha, state: 'pending', description: 'Checks running in GenofX…', targetUrl: target, service });
+  const info = { sha, message, author, trigger: 'git-push' };
+  await setCommitStatus({ userId, repo, sha, state: 'pending', description: 'Deploying on GenofX…', targetUrl: target, service });
 
   if (service === 'pages' || service === 'functions') {
     const unified = require('./unifiedBuild');
@@ -247,7 +250,9 @@ async function trigger(hook, sha, message) {
     if (buildId) {
       // the build finishes through unifiedBuild.finalize, which reports the commit status from these fields
       await db.query(`UPDATE builds SET commit_sha=$2, trigger_type='git-push' WHERE id=$1`, [buildId, sha]);
+      await require('./deployInfo').record('builds', buildId, info);
     }
+    if (service === 'pages' && out?.deployment?.id) await require('./deployInfo').record('site_deployments', out.deployment.id, info);
     return buildId || null;
   }
 
@@ -258,7 +263,8 @@ async function trigger(hook, sha, message) {
     if (!app) throw new Error('target no longer exists');
     const node = (await db.query(`SELECT * FROM hosting_nodes WHERE id=$1`, [app.node_id])).rows[0];
     if (!node) throw new Error('this app has no hosting node yet');
-    hosting.deployApp(node, app.coolify_app_uuid || `gx-${app.slug}`, { trigger: 'git-push' })
+    const commit = { sha, message: require('./deployInfo').clip(message, 200), author: author || null, by: author ? `Push by ${author}` : 'Push by GitHub' };
+    hosting.deployApp(node, app.coolify_app_uuid || `gx-${app.slug}`, { trigger: 'git-push', commit })
       .then(async () => {
         await recordLast(service, targetId, sha, 'success', message);
         await setCommitStatus({ userId, repo, sha, state: 'success', description: 'Deployed on GenofX', targetUrl: target, service });
@@ -319,8 +325,9 @@ async function handlePush(hook, payload) {
   if (payload.deleted) return { code: 202, body: { ignored: 'branch deleted' } };
   const sha = payload.after;
   const message = payload.head_commit?.message || (Array.isArray(payload.commits) && payload.commits.length ? payload.commits[payload.commits.length - 1].message : '') || '';
+  const author = payload.head_commit?.author?.username || payload.head_commit?.author?.name || payload.pusher?.name || '';
   try {
-    const buildId = await trigger(hook, sha, message);
+    const buildId = await trigger(hook, sha, message, author);
     log.info('[gitAutoDeploy] push deploy started', { service: hook.service, target: hook.target_id, sha, buildId });
     return { code: 202, body: { deploying: true, service: hook.service, sha, buildId } };
   } catch (e) {

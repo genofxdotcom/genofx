@@ -23,7 +23,7 @@ import { SourceChips } from '@/components/services/SourceChips';
 import { StatCard } from '@/components/StatCard';
 import { Clock01Icon as Clock } from '@hugeicons/core-free-icons';
 
-type Build = { id: string; status: string; phase?: string | null; created_at?: string; completed_at?: string | null; error?: string | null };
+type Build = { id: string; status: string; phase?: string | null; created_at?: string; completed_at?: string | null; error?: string | null; commit_sha?: string | null; commit_message?: string | null; commit_author?: string | null; deployed_by?: string | null; trigger_type?: string | null };
 const IN_FLIGHT = ['building', 'deploying', 'queued', 'requeued'];
 
 export default function WorkerDetailPage() {
@@ -280,7 +280,11 @@ function DeploymentsTab({ id, active, inFlight }: { id: string; active: boolean;
                 <span className="font-medium">{buildLabel(b.status)}</span>
                 <span className="text-muted-foreground">{timeAgo(b.created_at)}</span>
               </span>
-              <span className="font-mono text-[0.9em] text-muted-foreground">{b.id.slice(0, 8)}</span>
+              <span className="flex items-center gap-2 font-mono text-[0.9em] text-muted-foreground">
+                {b.commit_sha ? <span>{b.commit_sha.slice(0, 7)}</span> : <span>{b.id.slice(0, 8)}</span>}
+                {b.commit_message && <span className="truncate font-sans text-foreground/80">{b.commit_message}</span>}
+              </span>
+              <span className="text-xs text-muted-foreground">{b.deployed_by || (b.trigger_type === 'git-push' ? 'Push' : 'Manual deploy')}</span>
               {b.error && <span className="line-clamp-2 text-xs text-red-400">{b.error}</span>}
             </button>
           </li>

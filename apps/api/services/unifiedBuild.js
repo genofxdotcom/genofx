@@ -190,6 +190,34 @@ async function deployWorkerArtifact(func, files, commit, buildId) {
   return { url: `https://function.genofx.com/${func.id}` };
 }
 
+/**
+ * Pages functions: the site's repository has a functions/ folder. The runner bundled it into one worker; this deploys
+ * that worker as the site's edge function (a hidden function named <slug>-edge) and links it to the site's /api/*.
+ * A function the user linked by hand is never replaced: the build says so and stops.
+ */
+async function deployEdgeFunction(site, buildId, commit, mainFile, cfgFile) {
+  const slug = `${site.slug}-edge`;
+  let func = null;
+  if (site.api_function_id) {
+    func = (await db.query(`SELECT * FROM user_functions WHERE id::text=$1 AND user_id=$2`, [String(site.api_function_id), site.user_id])).rows[0] || null;
+    if (func && func.slug !== slug) throw new Error(`this site serves your function "${func.name}" on /api/*. Remove that link, or remove the functions/ folder.`);
+  }
+  if (!func) {
+    func = (await db.query(
+      `INSERT INTO user_functions (user_id, name, slug, runtime, code, env_vars, route, cron, memory_mb, timeout_ms, status, git_url, public_hostname)
+       VALUES ($1,$2,$3,'javascript','','{}',NULL,NULL,128,3000,'deploying',$4,NULL)
+       ON CONFLICT (user_id, slug) DO UPDATE SET status='deploying', git_url=$4, updated_at=NOW() RETURNING *`,
+      [site.user_id, `${site.name} edge functions`.slice(0, 80), slug, site.git_url])).rows[0];
+  }
+  await db.query(`UPDATE user_functions SET status='deploying' WHERE id=$1`, [func.id]);
+  await deployWorkerArtifact(func, [
+    { path: 'worker.js', content: mainFile.content },
+    { path: 'worker.json', content: cfgFile.content },
+  ], commit, buildId);
+  await db.query(`UPDATE user_sites SET api_function_id=$2 WHERE id=$1`, [site.id, func.id]);
+  return func.id;
+}
+
 /** Called by the build callback when a targeted build ends. Never throws (the callback must answer). */
 /**
  * Does the new version serve what its pages ask for? Checks the home page and each local script and stylesheet
@@ -356,6 +384,20 @@ async function finalizeInner(buildId, { status, error, durationSeconds, commit }
         await db.query(`UPDATE site_deployments SET status='failed', error=$2, completed_at=NOW() WHERE id=$1`, [b.deployment_id, entryProblem]);
         await db.query(`UPDATE user_sites SET status='deploy_failed', updated_at=NOW() WHERE id=$1`, [site.id]);
         return { ok: false, error: entryProblem };
+      }
+      // Pages functions (functions/ in the repo): deploy the router first. If it fails, the site stays as it was.
+      const edgeMain = genofx.find((x) => x.path === '__genofx/pages-functions/worker.js');
+      const edgeCfg = genofx.find((x) => x.path === '__genofx/pages-functions/worker.json');
+      if (edgeMain && edgeCfg) {
+        try {
+          await deployEdgeFunction(site, buildId, commit, edgeMain, edgeCfg);
+          await db.query(`UPDATE builds SET logs = COALESCE(logs,'') || $2 WHERE id=$1`, [buildId, '\nfunctions/ deployed as the site\'s /api/* edge function\n']).catch(() => {});
+        } catch (e) {
+          const msg = `functions/ could not be deployed: ${e.message}`;
+          await db.query(`UPDATE site_deployments SET status='failed', error=$2, completed_at=NOW() WHERE id=$1`, [b.deployment_id, msg]);
+          await db.query(`UPDATE user_sites SET status='deploy_failed', updated_at=NOW() WHERE id=$1`, [site.id]);
+          return { ok: false, error: msg };
+        }
       }
       // deploys of one site can finish out of order: a build that started earlier must not publish over a newer one that is already live
       const newer = await db.query(`SELECT 1 FROM site_deployments WHERE site_id=$1 AND status='success' AND created_at > (SELECT created_at FROM site_deployments WHERE id=$2)`, [site.id, b.deployment_id]);

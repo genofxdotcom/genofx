@@ -207,6 +207,17 @@ else
   [ -d "$SRC" ] || fail "output folder '$SRC' not found after the build"
   [ -n "$(ls -A "$SRC" 2>/dev/null)" ] || fail "output folder '$SRC' is empty"
   ( cd "$SRC" && tar --exclude=node_modules --exclude=.git --exclude=.github --exclude='.env' --exclude='.env.*' --exclude='.dev.vars' --exclude='.npmrc' --exclude='.netrc' --exclude='*.pem' --exclude='*.key' --exclude='id_rsa*' --exclude='id_ed25519*' -cf - . ) | ( cd "$OUT" && tar -xf - )
+  # Pages functions: a functions/ folder in the repository is the site's /api/* (Cloudflare Pages convention).
+  # The generator writes a router module; esbuild bundles it into __genofx/pages-functions/worker.js, which the
+  # backend deploys as the site's edge function. Never published (it sits in the private __genofx folder).
+  if [ -z "$GENOFX_CFG" ] && [ -d functions ] && [ -n "$(find functions -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.ts' \) ! -name '_*' 2>/dev/null | head -1)" ]; then
+    mkdir -p "$OUT/__genofx/pages-functions"
+    node /usr/local/lib/genofx/pages-functions.js functions ./__genofx_pages_entry.mjs > /tmp/pages-functions.log 2>&1 || fail "functions/ folder could not be read (see log)"
+    say "functions/: $(grep -c '<-' /tmp/pages-functions.log) route(s)"
+    run "bundle functions/ -> worker" "npx --yes esbuild@0.24.0 ./__genofx_pages_entry.mjs --bundle --format=esm --platform=neutral --target=es2022 --outfile='$OUT/__genofx/pages-functions/worker.js'" || fail "functions/ did not bundle (see log)"
+    echo '{"bindings":{}}' > "$OUT/__genofx/pages-functions/worker.json"
+    rm -f ./__genofx_pages_entry.mjs
+  fi
   # migrations travel in the private __genofx folder: the backend applies them and never publishes that folder
   if [ -n "$GENOFX_CFG" ]; then
     MD=$(node -p "((JSON.parse(require('fs').readFileSync('/tmp/pages-config.json','utf8')).bindings||{}).d1||[{}])[0].migrations_dir || 'migrations'")
