@@ -135,7 +135,7 @@ export function EdgeSection() {
     return () => window.removeEventListener("resize", on);
   }, []);
   return (
-    <div ref={ref} className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden">
+    <div ref={ref} className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden" style={{ minHeight: size + 48 }}>
       <div className="relative z-10 mx-auto flex max-w-[1080px] min-h-[360px] flex-col justify-center px-5 py-16 md:px-8">
         <p className="font-mono text-sm text-muted-foreground">Edge locations</p>
         <p className="mt-2 font-semibold leading-none tabular-nums text-[clamp(6rem,16vw,14rem)]">{count}</p>
