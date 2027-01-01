@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import genofxLogo from "@/assets/genofx-logo.png";
 import { SoundToggle } from "@/components/SoundToggle";
 import { GITHUB_URL, ButtonGhost, ButtonPrimary } from "@/components/ui/manixh";
+import { GithubStars } from "@/components/landing/GithubStars";
 
 const links = [
   { label: "Product", href: "/#features" },
@@ -35,7 +36,7 @@ export const Navbar = () => {
 
         <div className="hidden items-center gap-2 lg:flex">
           <SoundToggle />
-          <ButtonGhost href={GITHUB_URL} className="border border-transparent">Contribute</ButtonGhost>
+          <GithubStars />
           <ButtonGhost href={SIGN_IN}>Sign in</ButtonGhost>
           <ButtonPrimary href={SIGN_UP}>Get started</ButtonPrimary>
         </div>
