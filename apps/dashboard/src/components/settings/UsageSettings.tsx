@@ -196,9 +196,9 @@ export function UsageSettings({ currentWorkspaceId }: { currentWorkspaceId: stri
       <UsageMeter
         label="Storage"
         icon={HardDrive}
-        used={Math.round(storageUsed / (1024 * 1024))}
-        limit={Math.round(limits.storage_bytes / (1024 * 1024))}
-        unit="MB"
+        used={Number((storageUsed / (1024 * 1024 * 1024)).toFixed(2))}
+        limit={limits.storage_bytes / (1024 * 1024 * 1024)}
+        unit="GB"
         overageNote={plan === 'enterprise' ? '$0.08/GB/month (from credits)' : `Hard cap at ${limits.storage_label}`}
         color="text-sky-500"
       />
