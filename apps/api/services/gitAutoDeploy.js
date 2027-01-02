@@ -333,6 +333,10 @@ async function handlePush(hook, payload) {
   const sha = payload.after;
   const message = payload.head_commit?.message || (Array.isArray(payload.commits) && payload.commits.length ? payload.commits[payload.commits.length - 1].message : '') || '';
   const author = payload.head_commit?.author?.username || payload.head_commit?.author?.name || payload.pusher?.name || '';
+  // One push can arrive twice: once through the repository's own hook, once through the GitHub App webhook. Claim the
+  // commit atomically; the second delivery finds it already claimed and does nothing.
+  const claim = await db.query(`UPDATE git_auto_deploy SET last_sha=$2 WHERE id=$1 AND last_sha IS DISTINCT FROM $2 RETURNING id`, [hook.id, sha]);
+  if (!claim.rows[0]) return { code: 202, body: { ignored: 'this commit is already being deployed', sha } };
   try {
     const buildId = await trigger(hook, sha, message, author);
     log.info('[gitAutoDeploy] push deploy started', { service: hook.service, target: hook.target_id, sha, buildId });
