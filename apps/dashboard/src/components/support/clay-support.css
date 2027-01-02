@@ -1,7 +1,7 @@
 /* Support widget: the Clay design (neumorphic panel, soft shadows, yellow launcher), themed from the dashboard
    tokens. Light and dark follow the dashboard theme (the .dark class). Source design: clay-support-widget.html. */
 .clayhelp{
-  --bg:hsl(var(--background));--surface:hsl(var(--muted));--raised:hsl(var(--card));--ink:hsl(var(--foreground));
+  --bg:hsl(var(--background));--surface:hsl(var(--card));--raised:hsl(var(--card));--ink:hsl(var(--foreground));
   --muted:hsl(var(--muted-foreground));--line:hsl(var(--border));--yellow:#f4d64e;--purple:hsl(var(--brand));--green:#36a77c;
   --shadow:7px 7px 16px rgba(0,0,0,.08),-7px -7px 16px rgba(255,255,255,.9);
   --soft:inset 3px 3px 6px rgba(0,0,0,.08),inset -3px -3px 6px rgba(255,255,255,.9);
