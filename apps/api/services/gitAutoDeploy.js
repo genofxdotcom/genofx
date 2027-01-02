@@ -269,7 +269,7 @@ async function trigger(hook, sha, message, author) {
     const node = (await db.query(`SELECT * FROM hosting_nodes WHERE id=$1`, [app.node_id])).rows[0];
     if (!node) throw new Error('this app has no hosting node yet');
     const commit = { sha, message: require('./deployInfo').clip(message, 200), author: author || null, by: author ? `Push by ${author}` : 'Push by GitHub' };
-    hosting.deployApp(node, app.coolify_app_uuid || `gx-${app.slug}`, { trigger: 'git-push', commit })
+    hosting.deployApp(node, app.coolify_app_uuid || `gx-${app.slug}`, { trigger: 'git-push', commit, rebuild: true })
       .then(async () => {
         await recordLast(service, targetId, sha, 'success', message);
         await setCommitStatus({ userId, repo, sha, state: 'success', description: 'Deployed on GenofX', targetUrl: target, service });
