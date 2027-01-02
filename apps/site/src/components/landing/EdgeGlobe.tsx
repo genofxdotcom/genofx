@@ -141,9 +141,9 @@ export function EdgeSection() {
         <p className="mt-2 font-semibold leading-none tabular-nums text-[clamp(6rem,16vw,14rem)]">{count}</p>
         <p className="mt-4 max-w-md text-sm text-muted-foreground">Regions in the hosting catalogue. You choose the region for each app. Only one is live today.</p>
       </div>
-      {/* 2/3 of the globe sits past the right edge: the centre is at the edge plus a sixth of its diameter */}
+      {/* three-quarters of the globe is visible: a quarter of it sits past the right edge */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute top-1/2 -translate-y-1/2" style={{ left: `calc(100vw - ${size / 3}px)` }}>
+        <div className="absolute top-1/2 -translate-y-1/2" style={{ left: `calc(100vw - ${(size * 3) / 4}px)` }}>
           <GlobeCanvas play={seen} size={size} />
         </div>
       </div>
