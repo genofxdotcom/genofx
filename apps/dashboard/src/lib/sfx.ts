@@ -18,7 +18,7 @@ const VOLUME = 0.06; // barely audible: a sound is a cue, not a soundtrack
 const MIN_GAP_MS = 45;
 
 let base = '/sfx';
-let defaultOn = true;
+let defaultOn = false; // sound effects are off until the person turns them on
 let ctx: AudioContext | null = null;
 let lastAt = 0;
 const buffers = new Map<Cue, Promise<AudioBuffer | null>>();
