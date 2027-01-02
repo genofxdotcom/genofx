@@ -1,70 +1,70 @@
 /**
- * Support for signed-in users: the launcher, the inbox of tickets, each ticket's thread, and new tickets.
+ * Support centre for signed-in users, in the Clay design from clay-support-widget.html (the root of the repository).
  *
- * Built on PostHog's Support JavaScript API (posthog.conversations), the same backend as the support inbox in PostHog.
- * Every message carries the signed-in user's name and email as traits, so the ticket in PostHog shows who wrote it.
- * The SDK replies only to the current conversation; older tickets reply with newTicket = true.
- *
- * Accessibility: labelled controls, visible focus rings, 44px targets, Escape closes, reduced motion respected.
+ * Data: PostHog's Support API (posthog.conversations), the same backend as the support inbox in PostHog. Every message
+ * carries the signed-in user's name and email as traits, so PostHog shows who wrote each ticket. Older tickets reply
+ * with newTicket = true, because the SDK only replies to the current conversation.
  */
-import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { MessageCircle, X, Send, ChevronLeft, Plus } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { posthog } from '@/lib/posthog';
+import './clay-support.css';
 
-type TicketRow = {
-  id: string; status: string; last_message?: string; last_message_at?: string;
-  message_count?: number; unread_count?: number; created_at?: string;
-};
-type Msg = { id: string; content: string; author_type: 'customer' | 'AI' | 'human'; author_name?: string; created_at: string; is_private?: boolean };
-type View = { kind: 'list' } | { kind: 'thread'; ticketId: string } | { kind: 'new' };
+type View = 'inbox' | 'chat' | 'new';
+type Status = 'Open' | 'Pending' | 'Closed';
+type Msg = { id: string; from: 'user' | 'agent'; text: string; name?: string; at?: string; isPrivate?: boolean };
+type Ticket = { id: string; title: string; desc: string; status: Status; time: string; unread: number; last?: string };
 
 const conv = () => (posthog as any).conversations as any;
 
-/** The signed-in person: the name and email PostHog shows on their tickets. */
+/** The signed-in person, as PostHog shows them on the ticket. */
 function who(): { name?: string; email?: string } {
   try {
     const u = JSON.parse(localStorage.getItem('genofx:user') || 'null');
     return { name: u?.full_name || u?.name || u?.username || undefined, email: u?.email || undefined };
   } catch { return {}; }
 }
-const initials = (name?: string, email?: string) => {
-  const s = (name || email || '?').trim();
-  const parts = s.split(/[\s@.]+/).filter(Boolean);
-  return ((parts[0]?.[0] || '?') + (parts[1]?.[0] || '')).toUpperCase();
-};
 
-const STATUS: Record<string, { label: string; dot: string }> = {
-  new: { label: 'New', dot: 'bg-sky-500' },
-  open: { label: 'Open', dot: 'bg-sky-500' },
-  pending: { label: 'Waiting on you', dot: 'bg-amber-500' },
-  on_hold: { label: 'On hold', dot: 'bg-muted-foreground' },
-  resolved: { label: 'Resolved', dot: 'bg-emerald-500' },
-};
-
-function when(iso?: string) {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (Date.now() - d.getTime() < 86400000) return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+/** PostHog statuses mapped onto the design's three states. */
+function statusOf(s?: string): Status {
+  if (s === 'resolved') return 'Closed';
+  if (s === 'pending' || s === 'on_hold') return 'Pending';
+  return 'Open';
 }
 
+function timeAgo(iso?: string): string {
+  if (!iso) return '';
+  const diff = Date.now() - new Date(iso).getTime();
+  const m = Math.round(diff / 60000);
+  if (m < 1) return 'Just now';
+  if (m < 60) return `${m}m ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h}h ago`;
+  const d = Math.round(h / 24);
+  return d === 1 ? 'Yesterday' : new Date(iso).toLocaleDateString([], { month: 'short', day: 'numeric' });
+}
+
+const splitSubject = (text: string) => {
+  const i = text.indexOf('\n');
+  return i > 0 ? { title: text.slice(0, i).trim(), desc: text.slice(i + 1).trim() } : { title: text.trim().slice(0, 80), desc: '' };
+};
+
 export function SupportChat() {
-  const reduce = useReducedMotion();
   const [signedIn, setSignedIn] = useState(() => !!localStorage.getItem('genofx:token'));
   const [ready, setReady] = useState<'starting' | 'ready' | 'unavailable'>('starting');
   const [open, setOpen] = useState(false);
-  const [view, setView] = useState<View>({ kind: 'list' });
-  const [tickets, setTickets] = useState<TicketRow[] | null>(null);
-  const [messages, setMessages] = useState<Msg[] | null>(null);
-  const [draft, setDraft] = useState('');
+  const [view, setView] = useState<View>('inbox');
+  const [tickets, setTickets] = useState<Ticket[] | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [search, setSearch] = useState('');
+  const [reply, setReply] = useState('');
   const [subject, setSubject] = useState('');
-  const [sending, setSending] = useState(false);
+  const [body, setBody] = useState('');
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const launcherRef = useRef<HTMLButtonElement>(null);
   const me = useMemo(who, [signedIn]);
+  const messagesRef = useRef<HTMLDivElement>(null);
 
-  // sign-in state follows the token (login and logout happen in other tabs too)
   useEffect(() => {
     const sync = () => setSignedIn(!!localStorage.getItem('genofx:token'));
     const t = setInterval(sync, 3000);
@@ -72,7 +72,7 @@ export function SupportChat() {
     return () => { clearInterval(t); window.removeEventListener('storage', sync); };
   }, []);
 
-  // PostHog starts asynchronously: wait for the SDK, then say so if it never comes up
+  // PostHog loads asynchronously; say so if it never becomes available
   useEffect(() => {
     if (!signedIn) return;
     let tries = 0;
@@ -88,26 +88,56 @@ export function SupportChat() {
     try {
       const r = await conv()?.getTickets?.({ limit: 50 });
       if (!r) return;
-      setTickets((r.results || []) as TicketRow[]);
       setError(null);
+      setTickets((prev) => (r.results || []).map((t: any) => {
+        const old = prev?.find((x) => x.id === t.id);
+        return {
+          id: t.id,
+          title: old?.title || (t.last_message ? t.last_message.split('\n')[0].slice(0, 80) : 'Conversation'),
+          desc: t.last_message || old?.desc || '',
+          status: statusOf(t.status),
+          time: timeAgo(t.last_message_at || t.created_at),
+          unread: Number(t.unread_count || 0),
+          last: t.last_message_at,
+        } as Ticket;
+      }));
     } catch (e: any) {
       setError(e?.message || 'Could not load your tickets.');
       setTickets((t) => t ?? []);
     }
   }, []);
 
-  const loadThread = useCallback(async (ticketId: string) => {
+  // each ticket's title is its first message (the subject); fetched once per ticket
+  useEffect(() => {
+    if (!tickets || ready !== 'ready') return;
+    const need = tickets.filter((t) => !t.title || t.title === 'Conversation').slice(0, 20);
+    if (!need.length) return;
+    need.forEach(async (t) => {
+      try {
+        const r = await conv()?.getMessages?.(t.id);
+        const first = (r?.messages || []).find((m: any) => !m.is_private);
+        if (!first) return;
+        const s = splitSubject(first.content || '');
+        setTickets((prev) => (prev || []).map((x) => (x.id === t.id ? { ...x, title: s.title, desc: s.desc || x.desc } : x)));
+      } catch { /* the title falls back to the last message */ }
+    });
+  }, [tickets, ready]);
+
+  const loadThread = useCallback(async (id: string) => {
     try {
-      const r = await conv()?.getMessages?.(ticketId);
+      const r = await conv()?.getMessages?.(id);
       if (!r) return;
-      setMessages(((r.messages || []) as Msg[]).filter((m) => !m.is_private));
-      conv()?.markAsRead?.(ticketId).catch(() => {});
+      const list: Msg[] = (r.messages || []).filter((m: any) => !m.is_private).map((m: any) => ({
+        id: m.id, from: m.author_type === 'customer' ? 'user' : 'agent', text: m.content, name: m.author_name, at: m.created_at, isPrivate: m.is_private,
+      }));
+      setMessages(list);
+      conv()?.markAsRead?.(id).catch(() => {});
     } catch (e: any) {
       setError(e?.message || 'Could not load this conversation.');
     }
   }, []);
 
-  // the inbox and the open thread refresh while the panel is open
+  // inbox refreshes while the panel is open; the open conversation refreshes every 8 s
   useEffect(() => {
     if (!open || ready !== 'ready') return;
     loadTickets();
@@ -116,192 +146,165 @@ export function SupportChat() {
   }, [open, ready, loadTickets]);
 
   useEffect(() => {
-    if (!open || ready !== 'ready' || view.kind !== 'thread') return;
-    setMessages(null);
-    loadThread(view.ticketId);
-    const t = setInterval(() => loadThread(view.ticketId), 8000);
+    if (!open || ready !== 'ready' || view !== 'chat' || !selected) return;
+    loadThread(selected);
+    const t = setInterval(() => loadThread(selected), 8000);
     return () => clearInterval(t);
-  }, [open, ready, view, loadThread]);
+  }, [open, ready, view, selected, loadThread]);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); launcherRef.current?.focus(); } };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+    if (messagesRef.current) messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
+  }, [messages]);
 
-  const unread = (tickets || []).reduce((n, t) => n + (t.unread_count || 0), 0);
   const traits = () => ({ name: me.name, email: me.email });
+  const unreadTotal = (tickets || []).reduce((n, t) => n + t.unread, 0);
+  const openCount = (tickets || []).filter((t) => t.status !== 'Closed').length;
+  const shown = (tickets || []).filter((t) => (t.title + ' ' + t.desc).toLowerCase().includes(search.toLowerCase()));
+  const current = tickets?.find((t) => t.id === selected);
 
-  const sendInThread = async () => {
-    if (view.kind !== 'thread' || !draft.trim() || sending) return;
-    const text = draft.trim();
-    setSending(true); setError(null);
+  const openTicket = (id: string) => {
+    setSelected(id); setMessages([]); setView('chat'); setError(null);
+  };
+
+  const sendReply = async () => {
+    const text = reply.trim();
+    if (!text || !selected || busy || current?.status === 'Closed') return;
+    setBusy(true); setError(null);
     try {
-      const sameTicket = conv()?.getCurrentTicketId?.() === view.ticketId;
-      const res = await conv()?.sendMessage?.(text, traits(), !sameTicket);
+      const same = conv()?.getCurrentTicketId?.() === selected;
+      const res = await conv()?.sendMessage?.(text, traits(), !same);
       if (!res) throw new Error('Support is not available right now.');
-      setDraft('');
-      if (!sameTicket) setView({ kind: 'thread', ticketId: res.ticket_id });
+      setReply('');
+      if (res.ticket_id !== selected) setSelected(res.ticket_id);
       await loadThread(res.ticket_id);
       loadTickets();
     } catch (e: any) {
-      setError(e?.message || 'Your message was not sent. Try again.');
-    } finally { setSending(false); }
+      setError(e?.message || 'Your reply was not sent. Try again.');
+    } finally { setBusy(false); }
   };
 
-  const startTicket = async () => {
-    const body = draft.trim();
+  const createTicket = async () => {
     const title = subject.trim();
-    if (!body || sending) return;
-    setSending(true); setError(null);
+    const text = body.trim();
+    if (!title || !text || busy) return;
+    setBusy(true); setError(null);
     try {
-      const text = title ? `${title}\n\n${body}` : body;
-      const res = await conv()?.sendMessage?.(text, traits(), true);
+      const res = await conv()?.sendMessage?.(`${title}\n\n${text}`, traits(), true);
       if (!res) throw new Error('Support is not available right now.');
-      setDraft(''); setSubject('');
-      setView({ kind: 'thread', ticketId: res.ticket_id });
+      setSubject(''); setBody('');
+      setTickets((prev) => [{ id: res.ticket_id, title, desc: text, status: 'Open', time: 'Just now', unread: 0 }, ...(prev || [])]);
+      openTicket(res.ticket_id);
       loadTickets();
     } catch (e: any) {
       setError(e?.message || 'The ticket was not created. Try again.');
-    } finally { setSending(false); }
+    } finally { setBusy(false); }
   };
-
-  const activeTicket = view.kind === 'thread' ? (tickets || []).find((t) => t.id === view.ticketId) : undefined;
-  const motionProps: Record<string, any> = reduce
-    ? { initial: false, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0 } }
-    : { initial: { opacity: 0, y: 12, scale: 0.98 }, animate: { opacity: 1, y: 0, scale: 1 }, exit: { opacity: 0, y: 8, scale: 0.98 }, transition: { duration: 0.18, ease: [0.2, 0.8, 0.2, 1] } };
 
   if (!signedIn) return null;
 
+  const statusClass = (s: Status) => (s === 'Pending' ? 'wait' : s === 'Closed' ? 'closed' : '');
+  const iconClass = (s: Status) => (s === 'Pending' ? 'yellow' : s === 'Closed' ? 'green' : '');
+  const iconText = (s: Status) => (s === 'Closed' ? '✓' : s === 'Pending' ? '◷' : '✳');
+
   return (
-    <>
-      <AnimatePresence>
-        {open && (
-          <motion.section key="panel" role="dialog" aria-label="Support" {...motionProps}
-            className="fixed bottom-24 right-5 z-[60] flex h-[min(640px,calc(100vh-7rem))] w-[min(420px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl shadow-black/20">
-            <header className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-3">
-              {view.kind !== 'list' ? (
-                <button type="button" onClick={() => { setView({ kind: 'list' }); setMessages(null); setError(null); }} aria-label="Back to tickets"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <ChevronLeft className="h-4 w-4" aria-hidden />
-                </button>
-              ) : (
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl text-xs font-semibold text-white" style={{ background: 'hsl(var(--brand))' }} aria-hidden>{initials(me.name, me.email)}</span>
-              )}
-              <div className="min-w-0 flex-1">
-                <h2 className="truncate text-sm font-semibold">
-                  {view.kind === 'list' ? 'Support' : view.kind === 'new' ? 'New ticket' : activeTicket ? `Ticket ${activeTicket.id.slice(0, 8)}` : 'Conversation'}
-                </h2>
-                <p className="truncate text-xs text-muted-foreground">
-                  {view.kind === 'list' ? `Signed in as ${me.name || me.email || 'you'}` : view.kind === 'new' ? 'We usually reply within a day' : activeTicket ? STATUS[activeTicket.status]?.label || activeTicket.status : ''}
-                </p>
+    <div className="clayhelp">
+      <div className="demo">
+        <button className={`launcher ${open ? 'opening' : ''}`} type="button" aria-label="Open support" onClick={() => setOpen(true)}
+          style={open ? { visibility: 'hidden' } : undefined}>
+          {unreadTotal > 0 && <span className="notify" aria-hidden />}
+          <svg viewBox="0 0 24 24" aria-hidden><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5a8.5 8.5 0 1 1 17 0Z" /><path d="M8 11h.01M12 11h.01M16 11h.01" /></svg>
+        </button>
+
+        <section className={`panel ${open ? 'show' : ''}`} aria-label="Support centre" aria-hidden={!open}>
+          <header className="head">
+            <div className="identity">
+              <div className="logo">✳</div>
+              <div>
+                <div className="heading">Support centre</div>
+                <div className="subheading">{me.name ? `Signed in as ${me.name}` : "We're here to help you out"}</div>
               </div>
-              {view.kind === 'list' && (
-                <button type="button" onClick={() => { setView({ kind: 'new' }); setError(null); }}
-                  className="flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" style={{ background: 'hsl(var(--brand))' }}>
-                  <Plus className="h-3.5 w-3.5" aria-hidden /> New
-                </button>
-              )}
-              <button type="button" onClick={() => { setOpen(false); launcherRef.current?.focus(); }} aria-label="Close support"
-                className="flex h-11 w-11 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <X className="h-4 w-4" aria-hidden />
+            </div>
+            <div className="headbuttons">
+              <button className="iconbtn" type="button" onClick={() => { setOpen(false); }} title="Minimize" aria-label="Minimize">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
               </button>
-            </header>
+            </div>
+          </header>
 
-            {ready === 'starting' && <p className="p-6 text-sm text-muted-foreground">Connecting to support…</p>}
-            {ready === 'unavailable' && <p className="p-6 text-sm text-muted-foreground">Support is not reachable right now. Reload the page in a moment, or email hello@genofx.com.</p>}
+          <nav className="tabs">
+            <button className={`tab ${view === 'inbox' ? 'active' : ''}`} type="button" onClick={() => setView('inbox')}>Inbox · <span>{openCount}</span></button>
+            <button className={`tab ${view === 'chat' ? 'active' : ''}`} type="button" onClick={() => current && setView('chat')} disabled={!current}>Conversation</button>
+            <button className={`tab ${view === 'new' ? 'active' : ''}`} type="button" onClick={() => setView('new')}>＋ New ticket</button>
+          </nav>
 
-            {ready === 'ready' && view.kind === 'list' && (
-              <div className="min-h-0 flex-1 overflow-y-auto p-3">
-                {tickets === null ? <p className="p-3 text-sm text-muted-foreground">Loading your tickets…</p>
-                  : tickets.length === 0 ? (
-                    <div className="flex flex-col items-center gap-3 px-4 py-10 text-center">
-                      <MessageCircle className="h-6 w-6 text-muted-foreground" aria-hidden />
-                      <p className="text-sm font-medium">No tickets yet</p>
-                      <p className="text-xs text-muted-foreground">Tell us what you need. We reply in this panel and by email.</p>
-                      <button type="button" onClick={() => setView({ kind: 'new' })} className="mt-2 h-10 rounded-xl px-4 text-sm font-medium text-white" style={{ background: 'hsl(var(--brand))' }}>New ticket</button>
+          <div className="content">
+            {ready === 'starting' && <p className="empty" style={{ padding: 20 }}>Connecting to support…</p>}
+            {ready === 'unavailable' && <p className="empty" style={{ padding: 20 }}>Support is not reachable right now. Try again in a moment, or email hello@genofx.com.</p>}
+
+            <div className={`view ${view === 'inbox' ? 'active' : ''}`}>
+              <input className="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="⌕  Search your conversations..." aria-label="Search conversations" />
+              <div className="sectionlabel">YOUR CONVERSATIONS</div>
+              <div>
+                {tickets === null && ready === 'ready' && <div className="empty">Loading your conversations…</div>}
+                {shown.map((t) => (
+                  <button key={t.id} type="button" className={`ticket ${t.id === selected ? 'selected' : ''}`} onClick={() => openTicket(t.id)}>
+                    <div className={`ticketicon ${iconClass(t.status)}`}>{iconText(t.status)}</div>
+                    <div className="tickettext">
+                      <div className="tickettitle">{t.title}</div>
+                      <div className="ticketdesc">{t.desc}</div>
                     </div>
-                  ) : (
-                    <ul className="space-y-1.5" aria-label="Your tickets">
-                      {tickets.map((t) => (
-                        <li key={t.id}>
-                          <button type="button" onClick={() => { setView({ kind: 'thread', ticketId: t.id }); setError(null); }}
-                            className="flex w-full items-start gap-3 rounded-xl border border-transparent bg-muted/40 px-3 py-3 text-left transition-colors hover:border-border hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                            <span className={`mt-1.5 block h-2 w-2 shrink-0 rounded-full ${STATUS[t.status]?.dot || 'bg-muted-foreground'}`} aria-hidden />
-                            <span className="min-w-0 flex-1">
-                              <span className="flex items-center justify-between gap-2">
-                                <span className="truncate text-sm font-medium">Ticket {t.id.slice(0, 8)}</span>
-                                <span className="shrink-0 text-[11px] text-muted-foreground">{when(t.last_message_at || t.created_at)}</span>
-                              </span>
-                              <span className="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">{t.last_message || STATUS[t.status]?.label || 'Conversation'}</span>
-                            </span>
-                            {!!t.unread_count && <span className="shrink-0 rounded-full px-1.5 text-[10px] font-semibold text-white" style={{ background: 'hsl(var(--brand))' }}>{t.unread_count}</span>}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-              </div>
-            )}
-
-            {ready === 'ready' && view.kind === 'thread' && (
-              <>
-                <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
-                  {messages === null ? <p className="text-sm text-muted-foreground">Loading the conversation…</p>
-                    : messages.map((m) => {
-                      const mine = m.author_type === 'customer';
-                      return (
-                        <div key={m.id} className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}>
-                          <span className="mb-1 text-[11px] text-muted-foreground">{mine ? (me.name || 'You') : (m.author_name || 'GenofX team')} · {when(m.created_at)}</span>
-                          <div className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${mine ? 'rounded-br-md text-white' : 'rounded-bl-md bg-muted text-foreground'}`}
-                            style={mine ? { background: 'hsl(var(--brand))' } : undefined}>
-                            {m.content}
-                          </div>
-                        </div>
-                      );
-                    })}
-                </div>
-                <form onSubmit={(e) => { e.preventDefault(); sendInThread(); }} className="flex shrink-0 items-end gap-2 border-t border-border p-3">
-                  <label htmlFor="support-reply" className="sr-only">Reply</label>
-                  <textarea id="support-reply" value={draft} onChange={(e) => setDraft(e.target.value)} rows={2} placeholder="Write a reply…"
-                    onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendInThread(); } }}
-                    className="min-h-11 flex-1 resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-                  <button type="submit" disabled={sending || !draft.trim()} aria-label="Send reply"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" style={{ background: 'hsl(var(--brand))' }}>
-                    <Send className="h-4 w-4" aria-hidden />
+                    <div className="ticketmeta">
+                      <div className="tickettime">{t.time}</div>
+                      <span className={`status ${statusClass(t.status)}`}>{t.status}</span>
+                    </div>
                   </button>
-                </form>
-              </>
-            )}
+                ))}
+                {tickets !== null && shown.length === 0 && <div className="empty">{tickets.length ? 'No matching conversations' : 'No conversations yet. Start one below.'}</div>}
+              </div>
+              <button className="newticket" type="button" onClick={() => setView('new')}>＋ Start a new conversation</button>
+            </div>
 
-            {ready === 'ready' && view.kind === 'new' && (
-              <form onSubmit={(e) => { e.preventDefault(); startTicket(); }} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
-                <label className="text-xs font-medium text-muted-foreground" htmlFor="support-subject">Subject (optional)</label>
-                <input id="support-subject" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="What is this about?"
-                  className="h-11 rounded-xl border border-border bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-                <label className="text-xs font-medium text-muted-foreground" htmlFor="support-body">Message</label>
-                <textarea id="support-body" value={draft} onChange={(e) => setDraft(e.target.value)} rows={7} placeholder="Describe what happened and what you expected."
-                  className="min-h-40 resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-                <button type="submit" disabled={sending || !draft.trim()} className="h-11 rounded-xl text-sm font-medium text-white disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" style={{ background: 'hsl(var(--brand))' }}>
-                  {sending ? 'Sending…' : 'Send ticket'}
-                </button>
-                <p className="text-[11px] text-muted-foreground">Sent as {me.name || 'you'}{me.email ? ` (${me.email})` : ''}. Replies come here and by email.</p>
+            <div className={`view chatview ${view === 'chat' ? 'active' : ''}`}>
+              <div className="chatbar">
+                <button className="back" type="button" onClick={() => setView('inbox')} aria-label="Back">←</button>
+                <div className="chatname">{current?.title || 'Conversation'}</div>
+                <div className="chatstatus">● {current?.status === 'Closed' ? 'Resolved' : 'Active'}</div>
+              </div>
+              <div className="messages" ref={messagesRef}>
+                {messages.map((m) => (
+                  <div key={m.id} className={`bubble ${m.from === 'user' ? 'mine' : ''}`}>
+                    {m.text}
+                    <small>{m.from === 'user' ? (me.name || 'You') : (m.name || 'Support team')}{m.at ? ` · ${timeAgo(m.at)}` : ''}</small>
+                  </div>
+                ))}
+              </div>
+              <form className="replybox" onSubmit={(e) => { e.preventDefault(); sendReply(); }}>
+                <input value={reply} onChange={(e) => setReply(e.target.value)} placeholder={current?.status === 'Closed' ? 'This conversation is resolved' : 'Write a reply...'}
+                  disabled={current?.status === 'Closed'} autoComplete="off" aria-label="Write a reply" />
+                <button type="submit" aria-label="Send" disabled={busy || !reply.trim() || current?.status === 'Closed'}>↗</button>
               </form>
-            )}
+            </div>
 
-            {error && <p role="alert" className="shrink-0 border-t border-border px-4 py-2 text-xs text-red-500">{error}</p>}
-          </motion.section>
-        )}
-      </AnimatePresence>
+            <div className={`view ${view === 'new' ? 'active' : ''}`}>
+              <div className="startbox">
+                <div style={{ fontSize: 23 }}>✳</div>
+                <h3>How can we help?</h3>
+                <p>Create a support ticket and tell us what you're working through. Our team will get back to you.</p>
+                <form onSubmit={(e) => { e.preventDefault(); createTicket(); }}>
+                  <label htmlFor="clay-subject">Subject</label>
+                  <input id="clay-subject" required value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="e.g. Trouble with my account" />
+                  <label htmlFor="clay-description">Describe your issue</label>
+                  <textarea id="clay-description" required value={body} onChange={(e) => setBody(e.target.value)} placeholder="Tell us a little more..." />
+                  <button className="submit" type="submit" disabled={busy}>{busy ? 'Creating…' : 'Create support ticket ↗'}</button>
+                </form>
+                {error && <p role="alert" style={{ color: '#ed6b5d', fontSize: 11, marginTop: 8 }}>{error}</p>}
+              </div>
+            </div>
+          </div>
 
-      <motion.button ref={launcherRef} type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'Close support' : 'Open support'} aria-expanded={open}
-        whileHover={reduce ? undefined : { scale: 1.04 }} whileTap={reduce ? undefined : { scale: 0.96 }}
-        className="fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg shadow-black/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        style={{ background: 'hsl(var(--brand))' }}>
-        {open ? <X className="h-5 w-5" aria-hidden /> : <MessageCircle className="h-5 w-5" aria-hidden />}
-        {!open && unread > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-semibold text-white">{unread}</span>}
-      </motion.button>
-    </>
+          <footer className="footer">Made with <span>✳</span> · Support that feels human</footer>
+        </section>
+      </div>
+    </div>
   );
 }
