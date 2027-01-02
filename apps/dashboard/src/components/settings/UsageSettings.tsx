@@ -93,7 +93,9 @@ export function UsageSettings({ currentWorkspaceId }: { currentWorkspaceId: stri
   const authFetch = useAuthFetch();
   const [plan, setPlan] = useState<'free' | 'enterprise'>('free');
   const [storageUsed, setStorageUsed] = useState(0);
+  // Monthly function requests come from the billing meter (the same figure billing charges on), not from the lifetime counters
   const [computeUsed, setComputeUsed] = useState(0);
+  const [computeLimit, setComputeLimit] = useState<number | null>(null);
   const [emailUsed, setEmailUsed] = useState(0);
   const [functionsCount, setFunctionsCount] = useState(0);
   const [sitesCount, setSitesCount] = useState(0);
@@ -105,13 +107,21 @@ export function UsageSettings({ currentWorkspaceId }: { currentWorkspaceId: stri
 
   const load = async () => {
     try {
-      const [billingRes, storageRes, functionsRes, pagesRes, buildsRes] = await Promise.all([
+      const [billingRes, storageRes, functionsRes, pagesRes, buildsRes, metersRes] = await Promise.all([
         authFetch('/api/billing/status').catch(() => null),
         authFetch('/api/drive/usage').catch(() => null),
         authFetch('/api/functions').catch(() => null),
         authFetch('/api/pages/sites').catch(() => null),
         authFetch('/api/usage/builds').catch(() => null),
+        authFetch('/api/billing/meters').catch(() => null),
       ]);
+
+      // the monthly function requests and their limit: the billing meter, the same figures billing uses
+      if (metersRes?.ok) {
+        const m = await metersRes.json();
+        setComputeUsed(Number(m.meters?.compute?.used || 0));
+        setComputeLimit(m.meters?.compute?.limit == null ? null : Number(m.meters.compute.limit));
+      }
 
       if (buildsRes?.ok) setBuilds(await buildsRes.json());
 
@@ -129,7 +139,6 @@ export function UsageSettings({ currentWorkspaceId }: { currentWorkspaceId: stri
         const d = await functionsRes.json();
         const fns = d.functions || [];
         setFunctionsCount(fns.length);
-        setComputeUsed(fns.reduce((s: number, f: any) => s + (f.invocations || 0), 0));
       }
 
       if (pagesRes?.ok) {
@@ -177,7 +186,7 @@ export function UsageSettings({ currentWorkspaceId }: { currentWorkspaceId: stri
         label="Function Requests"
         icon={Zap}
         used={computeUsed}
-        limit={limits.compute_monthly}
+        limit={computeLimit ?? limits.compute_monthly}
         unit="requests"
         overageNote="Past 100,000 requests: $0.60 per million, from credits. GB-seconds past 100,000: $50 per million."
         color="text-blue-500"

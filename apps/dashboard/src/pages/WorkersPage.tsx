@@ -142,7 +142,7 @@ export default function WorkersPage() {
     if (r.ok) { toast.success('Deleted'); if (detail?.worker?.id === id) setDetail(null); load(); }
   };
 
-  const totalInvocations = workers.reduce((s: number, w: any) => s + (w.invocations || 0), 0);
+  const totalInvocations = workers.reduce((s: number, w: any) => s + Number(w.invocations || 0), 0);
   const cronWorkers = workers.filter((w: any) => (w.crons || []).length > 0).length;
 
   return (

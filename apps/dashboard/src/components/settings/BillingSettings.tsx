@@ -35,6 +35,39 @@ interface Transaction {
   created_at: string;
 }
 
+/** This month: requests and storage used against the plan, and any overage this month (billed from credits). */
+function ThisMonth() {
+  const authFetch = useAuthFetch();
+  const [m, setM] = useState<any>(null);
+  useEffect(() => {
+    authFetch('/api/billing/meters').then((r) => (r.ok ? r.json() : null)).then(setM).catch(() => setM(null));
+  }, [authFetch]);
+  const meters = m?.meters;
+  if (!meters?.compute) return null;
+  const rows = [
+    { label: 'Function requests', used: meters.compute.used, limit: meters.compute.limit, unit: 'requests' },
+    { label: 'Storage', used: meters.storage?.used, limit: meters.storage?.limit, unit: 'GB' },
+  ].filter((r) => r.used != null);
+  return (
+    <Card>
+      <CardContent className="p-5">
+        <div className="mb-3 flex items-center justify-between">
+          <h3 className="text-sm font-semibold">This month</h3>
+          <span className="text-xs text-muted-foreground">Overage: ${Number(m.totalOverage || 0).toFixed(2)}</span>
+        </div>
+        <div className="space-y-3">
+          {rows.map((r) => (
+            <div key={r.label} className="flex items-center justify-between text-xs">
+              <span className="text-muted-foreground">{r.label}</span>
+              <span className="font-mono">{Number(r.used).toLocaleString()} of {Number(r.limit).toLocaleString()} {r.unit}</span>
+            </div>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 export function BillingSettings() {
   const [searchParams] = useSearchParams();
   const authFetch = useAuthFetch();
@@ -176,6 +209,8 @@ export function BillingSettings() {
           )}
         </CardContent>
       </Card>
+
+      <ThisMonth />
 
       {/* Meter Rates */}
       {credits?.meters && (

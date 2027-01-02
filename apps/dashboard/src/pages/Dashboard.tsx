@@ -31,7 +31,7 @@ function generateEmptyChart(days: number) {
   return data;
 }
 
-const STORAGE_COLORS = ['hsl(var(--primary))', 'hsl(var(--muted))'];
+const STORAGE_COLORS = ['hsl(var(--foreground))', 'hsl(var(--muted-foreground))'];
 
 export default function Dashboard() {
   useDocumentTitle("Analytics");
@@ -68,7 +68,7 @@ export default function Dashboard() {
           const d = await functionsRes.json();
           const fns = d.functions || [];
           newStats.functions_count = fns.length;
-          newStats.functions_invocations = fns.reduce((s: number, f: any) => s + (f.invocations || 0), 0);
+          newStats.functions_invocations = fns.reduce((s: number, f: any) => s + Number(f.invocations || 0), 0);
           newStats.functions_errors = fns.reduce((s: number, f: any) => s + (f.errors || 0), 0);
         }
 
@@ -154,7 +154,7 @@ export default function Dashboard() {
         </div>
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-          <StatCard icon={Braces} label="Functions" value={stats.functions_count} sub={`${stats.functions_invocations.toLocaleString()} invocations`} />
+          <StatCard icon={Braces} label="Functions" value={stats.functions_count} sub={`${stats.functions_invocations.toLocaleString()} invocations, all time`} />
           <StatCard icon={Globe} label="Pages" value={stats.pages_count} sub="sites deployed" />
           <StatCard icon={HardDrive} label="Storage" value={`${stats.storage_used_gb.toFixed(2)} GB`} sub="used" />
         </div>
@@ -174,15 +174,15 @@ export default function Dashboard() {
             <AreaChart data={computeChart}>
               <defs>
                 <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(var(--foreground))" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="hsl(var(--foreground))" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
               <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} unit="$" />
               <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '12px', fontSize: '12px' }} formatter={(v: number) => [`$${v.toFixed(2)}`, 'Credits Used']} />
-              <Area type="monotone" dataKey="value" stroke="hsl(var(--primary))" fill="url(#areaGradient)" strokeWidth={2} />
+              <Area type="monotone" dataKey="value" stroke="hsl(var(--foreground))" fill="url(#areaGradient)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -239,7 +239,7 @@ export default function Dashboard() {
                 <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '12px', fontSize: '12px' }} />
-                <Bar dataKey="value" fill="hsl(var(--primary))" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="value" fill="hsl(var(--foreground))" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
             <p className="text-center text-xs text-muted-foreground/60 mt-2">Total activity per service this period</p>

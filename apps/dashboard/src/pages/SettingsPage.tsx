@@ -349,10 +349,10 @@ export default function SettingsPage() {
                         onClick={() => updateTab(item.id)}
                         className={`group w-full flex items-center gap-2.5 px-3 py-1.5 rounded-[10px] text-[13px] transition-all duration-200 ${isActive
                           ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 font-semibold"
-                          : "text-muted-foreground hover:bg-primary/5 hover:text-primary"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
                           }`}
                       >
-                        <HugeiconsIcon icon={Icon} className={`h-4 w-4 transition-transform group-hover:scale-105 ${isActive ? "text-primary-foreground" : "text-muted-foreground group-hover:text-primary"}`} />
+                        <HugeiconsIcon icon={Icon} className={`h-4 w-4 transition-transform group-hover:scale-105 ${isActive ? "text-primary-foreground" : "text-muted-foreground group-hover:text-foreground"}`} />
                         <span className="font-medium">{item.label}</span>
                         {isActive && <div className="ml-auto h-1.5 w-1.5 rounded-full bg-white/80" />}
                       </button>

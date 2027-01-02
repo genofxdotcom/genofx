@@ -99,15 +99,15 @@ export function EventsAnalytics() {
             <AreaChart data={chartData}>
               <defs>
                 <linearGradient id="ev" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(var(--foreground))" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="hsl(var(--foreground))" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.2} />
               <XAxis dataKey="bucket" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
               <YAxis tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" allowDecimals={false} />
               <Tooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 8, fontSize: 12 }} />
-              <Area type="monotone" dataKey="count" stroke="hsl(var(--primary))" fill="url(#ev)" strokeWidth={2} />
+              <Area type="monotone" dataKey="count" stroke="hsl(var(--foreground))" fill="url(#ev)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         )}
